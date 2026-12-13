@@ -9,6 +9,7 @@ This is an unofficial study tool. It is not affiliated with or endorsed by Anthr
 - **Quizzes:** every quiz has two modes:
   - **Practice:** shows the correct answer straight after each question.
   - **Timed test:** graded only when you submit.
+- **All questions:** go through all 614 unique questions once, in quiz order, shuffled, or with missed and unseen questions first. You get instant feedback, and your place is saved so you can stop and resume.
 - **Exam simulation:** 70 questions drawn from the whole bank in proportion to each topic, with a 120-minute countdown. You can mark questions to revisit, and you get no feedback until you submit.
 - **Results:** your score, pass or fail, a breakdown by topic and a review of every answer. One click starts a practice session on the questions you missed.
 - **Review:** sessions built from your missed questions, your flagged questions, your weakest topic, unseen questions, or a 20-question smart mix.

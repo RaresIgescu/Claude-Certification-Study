@@ -156,6 +156,15 @@ function startQuiz(id, mode) {
   else if (mode === 'missed') practice('Quiz ' + id + ' · missed questions', z.ids.filter(q => status(q) === 'no'), false);
   else begin(makeSession('practice', 'Quiz ' + id + ' · practice', z.ids, { quiz: id }));
 }
+/* Every unique question once, in quiz order (Quiz 1 first), shuffled, or missed and unseen first. */
+const BANK_ORDER = [...new Set(QUIZZES.flatMap(z => z.ids))];
+const ALL_ORDERS = { quiz: '', shuffled: ' · shuffled', weak: ' · missed and unseen first' };
+function startAll(order) {
+  const ids = order === 'shuffled' ? shuffle(BANK_ORDER) : order === 'weak' ? orderIds(BANK_ORDER, true) : BANK_ORDER;
+  const s = makeSession('practice', 'All ' + ids.length + ' questions' + (ALL_ORDERS[order] || ''), ids, { shuffle: false });
+  s.all = true;
+  begin(s);
+}
 /* An exam takes questions from every topic in proportion to its share of the bank. */
 function startExam() {
   const n = Math.min(S.examN, ALL.length), prefer = S.examPool === 'weak';
@@ -288,25 +297,38 @@ function viewHome() {
     '<button type="button" class="mode lead" data-act="quiz" data-q="' + next.id + '" data-mode="practice"><h3>' + (ns.seen ? 'Continue' : 'Start') + ' with Quiz ' + next.id + '</h3><p class="muted">' + ns.seen + ' of ' + next.ids.length + ' seen · instant feedback after every answer</p></button>' +
     '<a class="mode" href="#exam"><h3>Exam simulation</h3><p class="muted">' + S.examN + ' questions across every topic, ' + S.examMin + ' minutes, graded at the end.</p></a>' +
     '<button type="button" class="mode" data-act="pool" data-k="missed"' + (missed ? '' : ' disabled') + '><h3>Review mistakes</h3><p class="muted">' + (missed ? plural(missed, 'question') + ' you got wrong last time.' : 'Nothing missed yet.') + '</p></button>' +
+    (SESS && SESS.all
+      ? '<a class="mode" href="#session"><h3>Resume all ' + SESS.ids.length + ' questions</h3><p class="muted">At question ' + (SESS.idx + 1) + ', ' + SESS.done.filter(Boolean).length + ' answered so far.</p></a>'
+      : '<button type="button" class="mode" data-act="all" data-order="quiz"><h3>All ' + BANK_ORDER.length + ' questions</h3><p class="muted">Every question once, with instant feedback. Stop and resume any time.</p></button>') +
     '<button type="button" class="mode" data-act="pool" data-k="quick"><h3>Quick 10</h3><p class="muted">Ten random questions from the whole bank.</p></button></section>';
   return h;
 }
 
 function viewQuizzes() {
   const same = QUIZZES.filter(z => z.same).map(z => 'Quiz ' + z.id + ' repeats Quiz ' + z.same);
-  let h = '<div class="page-head"><div><h1>Quizzes</h1><p>' + QUIZZES.length + ' quizzes, ' + ALL.length + ' unique questions. Practice shows the answer after each question; a timed test is graded when you submit.' + (same.length ? ' ' + esc(same.join(', ')) + ' in a different order, so progress carries over.' : '') + '</p></div></div><div class="tcards">';
+  let h = '<div class="page-head"><div><h1>Quizzes</h1><p>' + QUIZZES.length + ' quizzes, ' + ALL.length + ' unique questions. Practice shows the answer after each question; a timed test is graded when you submit.' + (same.length ? ' ' + esc(same.join(', ')) + ' in a different order, so progress carries over.' : '') + '</p></div></div>';
+  const as = setStats(BANK_ORDER), open = SESS && SESS.all;
+  h += '<article class="panel tcard" style="margin-bottom:16px"><div class="row"><h2>All questions</h2><span class="spacer"></span><span class="chip">' + BANK_ORDER.length + ' questions</span></div>' +
+    '<p class="src muted">Every unique question from all ' + QUIZZES.length + ' quizzes, each once, with instant feedback. Your place is saved, so you can stop and resume any time.</p>' + mixBar(BANK_ORDER) +
+    '<div class="tiles t3"><div class="tile"><b>' + as.seen + '/' + as.n + '</b><span>seen</span></div><div class="tile"><b>' + as.ok + '</b><span>correct</span></div><div class="tile"><b>' + as.no + '</b><span>missed</span></div></div>' +
+    '<div class="foot">' + (open ? '<a class="btn primary small" href="#session">Resume at question ' + (SESS.idx + 1) + '</a>' : '') +
+    '<button type="button" class="btn small' + (open ? '' : ' primary') + '" data-act="all" data-order="quiz">' + (open ? 'Restart in quiz order' : 'Start in quiz order') + '</button>' +
+    '<button type="button" class="btn small" data-act="all" data-order="shuffled">Shuffled</button>' +
+    '<button type="button" class="btn small" data-act="all" data-order="weak">Missed and unseen first</button></div></article><div class="tcards">';
   h += QUIZZES.map(z => {
     const st = setStats(z.ids), best = bestScore(z.id, 'test'), n = z.ids.length;
     const mins = Math.max(1, Math.round(n * S.examMin / S.examN));
     const note = z.same ? 'Same questions as Quiz ' + z.same + ', reordered' : z.overlap ? z.overlap.map(([y, c]) => c + ' shared with Quiz ' + y).join(' · ') : 'All questions unique to this quiz';
-    const mix = TOPICS.map((_, k) => [k, z.ids.filter(id => TOP[id] === k).length]).filter(x => x[1]);
-    return '<article class="panel tcard' + (st.ok === n ? ' done' : '') + '"><div class="row"><h2>Quiz ' + z.id + '</h2><span class="spacer"></span><span class="chip">' + n + ' questions</span></div><p class="src muted">' + esc(note) + '</p>' +
-      '<div class="mix" title="Topic mix">' + mix.map(([k, c]) => '<i style="--c:' + tc(k) + ';width:' + (c * 100 / n) + '%" title="' + esc(tname(k)) + ': ' + c + '"></i>').join('') + '</div>' +
+    return '<article class="panel tcard' + (st.ok === n ? ' done' : '') + '"><div class="row"><h2>Quiz ' + z.id + '</h2><span class="spacer"></span><span class="chip">' + n + ' questions</span></div><p class="src muted">' + esc(note) + '</p>' + mixBar(z.ids) +
       '<div class="tiles t3"><div class="tile"><b>' + st.seen + '/' + n + '</b><span>seen</span></div><div class="tile"><b>' + st.ok + '</b><span>correct</span></div><div class="tile"><b>' + (best == null ? '–' : best + '%') + '</b><span>best test</span></div></div>' +
       '<div class="foot"><button type="button" class="btn primary small" data-act="quiz" data-q="' + z.id + '" data-mode="practice">Practice</button><button type="button" class="btn small" data-act="quiz" data-q="' + z.id + '" data-mode="test">Timed test · ' + mins + ' min</button>' +
       (st.no ? '<button type="button" class="btn small ghost" data-act="quiz" data-q="' + z.id + '" data-mode="missed">Missed (' + st.no + ')</button>' : '') + '</div></article>';
   }).join('');
   return h + '</div>';
+}
+function mixBar(ids) {
+  const mix = TOPICS.map((_, k) => [k, ids.filter(id => TOP[id] === k).length]).filter(x => x[1]);
+  return '<div class="mix" title="Topic mix">' + mix.map(([k, c]) => '<i style="--c:' + tc(k) + ';width:' + (c * 100 / ids.length) + '%" title="' + esc(tname(k)) + ': ' + c + '"></i>').join('') + '</div>';
 }
 
 function timerClass(s) {
@@ -515,6 +537,9 @@ function render(keep) {
   view.innerHTML = VIEWS[r]();
   if (r === 'stats') { drawChart(); chartRO = new ResizeObserver(drawChart); chartRO.observe($('#trend')); }
   window.scrollTo(0, keep ? y : 0);
+  /* Long sessions: scroll the question grid (not the page) so the current number is visible. */
+  const grid = $('.navgrid'), cur = $('.navgrid .cur');
+  if (grid && cur) grid.scrollTop += cur.getBoundingClientRect().top - grid.getBoundingClientRect().top - grid.clientHeight / 2 + cur.clientHeight / 2;
 }
 
 /* ---------- dialog + toast ---------- */
@@ -548,6 +573,7 @@ const ACT = {
   finish: () => askFinish(),
   discard: () => confirmBox('Discard this session?', SESS.kind === 'practice' ? 'Answers you already checked stay in your statistics.' : 'Your answers will not be graded or saved.', 'Discard', () => { SESS = null; saveSess(); go('home'); }, true),
   quiz: el => startQuiz(+el.dataset.q, el.dataset.mode),
+  all: el => startAll(el.dataset.order),
   exam: () => startExam(),
   pool: el => pool(el.dataset.k, el.dataset.arg),
   rf: el => { UI.rf = el.dataset.f; render(true); },
