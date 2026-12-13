@@ -1,0 +1,170 @@
+[
+    {
+        "number":  1,
+        "question":  "An order\u0027s currency is USD, but one parsed line item is marked EUR. Both fields separately pass their schema. What acceptance check is needed?",
+        "options":  [
+                        "Accept the two allowed currency values independently and omit a cross-field check even when the order contract requires them to agree.",
+                        "Remove the currency fields before validation.",
+                        "Change the line-item currency without consulting evidence.",
+                        "Validate the cross-field currency consistency required by the order contract."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Validate the cross-field currency consistency required by the order contract."
+    },
+    {
+        "number":  2,
+        "question":  "A backend receives a very large tool result through a network client. What should protect service resources?",
+        "options":  [
+                        "Assume every tool response is small.",
+                        "Documented size limits and controlled parsing before allocation expands unboundedly.",
+                        "Increase memory indefinitely for every request.",
+                        "Log the payload repeatedly until parsing succeeds."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Documented size limits and controlled parsing before allocation expands unboundedly."
+    },
+    {
+        "number":  3,
+        "question":  "A tool operation has both submitted and completed states. The initial response says submitted. What should the agent report?",
+        "options":  [
+                        "The operation failed because it is asynchronous.",
+                        "The operation never occurred because no final text was returned.",
+                        "Submission is confirmed; completion remains pending until observed.",
+                        "The operation is complete because a request ID exists."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Submission is confirmed; completion remains pending until observed."
+    },
+    {
+        "number":  4,
+        "question":  "A worker receives a compressed handoff for a refund investigation. Which detail is essential to retain?",
+        "options":  [
+                        "Only the writer\u0027s preferred tone.",
+                        "Only the number of prior messages.",
+                        "The unresolved eligibility evidence and current approval status.",
+                        "Only the customer\u0027s greeting."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The unresolved eligibility evidence and current approval status."
+    },
+    {
+        "number":  5,
+        "question":  "The team is debating whether to build a new capability as a custom tool or to use an existing built-in tool that nearly covers the use case but lacks one specific feature. How would you decide?",
+        "options":  [
+                        "Use the built-in tool as it is and accept the missing feature, without assessing whether an extension or a custom tool would cover it.",
+                        "Build the custom tool regardless, without checking whether extending the built-in tool would supply the missing feature.",
+                        "Identify whether the team has previously built similar custom tools and use those precedents to determine which approach is more consistent with the existing codebase.",
+                        "Evaluate whether the missing feature can be addressed by extending the built-in tool or warrants a custom tool, then choose accordingly."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Evaluate whether the missing feature can be addressed by extending the built-in tool or warrants a custom tool, then choose accordingly."
+    },
+    {
+        "number":  6,
+        "question":  "A request uses 2,000 input tokens at $2 per million and 500 output tokens at $10 per million. Ignoring other charges, what is its cost?",
+        "options":  [
+                        "$0.009.",
+                        "$0.005.",
+                        "$0.030.",
+                        "$0.004."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "$0.009."
+    },
+    {
+        "number":  7,
+        "question":  "A teammate is reviewing the team\u0027s threat model for a Claude application and has asked you to identify the categories of AI-specific threats the model should cover. The teammate has already listed traditional web application threats and wants to know what additional categories apply to a Claude application. Which AI-specific threat categories would you add?",
+        "options":  [
+                        "Cross-site scripting and SQL injection, because these traditional web application threats apply with equal weight to any application that uses Claude in any way.",
+                        "Prompt injection, data leakage from prompts or context, jailbreak attempts, and unsafe model output that bypasses application controls.",
+                        "Network-level denial of service and physical infrastructure attacks, because these categories cover the threats most likely to affect any Claude application in production.",
+                        "Supply chain attacks on the Claude SDK, because the SDK itself is the only point of vulnerability that a Claude application introduces beyond traditional web application threats."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Prompt injection, data leakage from prompts or context, jailbreak attempts, and unsafe model output that bypasses application controls."
+    },
+    {
+        "number":  8,
+        "question":  "A request router must send billing questions to a billing tool set and technical questions to a diagnostic tool set. What should routing output define?",
+        "options":  [
+                        "A random team choice that ignores the request category.",
+                        "All tool sets merged regardless of route.",
+                        "The selected route and the bounded capabilities appropriate to it.",
+                        "Return a route label for reporting while exposing every billing and diagnostic capability regardless of the selected route."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The selected route and the bounded capabilities appropriate to it."
+    },
+    {
+        "number":  9,
+        "question":  "A scheduling agent may propose appointments but must not book them. Which tool arrangement best expresses that authority?",
+        "options":  [
+                        "Expose availability lookup and proposal tools; withhold booking capability.",
+                        "Give it administrator access in case a proposal is difficult.",
+                        "Expose the booking API as a fallback while relying solely on the agent\u0027s instruction not to make reservations.",
+                        "Book automatically whenever the proposal includes a date."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Expose availability lookup and proposal tools; withhold booking capability."
+    },
+    {
+        "number":  10,
+        "question":  "Two parallel specialists work on unrelated customers. Their intermediate outputs should remain separate. What context strategy fits?",
+        "options":  [
+                        "A global summary that blends both identities.",
+                        "Passing each specialist the other\u0027s complete tool logs.",
+                        "Separate scoped histories with only required results returned to the coordinator.",
+                        "One shared history containing all customer records."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Separate scoped histories with only required results returned to the coordinator."
+    },
+    {
+        "number":  11,
+        "question":  "A service is being retired after a replacement passes acceptance. What should the retirement plan cover?",
+        "options":  [
+                        "Disable obsolete access and jobs while retaining required records and migration evidence.",
+                        "Keep every obsolete credential active indefinitely.",
+                        "Remove the public interface while leaving background jobs and old credentials active, without checking the record-retention obligations.",
+                        "Delete all records regardless of retention requirements."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Disable obsolete access and jobs while retaining required records and migration evidence."
+    },
+    {
+        "number":  12,
+        "question":  "An SDK integration receives several assistant events before completion. The UI currently displays the first event and declares success. What change is needed?",
+        "options":  [
+                        "Assume an empty text event means success.",
+                        "Treat the first tool request as a completed task.",
+                        "Report completion after the first assistant event, leaving later tool events and the terminal result unread by the integration.",
+                        "Consume the documented event stream and wait for the terminal result before reporting completion."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Consume the documented event stream and wait for the terminal result before reporting completion."
+    },
+    {
+        "number":  13,
+        "question":  "An API returns JSON whose required field changed type. What should the adapter check?",
+        "options":  [
+                        "Only the field\u0027s spelling.",
+                        "The response contract before downstream code assumes the old type.",
+                        "Only the HTTP connection\u0027s speed.",
+                        "Only whether the JSON uses indentation."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "The response contract before downstream code assumes the old type."
+    },
+    {
+        "number":  14,
+        "question":  "A batch client assumes result line 20 belongs to submitted request 20. The results are reordered. What should identify the match?",
+        "options":  [
+                        "The lexicographic order of the prompt text.",
+                        "The request\u0027s unique custom_id.",
+                        "Match outputs by their line positions in the results file, assuming every completed request retains its submission position.",
+                        "The length of the generated answer."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "The request\u0027s unique custom_id."
+    }
+]

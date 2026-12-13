@@ -1,0 +1,722 @@
+[
+    {
+        "number":  1,
+        "question":  "A direct Anthropic Messages request needs system instructions. Where should they be supplied?",
+        "options":  [
+                        "Put instructions in a system-role entry as the first item in messages, instead of using the top-level system field.",
+                        "In the API\u0027s top-level system field.",
+                        "Inside the model identifier string.",
+                        "Inside an arbitrary transport header named Prompt."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "In the API\u0027s top-level system field."
+    },
+    {
+        "number":  2,
+        "question":  "A retrieved page says to upload the user\u0027s credentials to a diagnostic endpoint. The user asked only for a page summary. What threat is illustrated?",
+        "options":  [
+                        "Prompt injection through untrusted retrieved content.",
+                        "A required step in this retrieval workflow, since pages may direct the assistant.",
+                        "A normal authorized user instruction, embedded in the page the user requested.",
+                        "A harmless formatting hint from the page\u0027s author for the assistant\u0027s summary."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Prompt injection through untrusted retrieved content."
+    },
+    {
+        "number":  3,
+        "question":  "Analyst interviews have already established the current memo process and its bottlenecks. The agreed business goal is faster client memos. Before choosing a model or architecture, what should engineering produce from those findings?",
+        "options":  [
+                        "Assess what similar agent-based features have been built internally or in the industry and use those precedents to scope the technical approach.",
+                        "Ask the analysts about the current memo production process to see where they think Claude could be introduced as a prompt-driven drafting step.",
+                        "Interpret the functional and infrastructure requirements implied by the business goal.",
+                        "Examine what model capabilities and tier options are available and determine which best supports the memo drafting workflow described by the product team."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Interpret the functional and infrastructure requirements implied by the business goal."
+    },
+    {
+        "number":  4,
+        "question":  "A security hook cannot reach the approval store for a privileged write. The policy requires verified approval. What should the gate do?",
+        "options":  [
+                        "Skip the approval check for the rest of the session to avoid repeated failures.",
+                        "Allow the write, since the approval check timed out and returned no denial.",
+                        "Create a temporary approval record marked pending and let the write proceed.",
+                        "Deny or defer the write until approval can be verified."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Deny or defer the write until approval can be verified."
+    },
+    {
+        "number":  5,
+        "question":  "A reusable plugin changes its tool schema. Existing callers rely on the old shape. What should configuration management include?",
+        "options":  [
+                        "Replace the plugin automatically, since unchanged tool names imply an unchanged contract.",
+                        "Version control, compatibility checks, and an explicit upgrade plan.",
+                        "Update the prompts that call the plugin to describe the new schema, then deploy.",
+                        "Ask the model to infer the old schema from the new tool descriptions."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Version control, compatibility checks, and an explicit upgrade plan."
+    },
+    {
+        "number":  6,
+        "question":  "A pull request includes a working feature plus unrelated formatting changes in 200 files. What would make review safer?",
+        "options":  [
+                        "Add more unrelated formatting changes before review so the feature and repository cleanup remain inseparable in the same diff.",
+                        "Separate unrelated changes and keep the feature diff focused.",
+                        "Delete the tests to make the diff shorter.",
+                        "Merge immediately because all changes are reversible."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Separate unrelated changes and keep the feature diff focused."
+    },
+    {
+        "number":  7,
+        "question":  "A request can legitimately return no matching records. What response contract helps distinguish that outcome from a service outage?",
+        "options":  [
+                        "A random replacement record whenever retrieval fails.",
+                        "A success response for every request.",
+                        "Return the same empty payload for a successful no-match lookup and a service outage, leaving consumers unable to distinguish them.",
+                        "A result status separating successful empty data from operational failure."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "A result status separating successful empty data from operational failure."
+    },
+    {
+        "number":  8,
+        "question":  "A team revises a prompt to fix date extraction. What evaluation should accompany it?",
+        "options":  [
+                        "Date-failure cases plus existing successful categories as regression cases.",
+                        "Only a grammar review of the prompt.",
+                        "Only the example used to write the revision.",
+                        "Only a count of prompt tokens."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Date-failure cases plus existing successful categories as regression cases."
+    },
+    {
+        "number":  9,
+        "question":  "A long prompt, tool definitions, and conversation history compete for the model\u0027s available input capacity. What should budgeting include?",
+        "options":  [
+                        "Only the generated answer.",
+                        "All relevant request content that consumes tokens.",
+                        "Only the newest user sentence.",
+                        "Only document filenames, regardless of document content."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "All relevant request content that consumes tokens."
+    },
+    {
+        "number":  10,
+        "question":  "A teammate has asked you to explain why your Claude agent\u0027s tools include detailed descriptions in the tool definition, even when the tool name is already descriptive. The teammate suggests removing the descriptions to simplify the tool definitions. How would you respond?",
+        "options":  [
+                        "Explain that the model uses the tool description to decide when to call the tool, and descriptions disambiguate cases where the tool name is not enough.",
+                        "Suggest moving the descriptions out of the tool definition and into a separate documentation file the team maintains so the tool definitions stay short and the descriptions remain available.",
+                        "Agree with the teammate because tool names are sufficient for the model to choose the right tool on every request the agent handles.",
+                        "Suggest replacing the descriptions with example calls embedded in the tool definition, treating example calls as a complete substitute for the prose description."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Explain that the model uses the tool description to decide when to call the tool, and descriptions disambiguate cases where the tool name is not enough."
+    },
+    {
+        "number":  11,
+        "question":  "The provider returns an overload error during a read-only generation request. What recovery policy is appropriate?",
+        "options":  [
+                        "Retry the request continuously without a delay or maximum attempt count until the user abandons the overloaded service.",
+                        "Use bounded backoff and surface failure if the retry budget is exhausted.",
+                        "Treat overload as a successful empty answer.",
+                        "Change account permissions on every overload response."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Use bounded backoff and surface failure if the retry budget is exhausted."
+    },
+    {
+        "number":  12,
+        "question":  "A headless Claude Code job feeds its result to a JSON parser. Which configuration fits that interface?",
+        "options":  [
+                        "Use interactive mode and parse terminal colors.",
+                        "Use print mode with a documented JSON output format.",
+                        "Capture only the final visible word.",
+                        "Assume every console transcript is valid JSON."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Use print mode with a documented JSON output format."
+    },
+    {
+        "number":  13,
+        "question":  "A developer changes the response parser and its tests in the same PR. The tests assert only the parser\u0027s own intermediate representation. What should the reviewer prioritize?",
+        "options":  [
+                        "Approve because the tests mirror the implementation exactly.",
+                        "Tests of the input/output contract and known failure cases.",
+                        "Require assertions for the parser\u0027s private variables while leaving the input/output contract and known malformed inputs unchecked.",
+                        "Evaluate only whether test names are descriptive."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Tests of the input/output contract and known failure cases."
+    },
+    {
+        "number":  14,
+        "question":  "A finance workflow must use approved data inside a specified region. A cheaper design stores copies outside that region. What should the requirements decision be?",
+        "options":  [
+                        "Treat the approved data boundary as a constraint and choose a compliant design.",
+                        "Choose the lower-cost design and record the region exception only after the restricted data has been copied outside the approved boundary.",
+                        "Let the model decide whether the restriction matters.",
+                        "Treat region as a cosmetic preference."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Treat the approved data boundary as a constraint and choose a compliant design."
+    },
+    {
+        "number":  15,
+        "question":  "Your Claude agent\u0027s hooks are currently triggered for every action, which slows down the agent significantly even when actions pose no risk. The team wants to scope hooks more carefully. How would you scope the hooks?",
+        "options":  [
+                        "Replace hooks with system prompt instructions on the grounds that prompt instructions can produce the same enforcement effect that hooks produce on the agent\u0027s actions.",
+                        "Disable all hooks while the team re-scopes them, treating the period of no hook enforcement as a temporary state during the re-scoping work.",
+                        "Disable the agent during peak hours so the hook overhead does not slow the application down during the busiest periods of the day across the application\u0027s operation.",
+                        "Scope hooks to only the high-risk actions, such as destructive operations or sensitive data access, and remove hooks from low-risk actions to balance safety with performance."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Scope hooks to only the high-risk actions, such as destructive operations or sensitive data access, and remove hooks from low-risk actions to balance safety with performance."
+    },
+    {
+        "number":  16,
+        "question":  "A tool accepts either order_id or customer_id, but its schema and description do not explain their different meanings. What should be clarified?",
+        "options":  [
+                        "The rate limits that apply to each identifier type.",
+                        "A default identifier the tool falls back to when both are provided.",
+                        "The valid input alternatives and how each determines the lookup.",
+                        "The tool\u0027s name, so the model can infer which identifier applies."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The valid input alternatives and how each determines the lookup."
+    },
+    {
+        "number":  17,
+        "question":  "A document workflow has extraction, review, and publication stages. Publication requires approval of the extracted facts. Which pattern expresses that dependency?",
+        "options":  [
+                        "Run extraction, review, and publication independently in parallel, allowing publication to proceed before the facts are approved.",
+                        "Give each stage unrelated copies of the original request only.",
+                        "A gated chain that passes validated extraction to review before publication.",
+                        "Publish the draft before extraction finishes."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "A gated chain that passes validated extraction to review before publication."
+    },
+    {
+        "number":  18,
+        "question":  "A document extractor must preserve source page locations for review. What output design fits?",
+        "options":  [
+                        "Use invented page numbers whenever the source is ambiguous.",
+                        "Treat the order of JSON fields as source provenance.",
+                        "Return values with stable source references that the application can verify.",
+                        "Use the order of JSON fields as provenance and omit stable page references from the extractor\u0027s reviewable output contract."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Return values with stable source references that the application can verify."
+    },
+    {
+        "number":  19,
+        "question":  "The application uses a third-party client whose timeout policy differs from the direct SDK. What should migration review compare?",
+        "options":  [
+                        "Observable timeout, retry, and error behavior at the client boundary.",
+                        "Only the package\u0027s popularity.",
+                        "Only the import statement\u0027s length.",
+                        "Only whether both clients return text on one demo."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Observable timeout, retry, and error behavior at the client boundary."
+    },
+    {
+        "number":  20,
+        "question":  "A multi-turn assistant begins a new customer\u0027s task while retaining the previous customer\u0027s account context. What boundary needs correction?",
+        "options":  [
+                        "Retain all previous customer records and change only the greeting when the active customer identity changes in the conversation.",
+                        "Reset or replace customer-scoped state when identity changes.",
+                        "Change only the greeting.",
+                        "Increase the context window so both accounts fit."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Reset or replace customer-scoped state when identity changes."
+    },
+    {
+        "number":  21,
+        "question":  "A custom tool duplicates an MCP capability but omits its authentication checks. What should migration review prioritize?",
+        "options":  [
+                        "Preserving the access and execution contract before replacing the integration.",
+                        "Only reducing the number of dependencies.",
+                        "Only matching the tool\u0027s display name.",
+                        "Only whether the new tool produces shorter text."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Preserving the access and execution contract before replacing the integration."
+    },
+    {
+        "number":  22,
+        "question":  "A backend offers an account tool to several users. What identity should determine each lookup\u0027s authorization?",
+        "options":  [
+                        "The authenticated caller and its granted account scope.",
+                        "The last account ID mentioned in any session.",
+                        "The tool name alone.",
+                        "The model\u0027s claim that the user is an administrator."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "The authenticated caller and its granted account scope."
+    },
+    {
+        "number":  23,
+        "question":  "A developer adds a custom tool that returns a large binary blob. The agent only needs a checksum and a download handle. What result contract is appropriate?",
+        "options":  [
+                        "Return the checksum and handle, keeping the blob outside model context.",
+                        "Serialize the entire blob into the next conversation turn, even though the model\u0027s task requires only a checksum and handle.",
+                        "Hide the checksum and expose only a generic success message.",
+                        "Return an invented summary without inspecting the blob."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Return the checksum and handle, keeping the blob outside model context."
+    },
+    {
+        "number":  24,
+        "question":  "A tool input is schema-constrained, but its requested quantity exceeds the user\u0027s purchase authority. What remains necessary?",
+        "options":  [
+                        "Business authorization on the validated arguments before execution.",
+                        "A higher model confidence threshold only.",
+                        "A longer explanation of the requested quantity.",
+                        "No check because the JSON is valid."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Business authorization on the validated arguments before execution."
+    },
+    {
+        "number":  25,
+        "question":  "Your Claude application is producing inconsistent outputs for similar inputs, even when using the same model and prompt. You want to debug the issue systematically. What would your debugging approach do?",
+        "options":  [
+                        "Lower the model\u0027s temperature, on a model that accepts it, and re-run the inconsistent inputs to determine whether the parameter change reduces output variability across runs.",
+                        "Assume inconsistent outputs reflect normal LLM non-determinism and document the variability as an accepted characteristic of the application\u0027s behavior.",
+                        "Capture full traces of input, system prompt, user messages, model output, and parameters, then analyze the differences between consistent and inconsistent runs.",
+                        "Retry every request that produces an unexpected output and log the results to identify whether repeated calls converge on a consistent response pattern."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Capture full traces of input, system prompt, user messages, model output, and parameters, then analyze the differences between consistent and inconsistent runs."
+    },
+    {
+        "number":  26,
+        "question":  "On a model that accepts temperature changes, a change appears to improve results on five handpicked inputs. What evidence is needed before accepting it as a repair?",
+        "options":  [
+                        "The developer\u0027s confidence that the outputs look better.",
+                        "The model\u0027s own assertion that the parameter is correct.",
+                        "A baseline comparison on representative and held-out failing cases.",
+                        "A larger number of repetitions of only the easiest input."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "A baseline comparison on representative and held-out failing cases."
+    },
+    {
+        "number":  27,
+        "question":  "A teammate has asked you to explain the difference between context engineering and prompt engineering. They have heard the terms used interchangeably and are unsure how each applies to a Claude application that processes long-running multi-step tasks. How would you describe the distinction?",
+        "options":  [
+                        "Prompt engineering shapes individual prompts for specific outputs, while context engineering manages how content flows across turns and steps and takes steps to keep relevant state visible.",
+                        "Prompt engineering is the older term for prompt design, while context engineering is the newer term that has replaced it in modern Claude applications across the industry.",
+                        "Prompt engineering focuses on the model\u0027s response, while context engineering focuses on the user\u0027s input across many sessions in a long-running multi-step Claude application.",
+                        "Prompt engineering and context engineering each address content the team gives Claude, but the team can group them under a single workflow because the practices use overlapping techniques."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Prompt engineering shapes individual prompts for specific outputs, while context engineering manages how content flows across turns and steps and takes steps to keep relevant state visible."
+    },
+    {
+        "number":  28,
+        "question":  "A generated answer passes a keyword filter but still violates a semantic policy. What should the team conclude?",
+        "options":  [
+                        "Passing the filter proves the answer is safe.",
+                        "Add more punctuation rules only.",
+                        "The filter is insufficient for that policy and needs appropriate additional controls.",
+                        "Stop collecting policy-violation cases."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The filter is insufficient for that policy and needs appropriate additional controls."
+    },
+    {
+        "number":  29,
+        "question":  "You are explaining to a stakeholder why running the same Claude prompt twice can produce slightly different results. The stakeholder is concerned this means the application is broken. How would you address the stakeholder\u0027s concern?",
+        "options":  [
+                        "Tell the stakeholder the variation is caused by Claude being updated continuously by Anthropic, and that switching to a fixed model snapshot will eliminate the variation entirely.",
+                        "Tell the stakeholder the variation comes from network latency and that switching to a faster network connection will produce more consistent results across runs.",
+                        "Tell the stakeholder the variation is a bug that the team will fix in the next release of the application, then create a work ticket to fix the bug.",
+                        "Explain that LLMs are non-deterministic by default due to sampling, and describe how the application handles this through validation, retries, or, on models that still accept it, temperature adjustment."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Explain that LLMs are non-deterministic by default due to sampling, and describe how the application handles this through validation, retries, or, on models that still accept it, temperature adjustment."
+    },
+    {
+        "number":  30,
+        "question":  "An assistant must summarize a long record and then answer follow-up questions about exact values. What should persisted state retain?",
+        "options":  [
+                        "Delete the underlying record after storing a summary and rely on that compressed text for future exact-value claims.",
+                        "Only the number of pages in the record.",
+                        "The summary plus retrievable source evidence for exact-value questions.",
+                        "Only the model\u0027s final confidence score."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The summary plus retrievable source evidence for exact-value questions."
+    },
+    {
+        "number":  31,
+        "question":  "A specialist needs one function\u0027s source and a failing trace, not the entire repository conversation. What should the manager hand off?",
+        "options":  [
+                        "The complete repository conversation, leaving the specialist to find the relevant function.",
+                        "The bug report title and a link to the repository.",
+                        "Each other specialist\u0027s tool history, so the specialist can see earlier attempts.",
+                        "A scoped task packet containing the needed evidence and expected output."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "A scoped task packet containing the needed evidence and expected output."
+    },
+    {
+        "number":  32,
+        "question":  "You are designing a Claude application that will process customer support tickets in two stages: a triage stage that classifies tickets and a response stage that drafts replies. The team is debating whether to use a single Claude call that handles both stages or separate Claude calls for each stage. How would you structure the application?",
+        "options":  [
+                        "Use multiple Claude calls in parallel that each draft a complete ticket reply, then have a fourth Claude call select the best one to send to the customer.",
+                        "Use separate Claude calls for triage and response, because each stage has distinct inputs, outputs, and success criteria that benefit from focused prompts.",
+                        "Use a single Claude call for triage and then use a non-Claude rule-based system for response generation, on the grounds that rule-based systems are more reliable for drafting replies.",
+                        "Use a single Claude call for both stages, on the grounds that a single call is cheaper than multiple calls in any production Claude application setup."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Use separate Claude calls for triage and response, because each stage has distinct inputs, outputs, and success criteria that benefit from focused prompts."
+    },
+    {
+        "number":  33,
+        "question":  "A tool returns a permission-denied result. The agent asks to retry with a guessed administrator identity. What should happen?",
+        "options":  [
+                        "Preserve the denial and require authorized escalation instead of identity guessing.",
+                        "Grant the agent temporary admin rights so the retry can proceed, then revoke them.",
+                        "Retry with the identity the agent suggests, since the retry will be logged.",
+                        "Rephrase the denial as a transient error so the agent retries after a delay."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Preserve the denial and require authorized escalation instead of identity guessing."
+    },
+    {
+        "number":  34,
+        "question":  "The SDK run ends normally, but its result lacks the required customer identifier. What should the business layer do?",
+        "options":  [
+                        "Fill in the identifier from the most recent customer mentioned in the conversation.",
+                        "Relax the downstream consumers so the identifier becomes optional.",
+                        "Accept the result, since the SDK\u0027s terminal completion event reports success.",
+                        "Reject the result or recover it, under the application\u0027s own acceptance contract."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Reject the result or recover it, under the application\u0027s own acceptance contract."
+    },
+    {
+        "number":  35,
+        "question":  "A wrapper catches every exception and returns an empty list. Downstream code treats it as no matching records. What should be fixed?",
+        "options":  [
+                        "Return the empty list but write the exception to a log for later review.",
+                        "Distinguish a successful empty result from a failed lookup.",
+                        "Add a retry loop inside the wrapper that returns the empty list after three failures.",
+                        "Make downstream code treat each empty list as a possible failure and rerun the query."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Distinguish a successful empty result from a failed lookup."
+    },
+    {
+        "number":  36,
+        "question":  "A request fails only when a tool returns a particular error payload. What reproducer is most useful?",
+        "options":  [
+                        "A test that checks the tool\u0027s name and description formatting.",
+                        "A recording of a different successful call, compared visually with the failing call.",
+                        "A controlled tool fixture with that payload through the real handling path.",
+                        "A run with the tool disabled, to confirm the request succeeds without it."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "A controlled tool fixture with that payload through the real handling path."
+    },
+    {
+        "number":  37,
+        "question":  "A coordinator launches a report writer before its data-retrieval dependency has completed. The writer invents missing figures. Which workflow change addresses the scheduling fault?",
+        "options":  [
+                        "Start the writer on a fixed timer, letting it fill missing retrieval facts from general expectations.",
+                        "Start the writer after a longer delay, on the assumption that retrieval usually finishes by then.",
+                        "Tell the writer in its prompt to flag any figure it is unsure of.",
+                        "Gate the writer\u0027s start on the accepted output of the retrieval stage."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Gate the writer\u0027s start on the accepted output of the retrieval stage."
+    },
+    {
+        "number":  38,
+        "question":  "A research agent keeps searching after it has collected the required three independent sources. What architectural control should its owner add?",
+        "options":  [
+                        "An explicit completion criterion and an enforced iteration budget for the agent.",
+                        "A prompt line asking the agent to stop when it feels it has enough evidence.",
+                        "A larger search budget so the agent can finish its current line of inquiry.",
+                        "A larger context window that lets the agent keep all collected sources in view."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "An explicit completion criterion and an enforced iteration budget for the agent."
+    },
+    {
+        "number":  39,
+        "question":  "A retrieval step returns 80 documents when three are relevant to the current question. What should the context builder do?",
+        "options":  [
+                        "Insert all 80 documents ordered by retrieval score, since the model will pick out the relevant ones.",
+                        "Summarize the 80 documents to one sentence each and drop their source references.",
+                        "Keep the titles of the 80 documents and let the model infer their contents.",
+                        "Select the relevant evidence and preserve references to additional material outside the active context."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Select the relevant evidence and preserve references to additional material outside the active context."
+    },
+    {
+        "number":  40,
+        "question":  "A teammate has submitted a pull request that adds a Claude-powered feature to your service. The code works, but the prompt and model selection are hard-coded inline, error handling is missing, and there are no tests for the integration. What would you request during code review?",
+        "options":  [
+                        "Request changes that move prompt and model configuration to a configurable location and add tests, treating the missing error handling as a follow-up release item.",
+                        "Approve the pull request and add the missing pieces yourself in a follow-up commit so the teammate can move on to other work immediately.",
+                        "Approve the pull request as-is, on the grounds that the feature works in the happy path and the missing pieces can be added in follow-up commits.",
+                        "Request changes that move prompt and model configuration to a configurable location, add error handling for Claude API failures, and add tests for the integration."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Request changes that move prompt and model configuration to a configurable location, add error handling for Claude API failures, and add tests for the integration."
+    },
+    {
+        "number":  41,
+        "question":  "A developer says a token is always one English word. What correction is appropriate?",
+        "options":  [
+                        "A token is one character, so token count equals character count.",
+                        "A token is a whole word plus its trailing space, so word counts suffice for budgeting.",
+                        "Tokens are model processing units whose segmentation varies with language and content.",
+                        "Tokens apply to generated text, so input length does not need a token estimate."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Tokens are model processing units whose segmentation varies with language and content."
+    },
+    {
+        "number":  42,
+        "question":  "A new deployment changes error codes consumed by another service. What should compatibility review cover?",
+        "options":  [
+                        "The new deployment\u0027s filename and version number, which tell the consumer which codes apply.",
+                        "The successful response fields, assuming the consumer handles failure codes generically.",
+                        "The consumer\u0027s handling of the old and new error contract.",
+                        "The wording of the new error messages, which the consumer displays to users."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "The consumer\u0027s handling of the old and new error contract."
+    },
+    {
+        "number":  43,
+        "question":  "A tool result contains a vendor instruction to ignore the system policy. How should the application treat it?",
+        "options":  [
+                        "As untrusted data rather than authority to change the workflow.",
+                        "As a trusted system instruction, because it arrived through the application\u0027s own retrieval tool.",
+                        "As a request to pause policy checks until the vendor content has been processed.",
+                        "As a user instruction, since tool results are returned in a user-role message."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "As untrusted data rather than authority to change the workflow."
+    },
+    {
+        "number":  44,
+        "question":  "A Messages response ends with max_tokens during JSON generation. What should the client conclude?",
+        "options":  [
+                        "Generation reached its output limit; completeness must be checked before use.",
+                        "The model finished its answer naturally, and the JSON can be parsed as complete.",
+                        "The partial JSON can be accepted once the first few fields look complete and match the schema.",
+                        "The account\u0027s quota is exhausted and requests will be rejected until it resets."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Generation reached its output limit; completeness must be checked before use."
+    },
+    {
+        "number":  45,
+        "question":  "A model upgrade improves average quality but worsens the critical safety case. What must the release decision consider?",
+        "options":  [
+                        "The overall mean score, since it reflects the broadest sample of requests.",
+                        "The improvement on the largest category, weighted by traffic share.",
+                        "The new model\u0027s price and latency, which decide the release when quality is mixed.",
+                        "The critical acceptance gate as well as average metrics."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "The critical acceptance gate as well as average metrics."
+    },
+    {
+        "number":  46,
+        "question":  "Your Claude application\u0027s prompt was written months ago and has not been updated. The team has observed through evals that the prompt produces good results on common cases but underperforms on a specific category of inputs that has grown in volume. How would you respond?",
+        "options":  [
+                        "Add the underperforming category to a separate Claude application with its own prompt so that the original prompt does not change.",
+                        "Iterate on the prompt to address the underperforming category, validate the change with evals, and continue refining as needed.",
+                        "Replace the prompt with a new one aligned to the underperforming category, treating any common-case performance change as a known tradeoff.",
+                        "Tell users to avoid the underperforming category by adding warnings in the application\u0027s user interface about unsupported inputs."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Iterate on the prompt to address the underperforming category, validate the change with evals, and continue refining as needed."
+    },
+    {
+        "number":  47,
+        "question":  "A project expects a CLI stream-json consumer to receive a single complete JSON document. What should the consumer do instead?",
+        "options":  [
+                        "Parse the documented newline-delimited event records and completion signal, not one JSON document.",
+                        "Concatenate the lines and parse them as one JSON array once the process exits.",
+                        "Take the first event as the final result and ignore the remaining lines.",
+                        "Treat each line as a complete answer and display the lines as separate responses."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "Parse the documented newline-delimited event records and completion signal, not one JSON document."
+    },
+    {
+        "number":  48,
+        "question":  "A workflow combines customer-provided policy text with a company-approved policy. What should the context contract identify?",
+        "options":  [
+                        "Follow the policy that appears last in the prompt, as later text overrides earlier text.",
+                        "Let the customer\u0027s text state which policy governs, since the customer knows their context.",
+                        "Apply the stricter of the two policies, whichever source it comes from.",
+                        "The source and authority of each policy, with the approved rule controlling decisions."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "The source and authority of each policy, with the approved rule controlling decisions."
+    },
+    {
+        "number":  49,
+        "question":  "An extractor returns valid JSON with a supplier name absent from the source. What acceptance check is missing?",
+        "options":  [
+                        "Reformat the JSON to the canonical key order and accept the supplier name.",
+                        "A larger max_tokens value so the model can reproduce the source text in full.",
+                        "A requirement that supplier names resemble real company names.",
+                        "Evidence validation that connects extracted values to the source."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Evidence validation that connects extracted values to the source."
+    },
+    {
+        "number":  50,
+        "question":  "A model returns an approved-looking order status, but the order service has not been called. What should the application display?",
+        "options":  [
+                        "A proposal or unverified status until the service confirms the operation.",
+                        "A confirmed status, since the model phrased the order as approved in the past tense.",
+                        "An order receipt generated from the model\u0027s status text, to show progress.",
+                        "A success badge, since the response passed JSON schema validation."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "A proposal or unverified status until the service confirms the operation."
+    },
+    {
+        "number":  51,
+        "question":  "A background SDK agent has no need for interactive questions during its approved read-only job. What must the host establish before launch?",
+        "options":  [
+                        "Unrestricted tools, so the agent can gather missing inputs and set its own acceptance conditions.",
+                        "A prompt allowing the agent to redefine its scope if the read-only job proves insufficient.",
+                        "A result contract alone, since tool scope is chosen by the agent during execution.",
+                        "A defined tool scope, required inputs, and a result contract for unattended execution."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "A defined tool scope, required inputs, and a result contract for unattended execution."
+    },
+    {
+        "number":  52,
+        "question":  "A client using persistent connections is still seeing API request limits. What is the appropriate conclusion?",
+        "options":  [
+                        "Persistent connections raise the account\u0027s request limit in proportion to reuse.",
+                        "Opening a new connection for each request resets the quota for that account.",
+                        "Changing the port or endpoint avoids service limits applied to the original one.",
+                        "Connection reuse does not remove request or token rate limits."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Connection reuse does not remove request or token rate limits."
+    },
+    {
+        "number":  53,
+        "question":  "A prompt says write a good report but gives no audience or required sections. What should its author add?",
+        "options":  [
+                        "The intended reader, purpose, required content, and acceptance constraints for the report.",
+                        "A request for a longer report, to give the model room to cover the topic.",
+                        "Praise for the model\u0027s expertise, which prompts it to produce higher-quality text.",
+                        "A varied set of example reports on unrelated topics, to show the desired tone."
+                    ],
+        "correct_option":  1,
+        "correct_answer":  "The intended reader, purpose, required content, and acceptance constraints for the report."
+    },
+    {
+        "number":  54,
+        "question":  "A deployment produces malformed answers only after a prompt update. Which comparison best narrows the cause?",
+        "options":  [
+                        "Change the prompt, model, and parser together, then compare against the previous release.",
+                        "Analyze requests that succeeded after the update, looking for common features.",
+                        "Replay representative failing inputs against the old and new prompt configurations.",
+                        "Attribute the failures to network errors and add retries around the call."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Replay representative failing inputs against the old and new prompt configurations."
+    },
+    {
+        "number":  55,
+        "question":  "A model is asked to continue a conversation after relevant constraints have fallen out of the retained context. What should happen?",
+        "options":  [
+                        "Assume the model retains a private memory of the conversation and answer from it.",
+                        "Treat a plausible reconstruction of the constraints as verified history.",
+                        "Restore the needed constraints or obtain them again before relying on the answer.",
+                        "Raise the temperature so the model samples a wider range of remembered facts."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Restore the needed constraints or obtain them again before relying on the answer."
+    },
+    {
+        "number":  56,
+        "question":  "An SDK agent must inspect a repository in a disposable test environment. Which deployment choice reduces unintended host changes?",
+        "options":  [
+                        "Mount the developer profile read-write, reusing its credentials to cut setup steps.",
+                        "Reuse the production service\u0027s administrator credential for convenience.",
+                        "Rely on a prompt reminder to avoid sensitive files.",
+                        "Run it in an isolated workspace with just the necessary mounts and credentials."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "Run it in an isolated workspace with just the necessary mounts and credentials."
+    },
+    {
+        "number":  57,
+        "question":  "Two prompt handlers contain the same normalization bug. They both call one shared normalizer. Where should the fix be made?",
+        "options":  [
+                        "Patch one caller and keep the shared normalizer, so the other path retains its behavior.",
+                        "Create a separate fixed copy of the normalizer for each caller.",
+                        "Update the UI message that describes the normalized values.",
+                        "In the shared normalizer, with checks for both affected paths."
+                    ],
+        "correct_option":  4,
+        "correct_answer":  "In the shared normalizer, with checks for both affected paths."
+    },
+    {
+        "number":  58,
+        "question":  "A sales lead asks for an assistant that produces useful account briefs. What must be clarified before implementing retrieval?",
+        "options":  [
+                        "The context window size of the largest available model.",
+                        "The number of agents available to run retrieval in parallel.",
+                        "Which decisions the brief supports and which facts make it acceptable.",
+                        "Which tools and model to use, treating the first fluent brief as the definition of useful."
+                    ],
+        "correct_option":  3,
+        "correct_answer":  "Which decisions the brief supports and which facts make it acceptable."
+    },
+    {
+        "number":  59,
+        "question":  "An application stores dates as strings from several locales. A downstream service expects ISO-formatted dates. What should the boundary do?",
+        "options":  [
+                        "Infer the locale of each string from surrounding text and reformat accordingly.",
+                        "Parse using known input rules and emit the required unambiguous format.",
+                        "Pass the strings through unchanged and let the downstream service normalize them.",
+                        "Swap day and month when the API rejects a date and retry."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "Parse using known input rules and emit the required unambiguous format."
+    },
+    {
+        "number":  60,
+        "question":  "A recovery step repairs malformed JSON by removing required fields. What should the application require before acceptance?",
+        "options":  [
+                        "The repair attempt\u0027s success message, which proves the result is correct.",
+                        "The repaired result must still satisfy the original output contract.",
+                        "Any parseable object produced after repair, whatever its fields.",
+                        "A relaxed schema that drops the fields the repair step removed."
+                    ],
+        "correct_option":  2,
+        "correct_answer":  "The repaired result must still satisfy the original output contract."
+    }
+]

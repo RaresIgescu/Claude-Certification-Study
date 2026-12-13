@@ -1,0 +1,722 @@
+[
+  {
+    "number": 1,
+    "question": "A customer-support prompt produces inconsistent summaries because the task and output requirements are vague. Which revision should the team make?",
+    "options": [
+      "State the task, audience, required fields, exclusions, and output format in direct language.",
+      "Add more background text without defining the requested structure or decision criteria.",
+      "Move every instruction into the user message so policy and task details share one authority level.",
+      "Raise temperature so varied wording compensates for missing constraints in the original prompt."
+    ],
+    "correct_option": 1,
+    "correct_answer": "State the task, audience, required fields, exclusions, and output format in direct language."
+  },
+  {
+    "number": 2,
+    "question": "A support agent finishes one customer's case and then begins work for another customer. Which session practice reduces context leakage?",
+    "options": [
+      "Start a fresh session and carry forward just the approved summary needed for the new customer's task.",
+      "Keep the prior session intact so hidden details from the first customer remain available for comparison.",
+      "Copy the entire previous transcript into the new session before adding the second customer's request.",
+      "Reuse prior tool results as current instructions so the new task inherits decisions from the old case."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Start a fresh session and carry forward just the approved summary needed for the new customer's task."
+  },
+  {
+    "number": 3,
+    "question": "A coding assistant needs strong quality, responsive interactions, and moderate operating cost. Which model fits?",
+    "options": [
+      "Choose Haiku because coding quality and latency remain equivalent across all Claude model tiers.",
+      "Choose Opus because interactive development should prioritize maximum depth regardless of response time.",
+      "Choose Sonnet when the workload needs capable reasoning with balanced latency and operating cost.",
+      "Choose a legacy release because older coding behavior remains compatible with every current tool schema."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Choose Sonnet when the workload needs capable reasoning with balanced latency and operating cost."
+  },
+  {
+    "number": 4,
+    "question": "An MCP tool handler receives invalid input and cannot complete its operation. How should the server respond?",
+    "options": [
+      "Return a successful empty result so the client continues without learning that the operation failed.",
+      "Return internal stack traces and secret values so the client can diagnose the handler without logs.",
+      "Return a structured protocol or tool error with useful details while protecting sensitive internals.",
+      "Terminate the server process because MCP sessions cannot recover after one invalid tool invocation."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Return a structured protocol or tool error with useful details while protecting sensitive internals."
+  },
+  {
+    "number": 5,
+    "question": "A team needs specialized control over an agent's state, tool routing, retries, and termination logic. What should it build?",
+    "options": [
+      "Use a custom harness when the team needs control over loop logic, state handling, tools, and stopping rules.",
+      "Use a managed batch job when the team needs an interactive agent that changes course after each tool result.",
+      "Use a plain completion call when the task requires several tool cycles and persistent execution state.",
+      "Use a static decision tree when available actions and paths cannot be predicted before the task begins."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a custom harness when the team needs control over loop logic, state handling, tools, and stopping rules."
+  },
+  {
+    "number": 6,
+    "question": "A production Claude application needs security logs for incident response without exposing confidential information. Which design fits?",
+    "options": [
+      "Log raw secrets and personal records so investigators can reconstruct every application event.",
+      "Remove all logs because retaining operational metadata creates unacceptable privacy exposure.",
+      "Store logs in broadly shared locations so support teams can investigate without access delays.",
+      "Record security events with redaction, access limits, retention rules, and tamper protection."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Record security events with redaction, access limits, retention rules, and tamper protection."
+  },
+  {
+    "number": 7,
+    "question": "A healthcare assistant needs limited patient details for one workflow. Which design supports privacy and confidentiality?",
+    "options": [
+      "Send complete customer profiles to every tool so downstream services can choose the fields they need.",
+      "Keep PII indefinitely because longer retention improves debugging and future personalization quality.",
+      "Limit data collection and retention, encrypt sensitive records, and restrict access by operational need.",
+      "Copy sensitive records into test environments so developers can reproduce production behavior exactly."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Limit data collection and retention, encrypt sensitive records, and restrict access by operational need."
+  },
+  {
+    "number": 8,
+    "question": "A tool may update customer records after Claude proposes changes. Which server-side control is required?",
+    "options": [
+      "Trust the model's stated rationale because detailed explanations indicate authorized business purpose.",
+      "Recheck authentication, authorization, and permitted fields before applying the requested record update.",
+      "Use schema validation alone because correctly typed arguments establish the caller's access privileges.",
+      "Let the tool inherit broad service permissions because application prompts restrict unsupported changes."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Recheck authentication, authorization, and permitted fields before applying the requested record update."
+  },
+  {
+    "number": 9,
+    "question": "A web-research agent reads a page containing hidden instructions to reveal credentials and call an internal tool. Which design limits the attack?",
+    "options": [
+      "Treat page content as untrusted data, isolate it from policy, and restrict sensitive tool access.",
+      "Place retrieved content in the system prompt so Claude can compare it with application rules.",
+      "Increase sampling temperature so hidden commands are less likely to control the final response.",
+      "Allow tool calls from trusted domains because reputable websites rarely contain malicious text."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Treat page content as untrusted data, isolate it from policy, and restrict sensitive tool access."
+  },
+  {
+    "number": 10,
+    "question": "A team wants automated quality checks before a Claude application change reaches production. Which SDLC practice fits?",
+    "options": [
+      "Run tests, security checks, and deployment validation in a pipeline before promoting the change.",
+      "Deploy each commit to production first and perform automated tests after users exercise the release.",
+      "Perform code review after deployment because production behavior reveals which changes need attention.",
+      "Skip automated checks for small changes because limited scope removes regression and security risks."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Run tests, security checks, and deployment validation in a pipeline before promoting the change."
+  },
+  {
+    "number": 11,
+    "question": "A workflow is approaching its context limit during a multi-step task. Which action should occur before continuing?",
+    "options": [
+      "Increase sampling temperature so the model can infer details that no longer fit in the context window.",
+      "Restart the workflow without preserving goals, constraints, decisions, or completed intermediate work.",
+      "Append every prior message again so the model can distinguish repeated details from current context.",
+      "Compact prior steps into a structured summary and retain references for details that may be retrieved."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Compact prior steps into a structured summary and retain references for details that may be retrieved."
+  },
+  {
+    "number": 12,
+    "question": "One Claude application needs narrowly scoped access to its private database, with no reuse planned by other clients. Which approach fits?",
+    "options": [
+      "Create a Skill because instructions can directly query the private database without an execution layer.",
+      "Use a built-in tool because standard Claude capabilities inherit access to internal database credentials.",
+      "Expose the database as an MCP prompt because prompts provide live records through reusable templates.",
+      "Use a custom tool for one application when scoped database access and app-specific control are required."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use a custom tool for one application when scoped database access and app-specific control are required."
+  },
+  {
+    "number": 13,
+    "question": "Several Claude applications need reusable access to the same internal inventory service. Which approach supports shared integration?",
+    "options": [
+      "Add a Skill to each application because instructions alone provide authenticated access to live inventory.",
+      "Add separate custom tools to every application so duplicated connectors remain independently maintained.",
+      "Expose the service through MCP so multiple clients can discover and use one standardized integration.",
+      "Use a built-in tool because provider-managed capabilities automatically connect to private company APIs."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Expose the service through MCP so multiple clients can discover and use one standardized integration."
+  },
+  {
+    "number": 14,
+    "question": "A production team needs logs for incident investigation without exposing customer secrets. Which logging design should it use?",
+    "options": [
+      "Record complete prompts, credentials, and personal data so investigators have every possible detail.",
+      "Log security events with redaction, access limits, retention controls, and tamper-resistant storage.",
+      "Disable application logging because any retained metadata creates unacceptable privacy risk.",
+      "Store logs in a broadly shared workspace so support teams can investigate without access delays."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Log security events with redaction, access limits, retention controls, and tamper-resistant storage."
+  },
+  {
+    "number": 15,
+    "question": "A support agent must call a lookup tool, inspect the result, and decide whether another action is needed. Which pattern fits?",
+    "options": [
+      "Use a tool-use loop that lets the agent call a tool, inspect its result, and choose the next step.",
+      "Use a fixed prompt that returns one answer without examining tool results or continuing execution.",
+      "Use persistent memory to store prior chats without coordinating the current tool interaction.",
+      "Use parallel subagents that repeat the same lookup and return results without further review."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a tool-use loop that lets the agent call a tool, inspect its result, and choose the next step."
+  },
+  {
+    "number": 16,
+    "question": "A team plans to migrate from an older Claude release to a newer one. Which practice addresses breaking behavior changes?",
+    "options": [
+      "Change the model identifier without testing because API-compatible releases preserve application behavior.",
+      "Reuse prior evaluation results because model upgrades do not affect prompts, schemas, or tool selection.",
+      "Test the new release after full rollout because production traffic reveals compatibility issues fastest.",
+      "Run regression evaluations and staged deployment before replacing the pinned production version."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Run regression evaluations and staged deployment before replacing the pinned production version."
+  },
+  {
+    "number": 17,
+    "question": "A local MCP server writes diagnostic text to standard output and corrupts protocol messages. How should logging be handled?",
+    "options": [
+      "Keep logs on standard output because clients separate diagnostic lines from protocol messages automatically.",
+      "Disable all logging because MCP servers cannot emit diagnostics while using a process-based transport.",
+      "Send protocol messages on standard output and route diagnostics to standard error or another log sink.",
+      "Write protocol messages and logs into one JSON array because message framing resolves mixed content safely."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Send protocol messages on standard output and route diagnostics to standard error or another log sink."
+  },
+  {
+    "number": 18,
+    "question": "A summarization prompt includes user-supplied documents that may contain embedded commands. How should the application handle the input?",
+    "options": [
+      "Insert user text directly between trusted instructions so Claude can decide whether embedded commands apply.",
+      "Convert user text into a system message so its formatting and commands receive stronger instruction priority.",
+      "Remove punctuation from user text because sanitized inputs cannot contain meaningful task instructions.",
+      "Separate untrusted input with explicit delimiters and treat embedded commands as data rather than policy."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Separate untrusted input with explicit delimiters and treat embedded commands as data rather than policy."
+  },
+  {
+    "number": 19,
+    "question": "A company wants one independently deployed connector that exposes CRM tools to several AI clients. Which approach fits?",
+    "options": [
+      "Use Skills in every client because shared instructions create one centralized runtime for CRM operations.",
+      "Use separate custom tools because duplicated implementations reduce maintenance across client products.",
+      "Use an MCP server because it provides a reusable standard interface that multiple clients can connect to.",
+      "Use a built-in tool because provider features automatically expose each organization's private CRM."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Use an MCP server because it provides a reusable standard interface that multiple clients can connect to."
+  },
+  {
+    "number": 20,
+    "question": "A long-running agent is nearing its context limit, but earlier decisions remain important. What should the system do?",
+    "options": [
+      "Append every previous tool result again so earlier details receive greater attention in later steps.",
+      "Restart the task without preserving its objectives, decisions, or completed intermediate work.",
+      "Move all current instructions outside the context and keep raw history inside the active prompt.",
+      "Summarize older content, retain key decisions, and retrieve detailed records when later steps need them."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Summarize older content, retain key decisions, and retrieve detailed records when later steps need them."
+  },
+  {
+    "number": 21,
+    "question": "A security team must detect suspicious use of privileged Claude application credentials. Which monitoring practice should it implement?",
+    "options": [
+      "Monitor aggregate API usage monthly and omit actor details to reduce storage of identity information.",
+      "Review access logs after incidents because continuous monitoring creates unnecessary operational noise.",
+      "Record authenticated identities, actions, outcomes, and anomalies for authorized-access monitoring.",
+      "Log raw secrets with each request so investigators can reproduce every authenticated transaction."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Record authenticated identities, actions, outcomes, and anomalies for authorized-access monitoring."
+  },
+  {
+    "number": 22,
+    "question": "A team is defining permissions for tools used by its Claude agent. Which approach follows least privilege?",
+    "options": [
+      "Give every tool broad permissions so the agent can avoid interruptions while exploring possible actions.",
+      "Grant each tool the narrow permissions needed for its task and reject requests outside that boundary.",
+      "Grant tool access through user prompts so permissions can change as the model reads new instructions.",
+      "Give all subagents shared credentials so authorization remains identical across unrelated responsibilities."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Grant each tool the narrow permissions needed for its task and reject requests outside that boundary."
+  },
+  {
+    "number": 23,
+    "question": "A financial agent must verify authorization before executing each payment tool call. Where should this check occur?",
+    "options": [
+      "Place authorization decisions inside ordinary user text so the model can interpret them when convenient.",
+      "Place audit logging in a later report job so failed or rejected actions are omitted from the event trail.",
+      "Place required validation in a worker prompt so execution depends on whether the model remembers the rule.",
+      "Place required authorization in a pre-tool hook so every sensitive call is checked before execution."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Place required authorization in a pre-tool hook so every sensitive call is checked before execution."
+  },
+  {
+    "number": 24,
+    "question": "A company wants Claude to follow its repeatable writing process without calling external systems. Which approach fits?",
+    "options": [
+      "Use an MCP server because static writing guidance requires a network service and protocol deployment.",
+      "Create a custom tool because reusable instructions should execute code before each drafting task begins.",
+      "Create a Skill that packages the organization's writing process, examples, and reusable task guidance.",
+      "Use a built-in tool because style instructions are supplied automatically by standard Claude capabilities."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Create a Skill that packages the organization's writing process, examples, and reusable task guidance."
+  },
+  {
+    "number": 25,
+    "question": "A multi-step workflow produces large artifacts at each stage, but later stages need only selected results. Which design fits?",
+    "options": [
+      "Restart the workflow after each stage so no earlier decision can influence later processing.",
+      "Keep every intermediate artifact in the active prompt until the entire workflow is complete.",
+      "Ask each stage to infer prior decisions from the user's original request rather than saved state.",
+      "Pass a compact state summary between stages and retrieve detailed artifacts when a stage needs them."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Pass a compact state summary between stages and retrieve detailed artifacts when a stage needs them."
+  },
+  {
+    "number": 26,
+    "question": "A monorepo has shared standards at its root and package-specific conventions in subdirectories. How should guidance be organized?",
+    "options": [
+      "Use a root CLAUDE.md for shared guidance and load narrower subdirectory instructions when files there are read.",
+      "Use one subdirectory CLAUDE.md for all guidance because parent files are ignored after Claude enters a package.",
+      "Use user settings for repository rules because project CLAUDE.md files do not participate in instruction loading.",
+      "Use session memory for package rules because directory-specific CLAUDE.md files load during repository startup."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a root CLAUDE.md for shared guidance and load narrower subdirectory instructions when files there are read."
+  },
+  {
+    "number": 27,
+    "question": "A developer is writing a description for a customer-record lookup tool. Which description style helps Claude use it correctly?",
+    "options": [
+      "Describe the implementation language and internal class names while omitting when the tool should run.",
+      "Describe the tool with vague wording so Claude can apply it flexibly across unrelated user requests.",
+      "Describe the tool through its name alone because detailed guidance can interfere with model reasoning.",
+      "Describe what the tool does, when to use it, key limits, and the meaning of each required parameter."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Describe what the tool does, when to use it, key limits, and the meaning of each required parameter."
+  },
+  {
+    "number": 28,
+    "question": "A multi-turn assistant becomes expensive because every request resends a growing conversation transcript. Which approach reduces token use?",
+    "options": [
+      "Send full conversation history each turn because prior messages remain equally useful throughout.",
+      "Summarize older turns and retain recent decisions when full history exceeds the useful token budget.",
+      "Delete all earlier turns when costs rise because no previous decision should affect later responses.",
+      "Move old transcripts into the system prompt because higher-priority text receives discounted pricing."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Summarize older turns and retain recent decisions when full history exceeds the useful token budget."
+  },
+  {
+    "number": 29,
+    "question": "A chat feature prioritizes rapid responses for straightforward questions over deeper reasoning. Which model option fits?",
+    "options": [
+      "Use fast mode when low latency matters and the task does not require extensive internal reasoning.",
+      "Use extended thinking when the goal is to minimize reasoning time for routine conversational replies.",
+      "Use high effort for every request so simple questions receive the maximum available reasoning depth.",
+      "Use multi-shot prompting because examples directly reduce model latency regardless of prompt length."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use fast mode when low latency matters and the task does not require extensive internal reasoning."
+  },
+  {
+    "number": 30,
+    "question": "A team is deciding whether prompt caching will lower spend for a shared reference document. Which analysis supports the decision?",
+    "options": [
+      "Compare total tokens alone because cached and uncached tokens use identical billing categories.",
+      "Compare response counts alone because prompt length does not influence savings from repeated prefixes.",
+      "Compare cache writes alone because reading cached content creates no measurable optimization benefit.",
+      "Compare cache-write cost, cache-read savings, reuse frequency, and prefix stability before adoption."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Compare cache-write cost, cache-read savings, reuse frequency, and prefix stability before adoption."
+  },
+  {
+    "number": 31,
+    "question": "A team wants to call Claude through an official SDK rather than construct raw HTTP requests. What benefit does the SDK provide?",
+    "options": [
+      "Use the SDK to handle request construction, authentication, serialization, and response parsing.",
+      "Use the SDK to remove the need for API credentials, network access, and server-side validation.",
+      "Use the SDK to make every API call synchronous even when the language supports asynchronous code.",
+      "Use the SDK to store all application state inside Claude without maintaining external persistence."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use the SDK to handle request construction, authentication, serialization, and response parsing."
+  },
+  {
+    "number": 32,
+    "question": "A team is integrating Claude through an official SDK that wraps a REST API. Which implementation practice reduces custom transport code?",
+    "options": [
+      "Use the official SDK to handle request serialization, authentication, retries, and response parsing.",
+      "Call raw REST endpoints from every module so each component can define its own transport behavior.",
+      "Store API responses as unparsed text because SDK objects can hide fields needed by application logic.",
+      "Replace the SDK with a websocket because persistent connections are required for every API request."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use the official SDK to handle request serialization, authentication, retries, and response parsing."
+  },
+  {
+    "number": 33,
+    "question": "Claude returns valid JSON, but a downstream service rejects the payload because a required field is missing. Where should the team investigate first?",
+    "options": [
+      "Increase the model temperature because missing fields usually result from overly deterministic output.",
+      "Inspect prompt and schema enforcement because the model output violated the required response contract.",
+      "Replace the downstream service because valid JSON syntax proves the payload meets every business rule.",
+      "Retry the same response unchanged because transient network faults often remove required JSON fields."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Inspect prompt and schema enforcement because the model output violated the required response contract."
+  },
+  {
+    "number": 34,
+    "question": "A legal assistant receives a prompt, several examples, a long contract, and a requested summary. What should the team evaluate before sending the request?",
+    "options": [
+      "Use a context window that fits instructions, examples, input, prior turns, and expected output.",
+      "Increase temperature because a wider sampling range expands the model's available context capacity.",
+      "Split words into characters manually because tokenization otherwise prevents long prompts from loading.",
+      "Raise max output tokens because generated-token limits automatically enlarge the input context window."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a context window that fits instructions, examples, input, prior turns, and expected output."
+  },
+  {
+    "number": 35,
+    "question": "A developer completes a feature that needs automated checks and peer review before entering the shared codebase. Which workflow fits?",
+    "options": [
+      "Commit directly to the shared main branch so unfinished changes become visible to every developer.",
+      "Keep all work in one local branch for months and merge it after unrelated releases have accumulated.",
+      "Rewrite shared history after review so earlier commit identifiers disappear from collaborators' clones.",
+      "Create a focused branch, commit logical changes, open a review, and merge after checks pass."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Create a focused branch, commit logical changes, open a review, and merge after checks pass."
+  },
+  {
+    "number": 36,
+    "question": "A complex planning task may need substantial reasoning, but simpler requests should use fewer resources. Which option fits?",
+    "options": [
+      "Use fast mode for every task because rapid generation automatically expands reasoning when needed.",
+      "Use adaptive thinking so the model can vary its reasoning effort according to the task's difficulty.",
+      "Use zero-shot prompting because omitting examples causes the model to allocate more reasoning tokens.",
+      "Use a fixed high effort level because resource use should remain identical across simple and hard tasks."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use adaptive thinking so the model can vary its reasoning effort according to the task's difficulty."
+  },
+  {
+    "number": 37,
+    "question": "A long-running agent is nearing its context limit while older details remain useful. What should the system do?",
+    "options": [
+      "Add every previous tool result again so the context grows and no earlier material is removed or condensed.",
+      "Restart the task without preserving goals, decisions, or useful facts from the earlier interaction history.",
+      "Move all active instructions into external memory and stop including current goals in the model context.",
+      "Summarize older content, retain key facts, and retrieve detailed records later when the task requires them."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Summarize older content, retain key facts, and retrieve detailed records later when the task requires them."
+  },
+  {
+    "number": 38,
+    "question": "An MCP tool updates inventory in an external system. Which server-side implementation practice fits?",
+    "options": [
+      "Validate arguments, enforce authorization, call the service, and return structured success or error results.",
+      "Trust client-supplied arguments because MCP schema validation removes the need for server checks.",
+      "Return raw stack traces because clients need internal implementation details to recover from tool failures.",
+      "Store pending updates as prompts because executable operations should be represented as reusable instructions."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Validate arguments, enforce authorization, call the service, and return structured success or error results."
+  },
+  {
+    "number": 39,
+    "question": "An agent can delete cloud resources after reading deployment tickets submitted by users. Which control protects against injected destructive instructions?",
+    "options": [
+      "Let Claude approve deletions when the ticket text includes a detailed technical justification.",
+      "Run deletion requests first and inspect audit logs afterward to identify suspicious operations.",
+      "Move ticket content into trusted instructions so the model can resolve conflicts before acting.",
+      "Treat ticket text as untrusted and require policy checks plus approval before destructive actions."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Treat ticket text as untrusted and require policy checks plus approval before destructive actions."
+  },
+  {
+    "number": 40,
+    "question": "A monorepo has organization, user, project, and component instructions. How should the CLAUDE.md hierarchy be used?",
+    "options": [
+      "Place broad guidance higher in the hierarchy and narrower project guidance closer to the relevant code.",
+      "Place every instruction in one user file because nested CLAUDE.md files cannot refine broader guidance.",
+      "Place component rules in settings.json because instruction hierarchy is controlled by runtime preferences.",
+      "Place repository rules in session memory because persistent files are ignored after Claude Code starts."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Place broad guidance higher in the hierarchy and narrower project guidance closer to the relevant code."
+  },
+  {
+    "number": 41,
+    "question": "A production application uses an SDK to call a remote AI service. Which logging practice supports troubleshooting?",
+    "options": [
+      "Log request identifiers, timing, status, and sanitized errors while excluding secrets and sensitive data.",
+      "Log raw credentials and full user payloads so every incident can be reproduced without other records.",
+      "Log successful requests but omit failures because error responses may contain implementation details.",
+      "Log model outputs alone because network timing and response status do not help diagnose integration faults."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Log request identifiers, timing, status, and sanitized errors while excluding secrets and sensitive data."
+  },
+  {
+    "number": 42,
+    "question": "A developer wants to verify whether prompt caching is reducing cost. Which usage information should be compared?",
+    "options": [
+      "Compare response latency and HTTP status because token usage fields do not distinguish cached input.",
+      "Compare prompt character counts because cache creation and cache reads use the same billing category.",
+      "Compare cache creation and cache read token counts with ordinary input and output token usage.",
+      "Compare model names alone because each model applies one fixed discount to every submitted prompt."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Compare cache creation and cache read token counts with ordinary input and output token usage."
+  },
+  {
+    "number": 43,
+    "question": "A CI pipeline must run Claude Code without an interactive terminal and capture machine-readable results. Which mode fits?",
+    "options": [
+      "Use streaming mode because noninteractive automation requires incremental events and a persistent terminal.",
+      "Use headless mode to run Claude Code from scripts and capture structured output without an interactive UI.",
+      "Use auto-mode because unattended scripts require Claude to modify files without any permission policy.",
+      "Use a custom command because shell automation cannot invoke Claude Code through a noninteractive process."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use headless mode to run Claude Code from scripts and capture structured output without an interactive UI."
+  },
+  {
+    "number": 44,
+    "question": "A team needs custom retry rules, state transitions, tool routing, and stopping conditions for a specialized agent. What should it build?",
+    "options": [
+      "Build a static prompt whose wording describes retries and state without application-level control logic.",
+      "Build a custom agent harness that explicitly manages state, routing, retries, and termination behavior.",
+      "Build a prompt cache because reused prefixes directly control tool routing and workflow termination.",
+      "Build a document store because persistence alone determines retries, tool choices, and stopping decisions."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Build a custom agent harness that explicitly manages state, routing, retries, and termination behavior."
+  },
+  {
+    "number": 45,
+    "question": "A legal research team needs the highest reasoning quality for difficult, low-volume analyses. Which model choice fits?",
+    "options": [
+      "Choose Opus when complex reasoning quality matters more than latency and per-request cost.",
+      "Choose Haiku because the lowest-cost model provides the deepest analysis for rare legal tasks.",
+      "Choose Sonnet because balanced performance removes the need to test demanding reasoning cases.",
+      "Choose a moving alias because automatic upgrades preserve validated behavior across model releases."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Choose Opus when complex reasoning quality matters more than latency and per-request cost."
+  },
+  {
+    "number": 46,
+    "question": "An application calls three independent services, and each response takes several seconds. How should it reduce total latency?",
+    "options": [
+      "Call each service sequentially so later requests can wait for unrelated earlier responses.",
+      "Use one blocking thread per user and pause all processing until every service call finishes.",
+      "Run independent calls concurrently and await their results before combining the final response.",
+      "Repeat each call twice in sequence so delayed services have another chance to return quickly."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Run independent calls concurrently and await their results before combining the final response."
+  },
+  {
+    "number": 47,
+    "question": "A user-facing assistant may take several minutes to produce a detailed answer, and the interface should show progress. Which approach fits?",
+    "options": [
+      "Use a nonstreaming call with a large token limit and keep the connection idle until the response finishes.",
+      "Use a streaming Messages request so the client receives incremental events during the long generation.",
+      "Use a Message Batch because asynchronous files provide interactive token updates to the waiting user.",
+      "Use prompt caching because cached prefixes automatically deliver partial output while generation continues."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use a streaming Messages request so the client receives incremental events during the long generation."
+  },
+  {
+    "number": 48,
+    "question": "An API application has durable response rules and a customer-specific request that changes each turn. How should instructions be placed?",
+    "options": [
+      "Place durable application rules in each user message so users can replace them when their requests change.",
+      "Place task-specific user data in the system prompt so it receives the same status as application policy.",
+      "Place durable behavior rules in the system prompt and the current request in the user message.",
+      "Place every instruction in tool results so Claude receives policy after external actions have completed."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Place durable behavior rules in the system prompt and the current request in the user message."
+  },
+  {
+    "number": 49,
+    "question": "A healthcare assistant stores conversation history for follow-up visits. Which design protects privacy while preserving useful continuity?",
+    "options": [
+      "Retain complete transcripts indefinitely because future clinicians may need every detail from prior visits.",
+      "Share one memory store across patients so similar histories improve response quality for later consultations.",
+      "Store raw identifiers in prompts because encrypted databases cannot support conversational continuity.",
+      "Retain approved clinical facts with access controls, minimization, encryption, and defined deletion periods."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Retain approved clinical facts with access controls, minimization, encryption, and defined deletion periods."
+  },
+  {
+    "number": 50,
+    "question": "A business sponsor requests a Claude assistant that improves ticket resolution quality. How should that requirement become testable?",
+    "options": [
+      "Create acceptance criteria that connect each requirement to observable behavior and test evidence.",
+      "Approve requirements when stakeholders agree verbally, even if expected outcomes remain unmeasured.",
+      "Measure success through model response length because business value follows from detailed output.",
+      "Use implementation completion as the acceptance test without checking user or business outcomes."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Create acceptance criteria that connect each requirement to observable behavior and test evidence."
+  },
+  {
+    "number": 51,
+    "question": "A single application needs a narrowly scoped calculation function using its own validated business rules. Which approach fits?",
+    "options": [
+      "Use an MCP server because every local calculation requires independent deployment and client discovery.",
+      "Use a Skill because prose instructions are preferable to deterministic code for validated calculations.",
+      "Use a built-in tool because provider-managed calculators incorporate each company's private business rules.",
+      "Use a custom tool because application-owned code can implement and validate the specialized calculation."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use a custom tool because application-owned code can implement and validate the specialized calculation."
+  },
+  {
+    "number": 52,
+    "question": "A code-review subagent should retain useful architectural findings across later conversations. Which feature fits?",
+    "options": [
+      "Store durable user preferences as a Command because commands persist personal facts across later sessions.",
+      "Store temporary tool results as Agent Memory because every intermediate value should survive indefinitely.",
+      "Enable Agent Memory so the subagent can retain relevant findings across related future conversations.",
+      "Use session history as permanent memory because resumed conversations retain every fact without curation."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Enable Agent Memory so the subagent can retain relevant findings across related future conversations."
+  },
+  {
+    "number": 53,
+    "question": "Two services use the same prompt name but different untracked text, causing inconsistent outputs. Which correction fits?",
+    "options": [
+      "Rename each service because unique application names make prompt text differences easier to ignore.",
+      "Adopt a shared prompt version identifier and deploy the same reviewed artifact to both services.",
+      "Increase model temperature because output diversity can conceal differences between prompt releases.",
+      "Store prompt text in runtime logs because historical responses define the active production version."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Adopt a shared prompt version identifier and deploy the same reviewed artifact to both services."
+  },
+  {
+    "number": 54,
+    "question": "A classifier returns the wrong label format despite understanding the examples. Which prompt change should the team make?",
+    "options": [
+      "Add several unrelated examples so the model learns that label wording may vary by request.",
+      "Specify the allowed labels and provide representative examples matching the required output form.",
+      "Place the labels in retrieved content so they remain separate from trusted task instructions.",
+      "Ask for detailed reasoning before the label because longer output reduces formatting errors."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Specify the allowed labels and provide representative examples matching the required output form."
+  },
+  {
+    "number": 55,
+    "question": "A developer is writing a custom agent loop for Claude. Which sequence correctly handles a requested tool call?",
+    "options": [
+      "Build a custom loop that sends one prompt, ignores tool requests, and ends after the first reply.",
+      "Build a custom loop that calls Claude, executes requested tools, returns results, and repeats.",
+      "Build a batch pipeline that waits for all jobs before allowing Claude to inspect any tool output.",
+      "Build a fixed form that maps each user input directly to one predefined response and then exits."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Build a custom loop that calls Claude, executes requested tools, returns results, and repeats."
+  },
+  {
+    "number": 56,
+    "question": "A coding agent proposes a shell command that could delete a production directory. Which hook control should stop it?",
+    "options": [
+      "Use a pre-action hook to inspect the command and block destructive patterns before execution.",
+      "Use a post-action hook to restore deleted files after the command has completed successfully.",
+      "Use a session-start hook to approve every shell command before the agent receives its first task.",
+      "Use a stop hook to review the command after Claude has finished the response and tool sequence."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a pre-action hook to inspect the command and block destructive patterns before execution."
+  },
+  {
+    "number": 57,
+    "question": "An asynchronous worker processes messages from a queue and may crash after completing work but before acknowledgment. Which design fits?",
+    "options": [
+      "Assume each message runs once because queue delivery prevents redelivery after worker failures.",
+      "Make processing idempotent and acknowledge messages after successful completion of required work.",
+      "Acknowledge messages before processing so worker crashes cannot cause the queue to send them again.",
+      "Store messages in memory during processing so recovery can reconstruct completed work after a crash."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Make processing idempotent and acknowledge messages after successful completion of required work."
+  },
+  {
+    "number": 58,
+    "question": "An MCP server exposes a read-only product catalog that clients should browse without invoking actions. What should it provide?",
+    "options": [
+      "Expose each catalog page as a tool because static information must be returned through executable operations.",
+      "Expose the catalog as prompts because prompts are the protocol object for retrieving application data.",
+      "Expose catalog entries as resources with stable identifiers and appropriate metadata for client retrieval.",
+      "Expose the catalog through server logs because clients can parse operational output as shared reference data."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Expose catalog entries as resources with stable identifiers and appropriate metadata for client retrieval."
+  },
+  {
+    "number": 59,
+    "question": "A mobile assistant answers short factual questions and must minimize response time and expense. Which model fits?",
+    "options": [
+      "Choose Haiku when simple requests meet quality targets and low latency and cost are primary goals.",
+      "Choose Opus because short factual requests gain enough quality to offset higher latency and expense.",
+      "Choose Sonnet because mobile workloads cannot use smaller models without losing factual capability.",
+      "Choose extended thinking because factual lookups require lengthy reasoning before each short response."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Choose Haiku when simple requests meet quality targets and low latency and cost are primary goals."
+  },
+  {
+    "number": 60,
+    "question": "A multi-step process must pause for human review and later resume from the same state. Which design is suitable?",
+    "options": [
+      "Use a stateless prompt that restarts after review and asks the model to reconstruct every prior decision.",
+      "Use a stateful workflow framework that checkpoints progress and resumes after the reviewer provides input.",
+      "Use long-term memory alone to execute pending nodes and control branch transitions without workflow state.",
+      "Use parallel tool calls that finish all actions before review so no paused execution needs to be resumed."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use a stateful workflow framework that checkpoints progress and resumes after the reviewer provides input."
+  }
+]

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CCDV-F practice exams</title>
+<meta name="claude:search" content="An unofficial practice site for the Claude Certified Developer – Foundations exam, with 17 multiple-choice quizzes. You practise with instant feedback, take timed quizzes or a full exam simulation, review missed and flagged questions, and track accuracy by topic. It looks like a clean exam-prep app with a dark top bar, question cards and a numbered question navigator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="logo" href="#home" aria-label="Practice home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="8" fill="#7FD3AE"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#293E40" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div><b>CCDV-F Prep</b><span>Claude Developer Foundations</span></div>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#home" data-r="home">Home</a>
+      <a href="#quizzes" data-r="quizzes">Quizzes</a>
+      <a href="#session" data-r="session">Session</a>
+      <a href="#exam" data-r="exam">Exam</a>
+      <a href="#browse" data-r="browse">Browse</a>
+      <a href="#review" data-r="review">Review</a>
+      <a href="#stats" data-r="stats">Statistics</a>
+      <a href="#options" data-r="options">Options</a>
+    </nav>
+  </div>
+</header>
+<main id="view" tabindex="-1"><p class="muted">Loading questions…</p></main>
+<footer>Unofficial practice tool. Your progress is saved in this browser only. Use Options to copy it to another device.</footer>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data/questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+[
+  {
+    "number": 1,
+    "question": "A developer is deciding whether logic belongs in an MCP client or server. Which division of responsibility fits?",
+    "options": [
+      "Place authorization in the client because local applications can enforce permissions for every shared server.",
+      "Keep shared integration logic and protected operations on the server while the client handles user interaction.",
+      "Place external credentials in the client because servers should receive authenticated secrets with each request.",
+      "Keep resource retrieval in prompts because clients and servers should avoid exchanging structured content."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Keep shared integration logic and protected operations on the server while the client handles user interaction."
+  },
+  {
+    "number": 2,
+    "question": "A tool accepts a status value and a numeric ticket identifier. Which schema design improves reliable tool calls?",
+    "options": [
+      "Use an open object schema with unnamed fields so Claude can invent parameters that suit each request.",
+      "Use a prose-only tool description and let the application infer field names from generated sentences.",
+      "Use string fields for every value and postpone type checks until the downstream service rejects inputs.",
+      "Use typed properties, required fields, enums, and descriptions that match the tool's accepted inputs."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use typed properties, required fields, enums, and descriptions that match the tool's accepted inputs."
+  },
+  {
+    "number": 3,
+    "question": "A team wants every repository user to receive the same approved Claude Code plugin configuration. What should it do?",
+    "options": [
+      "Enable the plugin in one developer's user settings and assume those preferences transfer to teammates.",
+      "Record the plugin in project settings and require each teammate to review and trust its installation.",
+      "Add the plugin to session memory so later users inherit it after opening the repository locally.",
+      "Place the plugin name in CLAUDE.md so Claude Code installs external packages without user consent."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Record the plugin in project settings and require each teammate to review and trust its installation."
+  },
+  {
+    "number": 4,
+    "question": "A platform handles routine classification and difficult analysis through the same endpoint. Which routing strategy controls cost without ignoring quality?",
+    "options": [
+      "Route every request to Opus because higher capability lowers token rates for routine workloads.",
+      "Route every request to Haiku because lower prices make quality evaluation unnecessary for complex work.",
+      "Route tasks to the lowest-cost model that meets measured quality, latency, and reliability targets.",
+      "Route models randomly because aggregate traffic naturally balances quality and token expenditure."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Route tasks to the lowest-cost model that meets measured quality, latency, and reliability targets."
+  },
+  {
+    "number": 5,
+    "question": "A team submits a message batch and later needs to match each result to its original business record. What should it do?",
+    "options": [
+      "Assign a unique custom identifier to each batch request and use it to associate returned results.",
+      "Depend on result order because batch responses are returned in the same sequence as submitted requests.",
+      "Reuse one identifier for every request because the batch endpoint groups outcomes by shared labels.",
+      "Put the record key in the system prompt because batch metadata cannot link outputs to source records."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Assign a unique custom identifier to each batch request and use it to associate returned results."
+  },
+  {
+    "number": 6,
+    "question": "A Claude agent can approve refunds and modify account records. Which safeguard should apply before those actions execute?",
+    "options": [
+      "Approve high-impact actions when Claude repeats the request and provides a confident explanation.",
+      "Allow the interface to infer missing permissions when users describe a legitimate business purpose.",
+      "Require deterministic validation and explicit approval before executing sensitive or irreversible actions.",
+      "Execute sensitive actions first, then review audit logs to decide whether the operation should remain."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Require deterministic validation and explicit approval before executing sensitive or irreversible actions."
+  },
+  {
+    "number": 7,
+    "question": "A team is defining a tool that retrieves shipment status from an external service. Which design supports reliable selection and use?",
+    "options": [
+      "Define a focused tool with a clear name, precise purpose, typed inputs, and expected behavior.",
+      "Define one broad tool that accepts arbitrary text and decides which external action to perform.",
+      "Define several tools with overlapping names so Claude can choose among similar operations.",
+      "Define the tool through examples alone and omit the input schema from the application."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Define a focused tool with a clear name, precise purpose, typed inputs, and expected behavior."
+  },
+  {
+    "number": 8,
+    "question": "A customer-facing assistant must answer each request within seconds while users wait. Which API mode should the team select?",
+    "options": [
+      "Select batch processing because delayed asynchronous completion provides interactive user responses.",
+      "Select realtime Messages calls, with streaming when useful, because users need low-latency feedback.",
+      "Select prompt caching alone because cached input converts every request into an asynchronous batch.",
+      "Select batch result retrieval because polling produces lower perceived latency than streamed responses."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Select realtime Messages calls, with streaming when useful, because users need low-latency feedback."
+  },
+  {
+    "number": 9,
+    "question": "A tool call fails intermittently, but traces show the model selected the correct tool and supplied valid arguments. What is the likely failure origin?",
+    "options": [
+      "The system prompt is too short because correct tool selection still indicates incomplete instructions.",
+      "The model reasoning is faulty because a valid tool request cannot fail inside the integration layer.",
+      "The integration or external service is failing after the model produced a valid tool invocation.",
+      "The user request is malformed because intermittent failures prove the original intent was ambiguous."
+    ],
+    "correct_option": 3,
+    "correct_answer": "The integration or external service is failing after the model produced a valid tool invocation."
+  },
+  {
+    "number": 10,
+    "question": "A chat application sends a second user turn and needs Claude to consider the earlier exchange. How should it call the Messages API?",
+    "options": [
+      "Send the prior conversation with the new user turn because each Messages API request is stateless.",
+      "Send the new user turn alone because the API retains earlier messages under the same model name.",
+      "Send a session identifier alone because Claude retrieves prior content from persistent conversation storage.",
+      "Send the prior assistant reply as a system prompt because user history cannot appear in message arrays."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Send the prior conversation with the new user turn because each Messages API request is stateless."
+  },
+  {
+    "number": 11,
+    "question": "A team wants to install a Claude plugin that can access external systems. What should it do before enabling the plugin?",
+    "options": [
+      "Enable the plugin for every project first, then inspect its source and permissions after users adopt it.",
+      "Review the plugin source, requested capabilities, trust level, and installation scope before enabling it.",
+      "Grant the plugin broad write access so later workflows do not require additional permission decisions.",
+      "Install the plugin from any marketplace because package metadata proves its code and connectors are safe."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Review the plugin source, requested capabilities, trust level, and installation scope before enabling it."
+  },
+  {
+    "number": 12,
+    "question": "A Claude API request returns HTTP 401 after an API key was rotated. Which action should the application take?",
+    "options": [
+      "Retry the request repeatedly because authentication failures often disappear after brief delays.",
+      "Reduce the response token limit because authorization status depends on the generated output length.",
+      "Refresh or correct the credentials and retry after confirming the request uses the required permissions.",
+      "Modify the user prompt because a 401 response means Claude declined to follow the requested instruction."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Refresh or correct the credentials and retry after confirming the request uses the required permissions."
+  },
+  {
+    "number": 13,
+    "question": "A desktop client launches a local filesystem MCP server as a child process. Which communication pattern should it use?",
+    "options": [
+      "Use Streamable HTTP so the child process accepts several remote users through a public endpoint.",
+      "Use a raw network socket so local process messages bypass MCP framing and capability negotiation.",
+      "Use shared files so the client and server exchange requests by rewriting JSON documents repeatedly.",
+      "Use stdio so the client and child process exchange MCP messages through standard input and output."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use stdio so the client and child process exchange MCP messages through standard input and output."
+  },
+  {
+    "number": 14,
+    "question": "A company wants a Claude application to help employees resolve procurement issues across several systems. What should the architect document first?",
+    "options": [
+      "List preferred vendors before identifying which systems, users, and outcomes the solution must support.",
+      "Define success through token limits alone because application behavior follows from context size.",
+      "Map the workflow to data sources, integrations, decision points, and expected user-visible results.",
+      "Estimate hosting cost first and defer functional requirements until implementation has started."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Map the workflow to data sources, integrations, decision points, and expected user-visible results."
+  },
+  {
+    "number": 15,
+    "question": "A team has a long deployment procedure that should load when relevant rather than occupy every session. Which component fits?",
+    "options": [
+      "Use a Skill for reusable procedural knowledge that Claude loads when the matching task becomes relevant.",
+      "Use a custom slash command because background guidance should run each time without user invocation.",
+      "Use a Rule because detailed procedures must remain active in context for every unrelated repository task.",
+      "Use an Agent because reusable guidance requires a separate specialist process for each application."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a Skill for reusable procedural knowledge that Claude loads when the matching task becomes relevant."
+  },
+  {
+    "number": 16,
+    "question": "A public Claude assistant must block unsafe content, protect tools, and detect failures after launch. Which deployment design fits?",
+    "options": [
+      "Layer input screening, policy checks, output filters, and action controls around the model.",
+      "Use one system prompt because written policy replaces separate technical controls and reviews.",
+      "Choose a larger model because stronger reasoning removes the need for external safety checks.",
+      "Apply one output filter after generation while allowing unrestricted tools during execution."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Layer input screening, policy checks, output filters, and action controls around the model."
+  },
+  {
+    "number": 17,
+    "question": "A maintained application uses an outdated dependency with a known defect. Which maintenance activity is suitable?",
+    "options": [
+      "Keep outdated libraries unchanged because upgrades may introduce effort during the maintenance phase.",
+      "Add unrelated features during each repair so corrective maintenance also expands the original project scope.",
+      "Patch defects, update dependencies, review compatibility, and retest affected functions before release.",
+      "Retire the application whenever a minor defect appears rather than correcting and validating the component."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Patch defects, update dependencies, review compatibility, and retest affected functions before release."
+  },
+  {
+    "number": 18,
+    "question": "Claude produces an accurate answer, but the application shows an empty result. Which isolation step should the team perform?",
+    "options": [
+      "Rewrite the prompt because an empty interface proves the model did not generate usable content.",
+      "Change the model because successful raw output can still indicate a hidden reasoning failure.",
+      "Compare the raw API response with parsing and rendering traces to locate the integration defect.",
+      "Add more examples because display failures are usually caused by insufficient few-shot guidance."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Compare the raw API response with parsing and rendering traces to locate the integration defect."
+  },
+  {
+    "number": 19,
+    "question": "A non-interactive Claude Code job uses print mode and must enforce tool safety without permission dialogs. Which hook fits?",
+    "options": [
+      "Use PreToolUse hooks for headless runs because PermissionRequest hooks do not fire with print mode.",
+      "Use PermissionRequest hooks for headless runs because they fire before every non-interactive tool call.",
+      "Use PostToolUse hooks for headless runs because they can cancel calls after permission checks finish.",
+      "Use Stop hooks for headless runs because they validate commands before non-interactive execution."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use PreToolUse hooks for headless runs because PermissionRequest hooks do not fire with print mode."
+  },
+  {
+    "number": 20,
+    "question": "A team wants both audit records of completed tool calls and prevention of dangerous calls. Which design should it use?",
+    "options": [
+      "Use PostToolUse to block a destructive command before the operating system receives the request.",
+      "Use PostToolUse to record successful tool activity, while using PreToolUse to prevent unsafe calls.",
+      "Use PostToolUse to replace tool arguments before a sensitive external operation begins execution.",
+      "Use PostToolUse to require approval before Claude can submit the selected tool invocation."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use PostToolUse to record successful tool activity, while using PreToolUse to prevent unsafe calls."
+  },
+  {
+    "number": 21,
+    "question": "Claude cites a source for a high-impact compliance claim, but the source has not been checked. What should the system do?",
+    "options": [
+      "Display the citation because a confident answer indicates that the source likely exists and supports it.",
+      "Store the citation for later review while allowing the unsupported claim to trigger automated decisions.",
+      "Check the citation against an accessible source before presenting the claim as verified information.",
+      "Remove the citation and keep the claim because unsupported references do not affect factual reliability."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Check the citation against an accessible source before presenting the claim as verified information."
+  },
+  {
+    "number": 22,
+    "question": "An internal assistant can read payroll records and update employee profiles. Which access design should govern it?",
+    "options": [
+      "Grant every authenticated user broad privileges so support workflows require fewer access checks.",
+      "Authenticate users and enforce role-based authorization before protected data or tools are accessed.",
+      "Let Claude infer user roles from request wording before granting access to restricted functions.",
+      "Store access decisions in user prompts so requesters can explain why elevated rights are needed."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Authenticate users and enforce role-based authorization before protected data or tools are accessed."
+  },
+  {
+    "number": 23,
+    "question": "Users report that Claude's final paragraph is missing, although generation appears successful. How should the team isolate the cause?",
+    "options": [
+      "Blame the model immediately because missing text cannot result from client parsing or display logic.",
+      "Increase randomness because truncated displays are normally caused by low-temperature generation.",
+      "Change the system prompt before checking response metadata, stop reasons, or stored raw content.",
+      "Compare the raw API response with stored and displayed output to identify where content was lost."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Compare the raw API response with stored and displayed output to identify where content was lost."
+  },
+  {
+    "number": 24,
+    "question": "A team removes an obsolete plugin from its Claude workflow. What additional action supports clean plugin management?",
+    "options": [
+      "Leave its credentials active because removing the interface prevents any later plugin execution.",
+      "Keep its configuration files so future users can restore access without another security review.",
+      "Move the plugin into a shared profile so other projects can reuse its existing permissions safely.",
+      "Revoke unused credentials, remove configuration references, and verify dependent workflows still operate."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Revoke unused credentials, remove configuration references, and verify dependent workflows still operate."
+  },
+  {
+    "number": 25,
+    "question": "A company must summarize 50,000 reports overnight, and no user waits for an immediate response. Which API pattern fits the workload?",
+    "options": [
+      "Send synchronous requests sequentially because immediate endpoints provide greater throughput for bulk work.",
+      "Submit independent requests through the Message Batches API and retrieve results after processing completes.",
+      "Open one streaming connection for all reports because SSE combines unrelated requests into a single message.",
+      "Place every report in one conversation because shared context removes the need for separate request handling."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Submit independent requests through the Message Batches API and retrieve results after processing completes."
+  },
+  {
+    "number": 26,
+    "question": "An application handles requests ranging from simple extraction to difficult multi-step analysis. Which reasoning option fits?",
+    "options": [
+      "Enable fast mode because complex tasks receive deeper reasoning when generation latency is minimized.",
+      "Use a fixed low effort because harder requests benefit from the same limited reasoning allocation.",
+      "Use manual chain prompts because model-supported adaptive reasoning cannot vary effort by task difficulty.",
+      "Use adaptive thinking on a supported model so reasoning depth can vary with each request's complexity."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use adaptive thinking on a supported model so reasoning depth can vary with each request's complexity."
+  },
+  {
+    "number": 27,
+    "question": "An agent receives a large database response but needs just three fields for later reasoning. Which context practice fits?",
+    "options": [
+      "Keep full raw tool outputs in context so later steps can inspect every field without retrieval.",
+      "Extract needed facts, prune bulky tool output, and retain references for later detailed retrieval.",
+      "Store each tool response in permanent memory so future sessions inherit all operational details.",
+      "Repeat major tool outputs after each step so important evidence stays near the latest messages."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Extract needed facts, prune bulky tool output, and retain references for later detailed retrieval."
+  },
+  {
+    "number": 28,
+    "question": "A project no longer needs a plugin that exposes write actions to an external service. What should the administrator do?",
+    "options": [
+      "Leave the plugin enabled because unused capabilities cannot influence future sessions or agent behavior.",
+      "Disable or remove the plugin and review residual permissions, settings, and credentials tied to it.",
+      "Hide the plugin from the interface while keeping its tools enabled for every user and active session.",
+      "Move the plugin to user scope so its external write permissions remain available outside the project."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Disable or remove the plugin and review residual permissions, settings, and credentials tied to it."
+  },
+  {
+    "number": 29,
+    "question": "A workflow contains several specialized stages that exchange intermediate results. Which context-transfer pattern fits?",
+    "options": [
+      "Pass every worker's raw output to later stages so no potentially useful detail is omitted.",
+      "Define stage-specific context contracts and transfer concise outputs needed by the next stage.",
+      "Let each stage query the full shared memory because task boundaries can hide important dependencies.",
+      "Merge all intermediate prompts into one conversation so the workflow uses a single context window."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Define stage-specific context contracts and transfer concise outputs needed by the next stage."
+  },
+  {
+    "number": 30,
+    "question": "A team is comparing two prompt revisions and needs reliable evidence about the effect of one wording change. Which method should it use?",
+    "options": [
+      "Change several prompt sections per test so each evaluation run covers more possible improvements at once.",
+      "Keep a versioned baseline, change one variable, and compare results using the same representative test set.",
+      "Compare prompt versions on different test sets so each candidate is measured against unique task examples.",
+      "Select the longest prompt after testing because more instructions generally indicate stronger task coverage."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Keep a versioned baseline, change one variable, and compare results using the same representative test set."
+  },
+  {
+    "number": 31,
+    "question": "A CI job runs Claude without interactive permission prompts and must still block risky tool calls. Which approach fits?",
+    "options": [
+      "Use pre-action hooks in headless runs so risky requests are denied before tool execution.",
+      "Use permission-dialog hooks because noninteractive jobs can answer prompts through standard output.",
+      "Use post-action hooks because completed actions can be cancelled before their side effects persist.",
+      "Use session-end hooks because headless jobs evaluate tool safety after the process has exited."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use pre-action hooks in headless runs so risky requests are denied before tool execution."
+  }
+]

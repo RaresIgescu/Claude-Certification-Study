@@ -1,0 +1,722 @@
+[
+  {
+    "number": 1,
+    "question": "An engineer requests temporary administrative access to diagnose a production incident. How should the request be handled?",
+    "options": [
+      "Approve elevated access through chat messages because informal records are sufficient for later review.",
+      "Require documented approval, verify the requested access level, and limit the grant to its stated purpose.",
+      "Grant administrative access when a user has valid credentials, regardless of their assigned role.",
+      "Keep temporary elevation active after the task so future requests do not repeat the approval process."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Require documented approval, verify the requested access level, and limit the grant to its stated purpose."
+  },
+  {
+    "number": 2,
+    "question": "A complex reasoning task benefits from additional internal deliberation before Claude answers. What should the developer use?",
+    "options": [
+      "Enable a supported thinking mode and reserve enough output capacity for reasoning and the final answer.",
+      "Increase prompt caching time because cached prefixes create additional reasoning steps for new tasks.",
+      "Switch to batch processing because asynchronous execution expands the model's reasoning capability.",
+      "Add repeated user messages because duplicated instructions reserve a hidden reasoning budget automatically."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Enable a supported thinking mode and reserve enough output capacity for reasoning and the final answer."
+  },
+  {
+    "number": 3,
+    "question": "An application requires Claude to return data matching a predictable structure for downstream processing. What should the team define?",
+    "options": [
+      "Define a narrative example and parse whichever prose format Claude chooses for each generated response.",
+      "Define several conflicting formats so Claude can select a different structure for every request.",
+      "Define output fields in user prose while allowing unknown keys and mixed data types without validation.",
+      "Define a supported JSON schema with precise fields and validate responses before downstream processing."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Define a supported JSON schema with precise fields and validate responses before downstream processing."
+  },
+  {
+    "number": 4,
+    "question": "A product investigation may require new searches, tool calls, and hypotheses based on unexpected evidence. Which architecture fits?",
+    "options": [
+      "Use a predefined workflow that assumes all relevant evidence and decision paths are known in advance.",
+      "Use an agent that can form hypotheses, select tools, and adjust its next actions from observed results.",
+      "Use a single retrieval request that ends before the system can evaluate gaps or conflicting evidence.",
+      "Use independent subagents that explore freely without a coordinator tracking goals or shared findings."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use an agent that can form hypotheses, select tools, and adjust its next actions from observed results."
+  },
+  {
+    "number": 5,
+    "question": "A team is integrating a Claude feature into its software delivery life cycle. Which practice should occur before release?",
+    "options": [
+      "Add automated tests and deployment checks to the delivery pipeline before releasing the integration.",
+      "Run tests manually after production deployment so defects can be observed under real customer traffic.",
+      "Skip preproduction validation when the change is small and rely on rollback after users report issues.",
+      "Move code review after release so reviewers can assess the implementation using production incidents."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Add automated tests and deployment checks to the delivery pipeline before releasing the integration."
+  },
+  {
+    "number": 6,
+    "question": "Claude returns a tool_use request for a client-side inventory lookup. What should the application do next?",
+    "options": [
+      "Execute the requested client tool inside Claude because declared tools run within the model service.",
+      "Execute the client tool in the application, then return its result in the next tool_result block.",
+      "Return an empty assistant message so Claude assumes the requested client operation succeeded.",
+      "Convert the tool request into a system message and ask Claude to generate a simulated result."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Execute the client tool in the application, then return its result in the next tool_result block."
+  },
+  {
+    "number": 7,
+    "question": "A support assistant produces inconsistent answers because its prompt says, \"Handle the request well.\" Which revision improves instruction clarity?",
+    "options": [
+      "State the task, required inputs, constraints, and success criteria in direct, specific language.",
+      "Use broad wording so Claude can infer the task, output format, and unstated business constraints.",
+      "Describe implementation history before mentioning the current task or the expected user outcome.",
+      "Combine several unrelated goals in one paragraph and let Claude determine which goal has priority."
+    ],
+    "correct_option": 1,
+    "correct_answer": "State the task, required inputs, constraints, and success criteria in direct, specific language."
+  },
+  {
+    "number": 8,
+    "question": "A normally reliable Claude request times out during a brief network disruption. Which recovery strategy should the client apply?",
+    "options": [
+      "Apply a bounded retry for transient timeouts, preserve idempotency, and surface failure after the limit.",
+      "Treat the timeout as invalid model output and rewrite the prompt before examining network duration.",
+      "Retry without limits because repeated calls eventually complete regardless of downstream conditions.",
+      "Return a success response with partial data so the client does not observe the interrupted operation."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Apply a bounded retry for transient timeouts, preserve idempotency, and surface failure after the limit."
+  },
+  {
+    "number": 9,
+    "question": "A team is designing tools for a customer-service agent. Which tool-set construction practice fits?",
+    "options": [
+      "Expose every internal endpoint because a larger tool catalog gives Claude more operational flexibility.",
+      "Create one tool per database table because storage structure should determine the agent's capabilities.",
+      "Offer a focused set of task-level tools with distinct purposes, narrow permissions, and typed schemas.",
+      "Include duplicate tools with alternate names because naming variety improves selection across prompts."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Offer a focused set of task-level tools with distinct purposes, narrow permissions, and typed schemas."
+  },
+  {
+    "number": 10,
+    "question": "A large assignment includes specialized tasks that can run partly in parallel. When are subagents useful?",
+    "options": [
+      "Use one general agent for every specialist task because shared context removes the need for role boundaries.",
+      "Use subagents when separate expertise or parallel work can improve quality, speed, or context management.",
+      "Use a workflow when the system must reinterpret goals after each result and choose new actions dynamically.",
+      "Use peer agents without coordination when their conclusions may conflict and no component resolves differences."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use subagents when separate expertise or parallel work can improve quality, speed, or context management."
+  },
+  {
+    "number": 11,
+    "question": "A production application requires stable model behavior across releases. How should the team select the model?",
+    "options": [
+      "Use a convenience alias that may resolve to a newer snapshot while the application remains unchanged.",
+      "Use the newest model detected at runtime so each request receives current behavior without validation.",
+      "Use a pinned model ID and test any migration before changing the configured model version.",
+      "Use a user preference setting to let each operator select a different model for production requests."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Use a pinned model ID and test any migration before changing the configured model version."
+  },
+  {
+    "number": 12,
+    "question": "A workflow requires explicit states, branching paths, retries, and resumable execution. Which framework is suited to this design?",
+    "options": [
+      "Use Strands mainly as a file-storage layer for checkpoints, branching state, and durable workflow recovery.",
+      "Use LangGraph to model stateful nodes and transitions for controlled multi-step agent workflows.",
+      "Use PydanticAI as a graph database that persists every transition without application-level state logic.",
+      "Use a plain prompt template that represents retries and branches without tracking execution state."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use LangGraph to model stateful nodes and transitions for controlled multi-step agent workflows."
+  },
+  {
+    "number": 13,
+    "question": "Claude must decide whether and how to call a database lookup tool. Where should the operational tool guidance be defined?",
+    "options": [
+      "Define tool usage rules in the tool description so Claude sees them when deciding whether and how to call it.",
+      "Define tool usage rules in a later tool result so Claude receives them after choosing and calling the tool.",
+      "Define tool usage rules in user content so each requester can modify security limits for the current session.",
+      "Define tool usage rules in generated output so the application applies them after the action has completed."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Define tool usage rules in the tool description so Claude sees them when deciding whether and how to call it."
+  },
+  {
+    "number": 14,
+    "question": "Several hooks may rewrite the same tool arguments before execution. Which design avoids unpredictable updates?",
+    "options": [
+      "Allow every hook to rewrite the arguments because parallel completion combines changes in order.",
+      "Place rewrites in post-action hooks because completed requests can still change their original input.",
+      "Assign argument rewriting to one designated hook and keep other hooks observational or blocking.",
+      "Store rewritten arguments in session memory so each hook retrieves the latest version before running."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Assign argument rewriting to one designated hook and keep other hooks observational or blocking."
+  },
+  {
+    "number": 15,
+    "question": "A monorepo needs special instructions for test files without loading them for unrelated code. What should be configured?",
+    "options": [
+      "Put the test guidance in user CLAUDE.md so it loads for every project and matching file type.",
+      "Put the test guidance in a custom command so it runs each time Claude reads a matching test file.",
+      "Put the test guidance in a path-scoped rule under .claude/rules for matching test files.",
+      "Put the test guidance in auto memory so it becomes an enforced rule for every matching test file."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Put the test guidance in a path-scoped rule under .claude/rules for matching test files."
+  },
+  {
+    "number": 16,
+    "question": "A refund tool can issue payments and must not run from an ambiguous user request. Which approval pattern fits?",
+    "options": [
+      "Execute the refund when Claude supplies valid arguments because schema compliance proves user intent.",
+      "Present the proposed refund details for explicit approval before dispatching the payment operation.",
+      "Ask Claude to confirm its own tool call because a second model judgment provides independent consent.",
+      "Run the refund first and offer reversal afterward because post-action review reduces interaction delay."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Present the proposed refund details for explicit approval before dispatching the payment operation."
+  },
+  {
+    "number": 17,
+    "question": "An agentic harness receives a tool request from Claude during a multi-step workflow. How should it dispatch the action?",
+    "options": [
+      "Dispatch every available tool after each model response so the harness explores all possible actions.",
+      "Dispatch the specific requested tool, validate its arguments, execute it, and return the matched result.",
+      "Dispatch a random tool when several schemas accept similar fields and then compare the responses.",
+      "Dispatch tool calls after producing the final answer so external actions cannot affect model reasoning."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Dispatch the specific requested tool, validate its arguments, execute it, and return the matched result."
+  },
+  {
+    "number": 18,
+    "question": "A change request adds a new data source to a mature Claude application. Which maintenance practice fits?",
+    "options": [
+      "Modify production directly because mature systems no longer require formal impact assessment or testing.",
+      "Assess dependencies, update the design, test the change, document it, and deploy through change control.",
+      "Treat the request as a separate product so existing architecture and operational processes are ignored.",
+      "Postpone analysis until an incident occurs because actual failures reveal which dependencies matter."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Assess dependencies, update the design, test the change, document it, and deploy through change control."
+  },
+  {
+    "number": 19,
+    "question": "An agent has accumulated many large tool results, but later steps need just a few facts. What should the workflow do?",
+    "options": [
+      "Prune bulky tool outputs and retain concise facts that remain relevant to the current task.",
+      "Keep every raw tool response in context so later steps can inspect all historical details.",
+      "Move all tool outputs into the system message so they receive higher priority during reasoning.",
+      "Delete every prior result immediately so no historical information remains available to the agent."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Prune bulky tool outputs and retain concise facts that remain relevant to the current task."
+  },
+  {
+    "number": 20,
+    "question": "A reviewer finds that a pull request mixes a feature, a library upgrade, and broad formatting changes. What should the author do?",
+    "options": [
+      "Keep the combined request because larger reviews provide more context for every unrelated change.",
+      "Split the work into focused changes so reviewers can assess behavior, risk, and rollback separately.",
+      "Remove tests from the request so reviewers can concentrate on implementation details and style.",
+      "Merge the request without review and document its mixed scope in the next release notes."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Split the work into focused changes so reviewers can assess behavior, risk, and rollback separately."
+  },
+  {
+    "number": 21,
+    "question": "A team wants Claude to apply the same review checklist while retaining separate tools for data retrieval. Which approach fits?",
+    "options": [
+      "Create a custom tool because a reusable review checklist must invoke external code during every evaluation.",
+      "Build an MCP server because textual quality standards require a remotely deployed capability for each team.",
+      "Create a Skill to package the repeatable review method while using tools separately for external actions.",
+      "Use a built-in tool because organization-specific review criteria are included in standard model behavior."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Create a Skill to package the repeatable review method while using tools separately for external actions."
+  },
+  {
+    "number": 22,
+    "question": "A production Claude application needs security logs for incident response without exposing confidential information. Which design fits?",
+    "options": [
+      "Log raw secrets and full personal records so incident investigators can reconstruct every interaction.",
+      "Remove all security logs because retaining operational metadata creates unacceptable privacy exposure.",
+      "Store logs in broadly shared locations so support teams can investigate without access delays.",
+      "Record security events with redaction, access limits, retention rules, and tamper-resistant audit controls."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Record security events with redaction, access limits, retention rules, and tamper-resistant audit controls."
+  },
+  {
+    "number": 23,
+    "question": "A retrieval application inserts web content into a prompt alongside trusted operating rules. Which design preserves content boundaries?",
+    "options": [
+      "Label retrieved material as untrusted data and prevent its embedded text from overriding trusted rules.",
+      "Treat retrieved material as new system instructions whenever it contains commands written confidently.",
+      "Place retrieved material in the tool description so external text can redefine when the tool is called.",
+      "Combine retrieved material with authentication rules so both sources receive equal instruction priority."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Label retrieved material as untrusted data and prevent its embedded text from overriding trusted rules."
+  },
+  {
+    "number": 24,
+    "question": "A tool must return a customer object that downstream code will parse. Which schema design supports reliable integration?",
+    "options": [
+      "Use a free-form string because flexible output lets downstream code infer missing fields from context.",
+      "Use deeply nested optional fields so every future data shape fits without changing the contract.",
+      "Define explicit field types, required properties, constraints, and a stable machine-readable structure.",
+      "Return natural-language prose because human-readable output avoids schema validation and versioning."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Define explicit field types, required properties, constraints, and a stable machine-readable structure."
+  },
+  {
+    "number": 25,
+    "question": "A team is designing prompts and tools for an application that uses confidential credentials. Which practice reduces data leakage?",
+    "options": [
+      "Return hidden system instructions when users claim they need them to understand an application error.",
+      "Include secret values in model context so Claude can decide which parts are safe to reveal publicly.",
+      "Store credentials in tool descriptions so Claude can reuse them while composing external requests.",
+      "Keep secrets outside prompts when possible, redact sensitive output, and block unauthorized disclosure."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Keep secrets outside prompts when possible, redact sensitive output, and block unauthorized disclosure."
+  },
+  {
+    "number": 26,
+    "question": "A production API key is discovered in a public repository commit. Which response should the security team take?",
+    "options": [
+      "Remove the key from the latest commit and keep it active because repository history is rarely reviewed.",
+      "Reduce the key's rate limit while waiting for evidence that an unauthorized party used the credential.",
+      "Ask developers to stop using the key and rotate it during the next scheduled maintenance period.",
+      "Revoke the key promptly, issue a replacement, inspect access logs, and correct the exposure path."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Revoke the key promptly, issue a replacement, inspect access logs, and correct the exposure path."
+  },
+  {
+    "number": 27,
+    "question": "A developer wants to continue yesterday's Claude Code conversation with its prior context. What should be used?",
+    "options": [
+      "Start a new session with no reference to prior work and ask Claude to reconstruct the missing context.",
+      "Use /resume to reopen the saved conversation session with its previous context and working state.",
+      "Run a custom command that copies terminal history into a fresh session without restoring prior context.",
+      "Use auto mode to recreate the earlier conversation from repository files and recent shell operations."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use /resume to reopen the saved conversation session with its previous context and working state."
+  },
+  {
+    "number": 28,
+    "question": "A developer can choose low, medium, or high effort for a reasoning task. What tradeoff should guide the choice?",
+    "options": [
+      "Choose effort by prompt length because longer prompts require lower reasoning levels to remain valid.",
+      "Choose high effort for routine extraction because deeper reasoning reduces latency and token usage.",
+      "Choose effort by balancing task difficulty and quality needs against latency and token consumption.",
+      "Choose low effort for complex analysis because reduced reasoning provides more reliable final answers."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Choose effort by balancing task difficulty and quality needs against latency and token consumption."
+  },
+  {
+    "number": 29,
+    "question": "A project team is starting a new Claude-based application. Which activity belongs at the beginning of the systems life cycle?",
+    "options": [
+      "Begin with planning and requirements so goals, users, constraints, and success measures are defined.",
+      "Begin with deployment so users can test the system before goals, risks, and requirements are documented.",
+      "Begin with maintenance so support procedures are written before the solution has been designed or built.",
+      "Begin with retirement so data disposal steps are selected before the proposed system enters development."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Begin with planning and requirements so goals, users, constraints, and success measures are defined."
+  },
+  {
+    "number": 30,
+    "question": "An application receives simple extraction requests and difficult research requests. Which routing strategy controls cost?",
+    "options": [
+      "Route simple tasks to Opus and difficult tasks to Haiku so higher reasoning receives lower cost.",
+      "Route every task to Sonnet because one balanced model removes the need for workload classification.",
+      "Route requests by complexity, using lighter models for simple work and stronger models for hard cases.",
+      "Route requests by prompt length because longer text reliably indicates greater reasoning difficulty."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Route requests by complexity, using lighter models for simple work and stronger models for hard cases."
+  },
+  {
+    "number": 31,
+    "question": "A large system must replace a widely used legacy interface without disrupting dependent services. Which strategy fits?",
+    "options": [
+      "Change every service simultaneously and release them together before measuring compatibility or impact.",
+      "Refactor the entire codebase in one branch so migration work avoids intermediate stable checkpoints.",
+      "Delete legacy interfaces first and ask dependent teams to adapt after production failures reveal usage.",
+      "Plan staged changes, add compatibility layers, migrate consumers, and remove old paths after validation."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Plan staged changes, add compatibility layers, migrate consumers, and remove old paths after validation."
+  },
+  {
+    "number": 32,
+    "question": "A service sends JSON data through an SDK to a REST endpoint. Which practice supports reliable integration?",
+    "options": [
+      "Send language-specific objects directly and assume the remote server can interpret their runtime types.",
+      "Ignore response status codes when the body contains JSON because structured data indicates success.",
+      "Validate required fields and types before sending, then verify status codes and returned JSON content.",
+      "Convert every value to free-form text so schema mismatches are handled by the remote service later."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Validate required fields and types before sending, then verify status codes and returned JSON content."
+  },
+  {
+    "number": 33,
+    "question": "A customer onboarding process has fixed data checks, standard approvals, and a defined completion state. Which architecture fits?",
+    "options": [
+      "Use a workflow because the sequence, branches, and completion criteria are known before execution.",
+      "Use an autonomous agent because predictable approvals require continuous goal selection and replanning.",
+      "Use multiple subagents because each standard data check benefits from independent creative reasoning.",
+      "Use a manager hierarchy because every fixed approval must be delegated to a separate worker agent."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a workflow because the sequence, branches, and completion criteria are known before execution."
+  },
+  {
+    "number": 34,
+    "question": "A low-volume incident-analysis agent must reason across logs, dependencies, and conflicting evidence. Which model fits?",
+    "options": [
+      "Choose Haiku because limited request volume makes deep reasoning less important than token price.",
+      "Choose Sonnet because difficult incidents cannot benefit from the additional reasoning capacity of Opus.",
+      "Choose Opus when the value of deeper analysis outweighs higher latency and operating expense.",
+      "Choose fast mode because reduced response time improves reasoning across conflicting technical evidence."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Choose Opus when the value of deeper analysis outweighs higher latency and operating expense."
+  },
+  {
+    "number": 35,
+    "question": "A team needs audit records for successful tool calls and prevention of unsafe calls. Which hook arrangement fits?",
+    "options": [
+      "Use post-action hooks for prevention and pre-action hooks for recording completed tool outcomes.",
+      "Use pre-action hooks to block unsafe calls and post-action hooks to record completed activity.",
+      "Use session-start hooks for both duties because later tool events inherit the initial decision.",
+      "Use stop hooks for both duties because tool execution details appear after the final response."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use pre-action hooks to block unsafe calls and post-action hooks to record completed activity."
+  },
+  {
+    "number": 36,
+    "question": "A classifier must return labels in a strict format, and the team has one high-quality labeled example. Which prompting technique fits?",
+    "options": [
+      "Use zero-shot prompting because including no examples gives the model enough format guidance.",
+      "Use single-shot prompting by providing one representative example of the required classification.",
+      "Use multi-shot prompting with unrelated examples so the model infers the target label independently.",
+      "Use extended thinking because additional reasoning directly defines the required output format."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use single-shot prompting by providing one representative example of the required classification."
+  },
+  {
+    "number": 37,
+    "question": "A team wants reusable workflow instructions that users can select from an MCP-connected application. Which server feature fits?",
+    "options": [
+      "Publish the instructions as resources because every reusable workflow must be represented as stored data.",
+      "Publish the instructions as tools because selecting guidance should execute an external side effect.",
+      "Place the instructions in transport headers because prompt templates are exchanged during connection setup.",
+      "Publish parameterized MCP prompts so clients can discover and request reusable instruction templates."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Publish parameterized MCP prompts so clients can discover and request reusable instruction templates."
+  },
+  {
+    "number": 38,
+    "question": "A team needs accurate per-request cost data for a Claude application. Which measurement should it record?",
+    "options": [
+      "Record input, output, cache creation, and cache read token counts from each response usage block.",
+      "Record prompt character counts alone because tokenization does not affect billed request usage.",
+      "Record request duration alone because latency determines the number of tokens charged by the API.",
+      "Record HTTP status codes alone because successful responses have a fixed token charge per request."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Record input, output, cache creation, and cache read token counts from each response usage block."
+  },
+  {
+    "number": 39,
+    "question": "A shared settings.json file contains an obsolete plugin entry that still references active credentials. What should the team do?",
+    "options": [
+      "Remove the plugin entry, revoke unused credentials, and verify dependent workflows before merging.",
+      "Hide the plugin from menus while retaining its configuration so future projects can restore access.",
+      "Move the entry into CLAUDE.md because prose instructions protect credentials from runtime discovery.",
+      "Leave the entry unchanged because inactive plugins cannot affect security or dependency resolution."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Remove the plugin entry, revoke unused credentials, and verify dependent workflows before merging."
+  },
+  {
+    "number": 40,
+    "question": "A reviewer evaluates a pull request that changes authentication logic. Which review approach supports a reliable decision?",
+    "options": [
+      "Approve a change when it compiles, even if tests fail and security-sensitive behavior remains unreviewed.",
+      "Review correctness, tests, security, maintainability, and requirement alignment before approving changes.",
+      "Review naming and formatting while leaving logic, failure handling, and test coverage outside the review.",
+      "Approve large changes without discussion when the author has previously contributed reliable code."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Review correctness, tests, security, maintainability, and requirement alignment before approving changes."
+  },
+  {
+    "number": 41,
+    "question": "A new model release is available, but the current production model meets its service targets. How should migration proceed?",
+    "options": [
+      "Move to a new release immediately because newer models preserve prompts and tool behavior across versions.",
+      "Pin the current version, test the new release for regressions, then migrate with controlled rollout.",
+      "Keep using a deprecated release indefinitely because published retirement dates do not affect access.",
+      "Change the model alias during peak traffic so behavior differences appear under realistic user demand."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Pin the current version, test the new release for regressions, then migrate with controlled rollout."
+  },
+  {
+    "number": 42,
+    "question": "A websocket client may reconnect after losing an acknowledgment for a processed event. Which handler design reduces duplicate effects?",
+    "options": [
+      "Assume websocket delivery is exactly once because persistent connections prevent duplicate messages.",
+      "Design handlers to tolerate duplicate or reordered events using identifiers and idempotent processing.",
+      "Discard sequence metadata because application state should follow the order events reach each client.",
+      "Apply REST polling after every websocket message because acknowledgments cannot confirm event handling."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Design handlers to tolerate duplicate or reordered events using identifiers and idempotent processing."
+  },
+  {
+    "number": 43,
+    "question": "A team must choose among built-in tools, custom tools, Skills, and MCPs for a new workflow. Which decision principle fits?",
+    "options": [
+      "Select the least complex approach that meets capability, reuse, deployment, security, and maintenance needs.",
+      "Choose MCP for every integration because protocol-based services have lower setup costs than other options.",
+      "Choose Skills for every workflow because reusable instructions can replace external systems and live actions.",
+      "Choose custom tools for every task because application code is simpler than built-in capabilities or Skills."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Select the least complex approach that meets capability, reuse, deployment, security, and maintenance needs."
+  },
+  {
+    "number": 44,
+    "question": "An employee moves from operations to a role that does not require production access. What should identity administrators do?",
+    "options": [
+      "Remove access promptly when a user changes roles and review dependent tokens, keys, and active sessions.",
+      "Keep prior permissions for a transition period because role changes may require historical access later.",
+      "Disable the user's interface account while leaving service tokens active until their natural expiration.",
+      "Transfer the user's credentials to a manager so unfinished work can continue under the same identity."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Remove access promptly when a user changes roles and review dependent tokens, keys, and active sessions."
+  },
+  {
+    "number": 45,
+    "question": "A long-running agent must preserve decisions without carrying the entire conversation into every turn. Which approach fits?",
+    "options": [
+      "Retain every message verbatim because summarized decisions cannot support reliable future reasoning.",
+      "Maintain a compact decision record and retrieve detailed history when a later step requires it.",
+      "Delete completed decisions after each turn so the agent remains focused on the newest message.",
+      "Place all prior decisions in tool descriptions so each tool call restores the full conversation history."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Maintain a compact decision record and retrieve detailed history when a later step requires it."
+  },
+  {
+    "number": 46,
+    "question": "Two installed plugins require incompatible versions of the same dependency. What should the maintainer do?",
+    "options": [
+      "Install both requested versions into one plugin namespace and let load order select the active release.",
+      "Ignore the conflict because Claude Code combines incompatible dependency ranges during each startup.",
+      "Remove all version constraints so the marketplace can choose any dependency release without validation.",
+      "Update or remove a conflicting plugin so the dependency requirements resolve to a compatible range."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Update or remove a conflicting plugin so the dependency requirements resolve to a compatible range."
+  },
+  {
+    "number": 47,
+    "question": "A debugging subagent discovers repository-specific build details that should remain useful in later sessions. What should be enabled?",
+    "options": [
+      "Enable agent memory so the subagent can preserve useful task knowledge and reuse it in later sessions.",
+      "Add the findings to a slash command so the subagent receives them each time a command is invoked.",
+      "Store the findings in settings.json so they become executable configuration across every project.",
+      "Keep the original parent session open indefinitely so the subagent can recover its prior observations."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Enable agent memory so the subagent can preserve useful task knowledge and reuse it in later sessions."
+  },
+  {
+    "number": 48,
+    "question": "Multiple products need the same managed integration with a protected enterprise system. Which approach fits?",
+    "options": [
+      "Create one custom tool per application because repeated code provides stronger isolation than shared services.",
+      "Use an MCP server when multiple clients need reusable capabilities with centralized maintenance and controls.",
+      "Use a Skill because shared instructions can authenticate and call protected enterprise systems at runtime.",
+      "Use built-in tools because their standard interfaces expose every private service across an organization."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Use an MCP server when multiple clients need reusable capabilities with centralized maintenance and controls."
+  },
+  {
+    "number": 49,
+    "question": "Claude provides a confident invoice total that will affect a payment. How should the application handle the value?",
+    "options": [
+      "Accept the amount because detailed wording indicates that Claude applied reliable financial reasoning.",
+      "Round the amount to the nearest whole number so minor calculation errors do not block processing.",
+      "Verify the amount against trusted source data or deterministic calculations before using it.",
+      "Store the amount as approved because model confidence provides sufficient evidence for business use."
+    ],
+    "correct_option": 3,
+    "correct_answer": "Verify the amount against trusted source data or deterministic calculations before using it."
+  },
+  {
+    "number": 50,
+    "question": "A proposed Claude solution depends on several legacy services with rate limits and different support owners. What should requirement analysis include?",
+    "options": [
+      "Assume current integrations can support future demand because existing interfaces already function.",
+      "Identify dependency limits, failure modes, and ownership before committing to the solution design.",
+      "Replace every legacy system because requirement analysis should remove older architecture components.",
+      "Ignore operational ownership because technical integrations determine support responsibilities later."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Identify dependency limits, failure modes, and ownership before committing to the solution design."
+  },
+  {
+    "number": 51,
+    "question": "An agent repeatedly receives large tool outputs but needs just a few relevant facts for later steps. Which practice helps?",
+    "options": [
+      "Keep each full tool output in every prompt so later steps can reread all details regardless of relevance.",
+      "Remove every tool result after use so later reasoning cannot reference facts discovered earlier in the task.",
+      "Store unrelated outputs in permanent memory so all future sessions receive the same accumulated material.",
+      "Extract useful facts, summarize bulky results, and retrieve full details later when a step requires them."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Extract useful facts, summarize bulky results, and retrieve full details later when a step requires them."
+  },
+  {
+    "number": 52,
+    "question": "A team repeats the same release workflow and wants users to invoke it with a slash name and arguments. Which feature fits?",
+    "options": [
+      "Store the workflow as a Rule because rules execute user-invoked procedures with supplied arguments.",
+      "Create a custom slash command so users can invoke the repeatable workflow with optional arguments.",
+      "Store the workflow in Agent Memory because memory entries appear as interactive command shortcuts.",
+      "Add the workflow to settings.json because runtime preferences are invoked as reusable slash commands."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Create a custom slash command so users can invoke the repeatable workflow with optional arguments."
+  },
+  {
+    "number": 53,
+    "question": "Claude requests a client-side inventory tool during a conversation. What should the application do before asking Claude to continue?",
+    "options": [
+      "Convert the tool request into assistant text and let Claude infer a plausible inventory response.",
+      "Start a new conversation with the tool arguments because tool results cannot follow prior messages.",
+      "Return an empty user turn so Claude treats the requested inventory operation as completed successfully.",
+      "Execute the tool, then send a linked tool result with the conversation history in the next request."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Execute the tool, then send a linked tool result with the conversation history in the next request."
+  },
+  {
+    "number": 54,
+    "question": "An employee transfers to a role that no longer requires production access. Which access-management action fits?",
+    "options": [
+      "Remove obsolete privileges promptly and review active sessions, tokens, and dependent service credentials.",
+      "Keep prior access for several months because historical responsibilities may become relevant during handoffs.",
+      "Disable the user's interface login while leaving active tokens available until they expire naturally.",
+      "Transfer the user's credentials to the new manager so unfinished tasks continue under the same identity."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Remove obsolete privileges promptly and review active sessions, tokens, and dependent service credentials."
+  },
+  {
+    "number": 55,
+    "question": "A team is preparing to launch a Claude application that can generate customer-facing advice. Which rollout practice supports safe deployment?",
+    "options": [
+      "Release the application to all users first, then test harmful inputs using real production traffic.",
+      "Review content policy after launch because deployment data is required before safety criteria can exist.",
+      "Disable monitoring during early rollout so temporary safety failures do not affect operational metrics.",
+      "Use staged deployment, safety evaluations, monitoring, and rollback plans before expanding access."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Use staged deployment, safety evaluations, monitoring, and rollback plans before expanding access."
+  },
+  {
+    "number": 56,
+    "question": "A project needs team-shared tool permissions plus developer-specific preferences that stay local. How should settings be organized?",
+    "options": [
+      "Commit private preferences to shared settings.json so team configuration remains identical on every machine.",
+      "Put executable tool restrictions in CLAUDE.md because prose guidance directly enforces permission decisions.",
+      "Store repository instructions in plugin manifests because plugins control project behavior before startup.",
+      "Commit project settings for the team and keep personal overrides in local configuration with proper precedence."
+    ],
+    "correct_option": 4,
+    "correct_answer": "Commit project settings for the team and keep personal overrides in local configuration with proper precedence."
+  },
+  {
+    "number": 57,
+    "question": "A scheduled production workflow needs credentials to call protected services without using a human account. Which design is suitable?",
+    "options": [
+      "Use short-lived credentials for automated workloads and refresh them through an approved identity service.",
+      "Use permanent credentials for automated workloads so scheduled tasks cannot fail during token renewal.",
+      "Use one shared credential for every service so access reviews require fewer identity records.",
+      "Use developer passwords in production jobs so staff can recover access without changing automation."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use short-lived credentials for automated workloads and refresh them through an approved identity service."
+  },
+  {
+    "number": 58,
+    "question": "A team is deciding whether a tool should run in application code or through provider-managed execution. Which distinction is correct?",
+    "options": [
+      "Use server-side tools when execution and results are handled by the provider rather than client code.",
+      "Use client-side tools when the provider must execute operations within its managed infrastructure.",
+      "Use server-side tools when application code must call a private database using local credentials.",
+      "Use client-side tools when Claude should complete the operation without receiving a tool result."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use server-side tools when execution and results are handled by the provider rather than client code."
+  },
+  {
+    "number": 59,
+    "question": "A travel agent must search options, compare results, request approval, and then book. Which pattern supports this sequence?",
+    "options": [
+      "Use a tool-use loop that evaluates each result and continues until approval or a stopping condition.",
+      "Use persistent memory as the execution engine so stored preferences directly call booking services.",
+      "Use one fixed response that predicts current options without querying services or awaiting approval.",
+      "Use independent subagents that book separate options before sharing results with the customer."
+    ],
+    "correct_option": 1,
+    "correct_answer": "Use a tool-use loop that evaluates each result and continues until approval or a stopping condition."
+  },
+  {
+    "number": 60,
+    "question": "A product manager wants to forecast monthly Claude spending before launch. Which method should the team use?",
+    "options": [
+      "Multiply the number of users by one flat request price without estimating prompt or response sizes.",
+      "Estimate request volume and token usage by category, then apply the selected model's token rates.",
+      "Use the longest observed response as the cost of every request and exclude input tokens from totals.",
+      "Use infrastructure hosting costs as the API forecast because model token charges remain constant."
+    ],
+    "correct_option": 2,
+    "correct_answer": "Estimate request volume and token usage by category, then apply the selected model's token rates."
+  }
+]
