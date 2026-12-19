@@ -1,0 +1,722 @@
+[
+    {
+        "number": 1,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're designing a custom tool for your domain and want Claude Code to use it effectively. What is the most important factor in the tool definition?",
+        "options": [
+            "A complex implementation that shows the tool's full capabilities",
+            "A list of example use cases in the tool name",
+            "A clear, descriptive tool description that helps the model understand when to use it",
+            "Detailed parameter documentation with many optional fields"
+        ],
+        "correct_option": 3,
+        "correct_answer": "A clear, descriptive tool description that helps the model understand when to use it"
+    },
+    {
+        "number": 2,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou have 5 custom tools but want Claude Code to use them predictably. You're getting unexpected tool selections. What's the best approach to control tool usage?",
+        "options": [
+            "Run Claude Code with a simpler system prompt",
+            "List all tools in CLAUDE.md as required tools",
+            "Use tool_choice to force selection of specific tools for specific tasks",
+            "Give all tools identical descriptions to avoid bias"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use tool_choice to force selection of specific tools for specific tasks"
+    },
+    {
+        "number": 3,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour search_products tool queries an external catalog API that returns paginated results. Auto fetching every page causes long delays. How should pagination be redesigned?",
+        "options": [
+            "Implement server side ranking and return only the top 50 items.",
+            "Add a max_pages parameter controlling how many pages are fetched internally.",
+            "Return the first page together with total match count and a cursor for additional pages.",
+            "Create separate search_products and fetch_more_results tools for pagination."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Return the first page together with total match count and a cursor for additional pages."
+    },
+    {
+        "number": 4,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour publish_article tool calls an external CMS API that can return both transient and non transient errors. Currently every error is surfaced to the agent, which leads to wasted retries. How should error handling responsibility be partitioned between the tool and the agent?",
+        "options": [
+            "Surface all errors directly and let the agent decide what to retry.",
+            "Retry all errors inside the tool and only surface failure after all attempts are exhausted.",
+            "Handle transient errors with automatic retries inside the tool and surface non transient errors with descriptive messages to the agent.",
+            "Catch everything and always return a generic tool unavailable message."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Handle transient errors with automatic retries inside the tool and surface non transient errors with descriptive messages to the agent."
+    },
+    {
+        "number": 5,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour search_flights tool calls an external airline API that occasionally returns a 503 Service Unavailable error. What is the most effective way to handle this in the tool implementation?",
+        "options": [
+            "Return an error message explaining that the service is temporarily unavailable.",
+            "Return an empty flight list as though the search succeeded with no matches.",
+            "Log the error and return an empty response.",
+            "Automatically retry the request with bounded exponential backoff before returning results to the agent."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Automatically retry the request with bounded exponential backoff before returning results to the agent."
+    },
+    {
+        "number": 6,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour document extraction tool returns field level confidence scores. In production, the agent sometimes proceeds with low confidence extractions and sometimes requests unnecessary human review. How should the tool's output be restructured?",
+        "options": [
+            "Return fields with confidence scores plus a requires_review boolean computed using tested thresholds and a review_reason string.",
+            "Return raw confidence scores and rely on prompt examples to teach the agent how to interpret them.",
+            "Compute an aggregate extraction_quality score and return a text summary of reliability.",
+            "Organize fields into verified and needs_verification objects based on confidence thresholds."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Return fields with confidence scores plus a requires_review boolean computed using tested thresholds and a review_reason string."
+    },
+    {
+        "number": 7,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour coordinator needs to route research tasks to subagents, but some tasks might be better served by multiple subagents. How should you structure this decision-making?",
+        "options": [
+            "Queue all possible subagent invocations and execute in parallel regardless of relevance",
+            "Let the coordinator use model-driven reasoning to decide: based on the research question and available subagents, decide dynamically how to partition work",
+            "Create a decision tree in .claude/rules/ that lists all topic-to-subagent mappings",
+            "Hard-code rules in the coordinator's system prompt: 'Topic X always goes to subagent A'"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Let the coordinator use model-driven reasoning to decide: based on the research question and available subagents, decide dynamically how to partition work"
+    },
+    {
+        "number": 8,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nWhen the coordinator resumes an interrupted research session using session –resume, what must happen to ensure subagents have current information about changes in the research scope?",
+        "options": [
+            "Stale sessions cannot be resumed; always start fresh to avoid inconsistency",
+            "Subagents automatically re-read the coordinator's latest prompts and instructions",
+            "Use fork_session to branch from the previous session and let subagents discover changes",
+            "The coordinator must explicitly communicate any scope changes or new research directions to subagents in fresh invocations"
+        ],
+        "correct_option": 4,
+        "correct_answer": "The coordinator must explicitly communicate any scope changes or new research directions to subagents in fresh invocations"
+    },
+    {
+        "number": 9,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer previously analyzed a legacy authentication module and identified two distinct refactoring approaches. They now want to explore both in depth before deciding. What is the most effective way to structure this exploration?",
+        "options": [
+            "Start two fresh sessions and manually summarize yesterday's findings into each.",
+            "Resume the old session for the first approach, then start a new one for the second.",
+            "Resume the old session and explore both approaches sequentially in one conversation.",
+            "Use fork_session to create two branches from the prior analysis and explore one approach in each fork."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use fork_session to create two branches from the prior analysis and explore one approach in each fork."
+    },
+    {
+        "number": 10,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nEngineers often want the agent to cross reference code changes with Jira tickets during reviews. The team wants the agent to access standard Jira data directly rather than via manual copy paste. What is the most effective approach?",
+        "options": [
+            "Use Bash and curl directly against Jira's REST API.",
+            "Integrate an existing Jira MCP server that exposes tickets, comments, and metadata as tools.",
+            "Build a custom MCP server around Jira's API for this workflow.",
+            "Export Jira tickets to markdown files in the repository."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Integrate an existing Jira MCP server that exposes tickets, comments, and metadata as tools."
+    },
+    {
+        "number": 11,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour code review assistant must evaluate pull requests for style, security, and documentation using the same three step workflow for every PR. Which task decomposition pattern is most appropriate?",
+        "options": [
+            "A routing pattern that first classifies the PR by type.",
+            "Prompt chaining, with each aspect analyzed separately and combined in a final synthesis step.",
+            "A single comprehensive prompt that handles all three aspects simultaneously.",
+            "An orchestrator workers pattern that dynamically chooses which checks are needed."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Prompt chaining, with each aspect analyzed separately and combined in a final synthesis step."
+    },
+    {
+        "number": 12,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer asks the agent to find all callers of a function before removing it. The function is exposed through wrapper modules that rename it for domain specific use. What exploration strategy will most reliably identify all callers?",
+        "options": [
+            "Read the library and wrapper modules to identify all exposed names for the function, then Grep for each name across the codebase.",
+            "Find all files that import from the library or wrapper modules, then read them to check usage.",
+            "Search project documentation to understand intended usage patterns.",
+            "Use Grep to search for the function's original name across the codebase."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Read the library and wrapper modules to identify all exposed names for the function, then Grep for each name across the codebase."
+    },
+    {
+        "number": 13,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer wants to understand a caching layer before adding a new invalidation trigger. The caching logic spans many files. What is the most effective next step while managing context constraints?",
+        "options": [
+            "Use Grep to search for invalidate and expire patterns and read only those line ranges.",
+            "Analyze imports and class hierarchies to identify the base cache class, read it first, then trace specific invalidation implementations.",
+            "Sequentially load all files with the Read tool.",
+            "Use Glob to find cache related filenames and read the largest files first."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Analyze imports and class hierarchies to identify the base cache class, read it first, then trace specific invalidation implementations."
+    },
+    {
+        "number": 14,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour agent is exploring a large codebase and finds 150 matching files with a Glob pattern. To understand file relationships, what should it do next?",
+        "options": [
+            "Use Read to open all 150 files and analyze them",
+            "Use Bash to generate a dependency graph automatically",
+            "Ask the user which files are important",
+            "Use Grep to search for import statements, function calls, and dependencies across the matched files"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use Grep to search for import statements, function calls, and dependencies across the matched files"
+    },
+    {
+        "number": 15,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nWhen your agent reads a source file that hasn't been modified in 2 years, what strategy helps understand its purpose without reading all of it?",
+        "options": [
+            "Skip it; old code is usually not important",
+            "Use Bash to count lines and estimate complexity",
+            "Use Grep to find test files or documentation that reference this module",
+            "Read the entire file to understand its full context"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use Grep to find test files or documentation that reference this module"
+    },
+    {
+        "number": 16,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour agent needs to understand how a function is used throughout the codebase. What Grep pattern should it use?",
+        "options": [
+            "Search for the function name: 'grep functionName'",
+            "Search for function calls: 'grep functionName(' or 'grep functionName\\\\('",
+            "Search for imports that might use this function",
+            "Try all three: search for the name, search for calls, search for imports"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Try all three: search for the name, search for calls, search for imports"
+    },
+    {
+        "number": 17,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nAfter investigating a billing dispute over many turns, you have identified duplicate charges caused by payment gateway retry logic. The required refund exceeds your authorization limit, and the human agent will not have access to the transcript. What context should you pass when escalating?",
+        "options": [
+            "The customer's original complaint plus excerpts of tool results showing duplicate transactions.",
+            "Your diagnosis and the refund amount only.",
+            "A structured summary with customer ID, root cause, refund amount, and recommended action.",
+            "The complete conversation transcript with all tool results."
+        ],
+        "correct_option": 3,
+        "correct_answer": "A structured summary with customer ID, root cause, refund amount, and recommended action."
+    },
+    {
+        "number": 18,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nWhen the agent calls lookup_order and receives order details showing the item was purchased 45 days ago, how does the agentic loop determine whether to call process_refund or escalate_to_human next?",
+        "options": [
+            "The agent executes the remaining steps in a tool sequence planned at the start of the request.",
+            "The agent follows a pre configured decision tree mapping order attributes to specific tool calls.",
+            "The orchestration layer automatically routes to the next tool based on the order's status field.",
+            "The order details are added to the conversation and the model reasons about which action to take."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The order details are added to the conversation and the model reasons about which action to take."
+    },
+    {
+        "number": 19,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou are implementing escalation logic for when the agent should call escalate_to_human. Which approach will most reliably identify cases that genuinely require human intervention?",
+        "options": [
+            "Use sentiment analysis and escalate when frustration exceeds a configured threshold.",
+            "Build a rules engine mapping issue types, customer segments, and product categories to escalation decisions.",
+            "Escalate after three consecutive tool calls fail to resolve the issue.",
+            "Escalate when the customer requests a human, when the issue requires policy exceptions, or when the agent cannot make meaningful progress."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Escalate when the customer requests a human, when the issue requires policy exceptions, or when the agent cannot make meaningful progress."
+    },
+    {
+        "number": 20,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nA customer raises three separate issues during one session, and the conversation is approaching context limits. What strategy best maintains the agent's ability to address all issues throughout the session?",
+        "options": [
+            "Rely on MCP tools to re fetch relevant information on demand when the customer references earlier issues.",
+            "Implement a sliding window that retains only the most recent turns.",
+            "Summarize earlier turns into a narrative description and preserve full history only for the active issue.",
+            "Extract and persist structured issue data such as order IDs, amounts, and statuses into a separate context layer."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Extract and persist structured issue data such as order IDs, amounts, and statuses into a separate context layer."
+    },
+    {
+        "number": 21,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nA customer returns four hours after their initial session. Resuming with stale tool results causes the agent to reference outdated information even after fresh tool calls provide newer facts. What approach most reliably handles returning customers?",
+        "options": [
+            "Start a new session, inject a structured summary of the previous interaction, then make fresh tool calls before engaging.",
+            "Resume with full history and add a system prompt telling the agent to always prefer the most recent tool results.",
+            "Resume with full history but filter out previous tool_result messages, keeping only the human and assistant turns.",
+            "Resume with full history and automatically re call all previously used tools at session start."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Start a new session, inject a structured summary of the previous interaction, then make fresh tool calls before engaging."
+    },
+    {
+        "number": 22,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou're implementing the agentic loop and encounter a situation where process_refund returns an error: \"Refund failed: Account is locked pending fraud review\". This is a retryable scenario in 6 hours. How should you communicate this to the agent?",
+        "options": [
+            "Return a success result and let the agent figure out what happened",
+            "Return the error as-is from the backend without any transformation or categorization",
+            "Return an error result with isError: true, errorCategory: 'transient', isRetryable: true, and a human-readable message explaining the fraud hold and suggesting escalation",
+            "Immediately call escalate_to_human without telling the agent about the error details"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Return an error result with isError: true, errorCategory: 'transient', isRetryable: true, and a human-readable message explaining the fraud hold and suggesting escalation"
+    },
+    {
+        "number": 23,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYour main support agent is configured with allowedTools: [\"get_customer\", \"lookup_order\", \"process_refund\", \"escalate_to_human\"]. You're concerned about scope creep where the agent might attempt operations outside its domain. What's the implication of this scoped tool access?",
+        "options": [
+            "The agent can only call these four tools; any attempt to call tools outside this list will fail at runtime",
+            "The agent will attempt all possible operations but these four will have priority",
+            "The agent's system prompt is restricted, but it can request tools outside this list",
+            "Tool scoping is only a recommendation; the agent will ignore it if it seems necessary"
+        ],
+        "correct_option": 1,
+        "correct_answer": "The agent can only call these four tools; any attempt to call tools outside this list will fail at runtime"
+    },
+    {
+        "number": 24,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou have a tool called get_customer that's critical for retrieving customer details. Your tool description currently says: 'Retrieves customer information.' A team member says this is sufficient. Why might this description be inadequate for reliable agent behavior?",
+        "options": [
+            "Tool descriptions should only be one sentence for brevity",
+            "The description is too vague. It doesn't specify what parameters are required, what output format to expect, what edge cases exist (e.g., customer not found), or when to use this tool vs. other alternatives",
+            "Detailed descriptions slow down the model's reasoning process",
+            "The description is fine; agents don't need detailed tool descriptions to use tools correctly"
+        ],
+        "correct_option": 2,
+        "correct_answer": "The description is too vague. It doesn't specify what parameters are required, what output format to expect, what edge cases exist (e.g., customer not found), or when to use this tool vs. other alternatives"
+    },
+    {
+        "number": 25,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou're designing the process_refund tool. Your backend returns different failure modes: 'Insufficient funds in account', 'Account locked pending fraud review', and 'Refund window expired'. How should you structure the tool's error response?",
+        "options": [
+            "Use isError: true with errorCategory (transient, non_retryable, etc.), isRetryable (boolean), and a human-readable details message so the agent can reason about next steps",
+            "Return success even on failure and embed error codes in the result for the agent to parse",
+            "Return all error messages as plain text strings without categorization",
+            "Throw exceptions and let the SDK handle error translation automatically"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use isError: true with errorCategory (transient, non_retryable, etc.), isRetryable (boolean), and a human-readable details message so the agent can reason about next steps"
+    },
+    {
+        "number": 26,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYour MCP server defines tools at the user level (~/.claude.json). Your team wants different projects to have different sets of tools. For example, one project uses process_refund, another uses process_replacement_order. How should you structure MCP server scoping?",
+        "options": [
+            "Store tool definitions in a database and fetch them at runtime based on the project",
+            "Require each project to copy the full ~/.claude.json and edit it locally",
+            "Define all tools in ~/.claude.json and let each project's agent choose which ones to use via tool_choice",
+            "Define project-level .mcp.json files so each project can have scoped tool access independent of others"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Define project-level .mcp.json files so each project can have scoped tool access independent of others"
+    },
+    {
+        "number": 27,
+        "question": "Scenario: Customer Support Resolution Agent\nYou are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou want the agent to dynamically decide which tool to call based on the situation. You're choosing between tool_choice: 'auto' and tool_choice: 'any'. What's the practical difference?",
+        "options": [
+            "'any' is more restrictive and prevents the model from calling certain tools",
+            "'auto' and 'any' are equivalent; both let the model choose any available tool",
+            "'auto' prevents the model from using tools at all",
+            "'auto' uses model heuristics to decide whether and when to call tools; 'any' forces the model to always call a tool in every response, even if it might not need one"
+        ],
+        "correct_option": 4,
+        "correct_answer": "'auto' uses model heuristics to decide whether and when to call tools; 'any' forces the model to always call a tool in every response, even if it might not need one"
+    },
+    {
+        "number": 28,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're setting up Claude Code to work with your team's MCP resources. Your catalog contains hundreds of documentation pages. How should you structure this for efficient usage?",
+        "options": [
+            "Create a custom tool that searches the documentation using full-text search",
+            "Store documentation paths in CLAUDE.md for reference",
+            "Load all documentation into the initial prompt context",
+            "Use MCP resources to create a catalog index that Claude Code can query without reading every page"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use MCP resources to create a catalog index that Claude Code can query without reading every page"
+    },
+    {
+        "number": 29,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're implementing a hub-and-spoke coordinator-subagent pattern for code review. The coordinator receives pull request feedback from multiple review subagents. What's the key architectural benefit of this pattern?",
+        "options": [
+            "The coordinator can control all subagents synchronously, ensuring sequential execution",
+            "Subagents share the main context, reducing memory usage",
+            "The pattern eliminates the need for tool_choice configuration",
+            "Each subagent operates with isolated context, preventing context pollution and allowing parallel specialization"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Each subagent operates with isolated context, preventing context pollution and allowing parallel specialization"
+    },
+    {
+        "number": 30,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nA Claude Code session is running a complex refactor. Partway through, you need to pause and resume later. What should you use to continue the session?",
+        "options": [
+            "Use fork_session to create a parallel continuation",
+            "The --resume flag to continue the session with previous context intact",
+            "Save the session output and use it as a new prompt",
+            "Start a new session and manually repeat prior steps"
+        ],
+        "correct_option": 2,
+        "correct_answer": "The --resume flag to continue the session with previous context intact"
+    },
+    {
+        "number": 31,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're using Claude Code to extract structured data from code comments. The extraction should be consistent and handle edge cases. What approach ensures reliability?",
+        "options": [
+            "Provide few-shot examples showing expected extraction format for edge cases",
+            "Retry extraction multiple times and pick the best result",
+            "Request Claude Code to be extra careful with extraction",
+            "Use a verbose prompt explaining the task thoroughly"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Provide few-shot examples showing expected extraction format for edge cases"
+    },
+    {
+        "number": 32,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're implementing a code quality checker for a large codebase. To avoid noise, you want to perform a multi-pass review: first per-file analysis, then cross-file integration checks. Why is this better than a single comprehensive review?",
+        "options": [
+            "Single review is faster; multi-pass is unnecessary overhead",
+            "Multi-pass enables focused analysis per scope, reducing hallucinations and improving precision",
+            "Multi-pass allows parallelization for speed improvement",
+            "Single review risks missing issues; multi-pass provides redundancy"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Multi-pass enables focused analysis per scope, reducing hallucinations and improving precision"
+    },
+    {
+        "number": 33,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're training independent review instances for a distributed code review system. Should each instance self-review its own findings for accuracy?",
+        "options": [
+            "Yes; each instance should validate its own findings",
+            "Self-review and independent review are equivalent",
+            "Use self-review only for critical issues",
+            "No; independent review instances are more effective than self-review for catching errors"
+        ],
+        "correct_option": 4,
+        "correct_answer": "No; independent review instances are more effective than self-review for catching errors"
+    },
+    {
+        "number": 34,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're building a code review system and getting too many false positives flagging suspicious patterns that are actually correct. What's the best approach?",
+        "options": [
+            "Use a veto process where engineers manually approve each finding",
+            "Tell Claude Code to reduce false positives in the system prompt",
+            "Define specific review criteria for each category and temporarily disable high false-positive categories",
+            "Increase the confidence threshold to filter lower-confidence findings"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Define specific review criteria for each category and temporarily disable high false-positive categories"
+    },
+    {
+        "number": 35,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI review comments are repeating issues that were already discussed in previous reviews. What's the best fix?",
+        "options": [
+            "Include prior review findings in the context so Claude Code recognizes already-discussed issues",
+            "Ask Claude Code to check previous comments before posting",
+            "Require developers to manually mark issues as resolved before re-review",
+            "Use a database to track commented issues and filter duplicates"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Include prior review findings in the context so Claude Code recognizes already-discussed issues"
+    },
+    {
+        "number": 36,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour PR test generation system is suggesting tests identical to existing tests in the file. How can you prevent this?",
+        "options": [
+            "Include existing test file content in the context so Claude Code sees what's already tested",
+            "Generate tests in a separate CI job to avoid context pollution",
+            "Use a database to track tested scenarios and filter duplicates",
+            "Ask Claude Code to suggest novel test cases not seen before"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Include existing test file content in the context so Claude Code sees what's already tested"
+    },
+    {
+        "number": 37,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI pipeline generates thousands of test cases across many PRs. The standard API would be very expensive. Which Claude API feature should you use?",
+        "options": [
+            "Clustering API to group similar test requests",
+            "Message Batches API for 50% cost savings on non-interactive requests",
+            "Streaming API to reduce token usage",
+            "Cache API to reuse test generation logic"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Message Batches API for 50% cost savings on non-interactive requests"
+    },
+    {
+        "number": 38,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYou want code review feedback to be specific and testable. Instead of \"improve error handling,\" what should you specify?",
+        "options": [
+            "\"Ensure code is robust against failures\"",
+            "\"Review error handling quality\"",
+            "\"Check for good error handling practices\"",
+            "\"Flag when exceptions are caught but not logged or re-raised\" with code examples"
+        ],
+        "correct_option": 4,
+        "correct_answer": "\"Flag when exceptions are caught but not logged or re-raised\" with code examples"
+    },
+    {
+        "number": 39,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI code review uses a JSON schema to return findings with fields: file, line, severity, issue_type, and description. Should you include an \"other\" field for unexpected issues?",
+        "options": [
+            "No, strictly defined categories ensure predictable output",
+            "Yes, but make it required to ensure all issues are captured",
+            "No, add more categories instead of a catch-all",
+            "Yes, include an optional \"other\" field with detail string for issues that don't fit standard categories"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Yes, include an optional \"other\" field with detail string for issues that don't fit standard categories"
+    },
+    {
+        "number": 40,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYou want to provide a few-shot example for your CI review prompt showing how to handle a security issue. What should you include?",
+        "options": [
+            "Multiple examples with different severity levels",
+            "A generic description of security issues and best practices",
+            "Just the issue code without context",
+            "Code snippet with the issue, the specific problem to flag, and the expected feedback format"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Code snippet with the issue, the specific problem to flag, and the expected feedback format"
+    },
+    {
+        "number": 41,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI CLAUDE.md file specifies testing standards and review criteria. When Claude Code runs in the CI pipeline, should it have access to this configuration?",
+        "options": [
+            "No, CI should use independent standards separate from development standards",
+            "Yes, CI-invoked Claude Code should access CLAUDE.md so tests and reviews match your team's standards",
+            "Use a separate CI-specific CLAUDE.md for automation",
+            "Only if critical tests are involved; not all tests need team standards"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Yes, CI-invoked Claude Code should access CLAUDE.md so tests and reviews match your team's standards"
+    },
+    {
+        "number": 42,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI code review system is designed to use multiple independent reviewer agents, each focusing on specific domains (performance, security, style). How should each agent get its analysis tools restricted?",
+        "options": [
+            "Trust each agent to use tools responsibly within their domain",
+            "Use allowedTools in the agent definition to give each only domain-relevant tools",
+            "Configure tool access in CLAUDE.md per agent",
+            "Give all agents the same full tool set for consistency"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Use allowedTools in the agent definition to give each only domain-relevant tools"
+    },
+    {
+        "number": 43,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI test generation uses Claude Code with MCP tools. An MCP tool returns an error with isRetryable: true. How should Claude Code respond?",
+        "options": [
+            "Log the error and continue",
+            "Retry the tool call since the error is transient",
+            "Treat all errors equally regardless of isRetryable",
+            "Skip to the next tool immediately"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Retry the tool call since the error is transient"
+    },
+    {
+        "number": 44,
+        "question": "Scenario: Structured Data Extraction\nYou are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.\nYour system must extract event details from calendar invitations and output JSON that strictly conforms to a schema. Downstream systems reject malformed or non conformant JSON. What approach provides the most reliable schema compliance?",
+        "options": [
+            "Define a tool with the target schema as input parameters and have the model call it with the extracted data.",
+            "Pre fill the response with an opening brace and parse the completed text as JSON.",
+            "Include detailed JSON formatting instructions and the target schema in the prompt.",
+            "Append strict JSON only instructions and use retry logic if parsing fails."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Define a tool with the target schema as input parameters and have the model call it with the extracted data."
+    },
+    {
+        "number": 45,
+        "question": "Scenario: Structured Data Extraction\nYou are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.\nYour extraction pipeline processes invoices and in many cases the sum of extracted line items does not match the extracted grand total. Downstream systems reject mismatched totals. What is the most effective approach to improve reliability?",
+        "options": [
+            "Automatically adjust line item amounts proportionally when totals do not match.",
+            "Add few shot examples encouraging the model to produce mathematically consistent extractions.",
+            "Extract line items and totals independently, then use a separate validation model to reconcile discrepancies.",
+            "Add a calculated_total field alongside the stated_total and flag records for human review when they differ."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Add a calculated_total field alongside the stated_total and flag records for human review when they differ."
+    },
+    {
+        "number": 46,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nCompliance requires that refunds exceeding $500 must automatically escalate to a human agent. This rule cannot be left to model discretion. Despite clear system prompt instructions, production logs show the agent occasionally processes high value refunds directly. How should you achieve guaranteed compliance?",
+        "options": [
+            "Add few shot examples to the prompt showing correct escalation behavior at various refund amounts.",
+            "Modify the refund tool to return an error when the amount exceeds the policy limit and instruct the agent to escalate.",
+            "Implement a hook to intercept tool calls, block refund requests over $500, and invoke human escalation.",
+            "Strengthen the system prompt with emphatic language telling the agent never to process refunds over $500 directly."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Implement a hook to intercept tool calls, block refund requests over $500, and invoke human escalation."
+    },
+    {
+        "number": 47,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYour agent has called lookup_order multiple times while investigating a customer's return requests. Each response includes many fields, and tool outputs now represent the majority of the conversation context. The customer mentions two more orders they want to discuss. What is the most effective approach before making additional lookups?",
+        "options": [
+            "Have the model generate a natural language summary of each order's key details, replacing structured responses with prose descriptions.",
+            "Extract only return relevant fields such as items, purchase date, return window, and status from each existing order response, removing verbose details.",
+            "Proceed with additional lookups without modifying the existing tool output context.",
+            "Move all tool responses to a vector database with semantic indexing and retrieve relevant portions as the conversation continues."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Extract only return relevant fields such as items, purchase date, return window, and status from each existing order response, removing verbose details."
+    },
+    {
+        "number": 48,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nProduction logs reveal inconsistent error handling because your MCP tool returns uniform error responses and does not distinguish between error types. What is the most effective improvement?",
+        "options": [
+            "Enhance error responses with structured metadata such as errorCategory, isRetryable, and a description of the failure.",
+            "Add few shot examples to the system prompt showing how to interpret error messages and choose actions.",
+            "Create an analyze_error MCP tool the agent calls after any failure to determine the error category and recommended action.",
+            "Implement retry logic with exponential backoff in the MCP server for all errors and return to the agent only after retries are exhausted."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Enhance error responses with structured metadata such as errorCategory, isRetryable, and a description of the failure."
+    },
+    {
+        "number": 49,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.e.\nThe agent verifies customer identity through a multi-step process before resetting passwords. During testing, after the customer answers the third verification question, the agent asks them to provide their name again as if the earlier exchange never happened. What is the most likely cause?",
+        "options": [
+            "The verification tool is clearing the agent's internal state after each successful validation step.",
+            "The conversation history is not being passed in subsequent API requests.",
+            "Claude's memory retention is limited to two conversational turns by default.",
+            "The prompt lacks instructions telling Claude to remember information across multiple exchanges."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The conversation history is not being passed in subsequent API requests."
+    },
+    {
+        "number": 50,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYou've implemented a hub-and-spoke coordinator-subagent architecture where the main agent delegates billing dispute resolution to a specialized subagent using the Task tool. What critical configuration detail must you handle explicitly?",
+        "options": [
+            "The subagent automatically inherits the parent agent's conversation history and tool access",
+            "The coordinator agent should block the subagent from calling any external tools to prevent conflicts",
+            "You must explicitly pass customer context and available tools to the subagent; context is not inherited automatically",
+            "The Task tool creates a new session, but both agents continue using the same conversation object"
+        ],
+        "correct_option": 3,
+        "correct_answer": "You must explicitly pass customer context and available tools to the subagent; context is not inherited automatically"
+    },
+    {
+        "number": 51,
+        "question": "Scenario: Customer Support Resolution Agent You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is 80%+ first-contact resolution while knowing when to escalate.\nYour agent is handling multiple customer issues in a single conversation: one customer is asking about a billing dispute AND a return. You decide to use task decomposition with the Task tool to parallelize work. What's a key advantage of this approach over a sequential single-agent flow?",
+        "options": [
+            "Using parallel tasks eliminates the need for the agent to understand context; each subagent works independently",
+            "Task decomposition guarantees that all issues are resolved in the same turn without additional conversation rounds",
+            "Parallel subagents allow you to assign specialized agents to each issue (billing expert, returns expert) simultaneously, reducing latency and potentially catching issues that a generalist agent might miss",
+            "Task decomposition automatically merges results from parallel subagents without any manual logic"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Parallel subagents allow you to assign specialized agents to each issue (billing expert, returns expert) simultaneously, reducing latency and potentially catching issues that a generalist agent might miss"
+    },
+    {
+        "number": 52,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYour team has a monorepo with different services. You want to create a custom command that generates boilerplate for a new microservice. Where should this command be stored to ensure it's version-controlled and shared across the team?",
+        "options": [
+            "A dedicated /commands directory at the repository root",
+            ".claude/commands/ in the project root",
+            ".claude/microservice_generator.md in the project",
+            "~/.claude/commands/ in the user's home directory"
+        ],
+        "correct_option": 2,
+        "correct_answer": ".claude/commands/ in the project root"
+    },
+    {
+        "number": 53,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're making a complex refactor that touches 8 files and requires careful architectural decisions. The changes are interconnected and depend on understanding the current design patterns. Should you use plan mode or direct execution?",
+        "options": [
+            "Use direct execution since Claude Code handles file dependencies automatically",
+            "Use plan mode only if the refactor affects more than 10 files",
+            "Use direct execution for speed, since plan mode adds unnecessary overhead",
+            "Use plan mode to outline the refactoring strategy before making changes"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use plan mode to outline the refactoring strategy before making changes"
+    },
+    {
+        "number": 54,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYour project has a .claude/CLAUDE.md file and a .claude/rules/ directory with several rule files. A developer works in the /services/auth directory. How does Claude Code determine which rules apply when editing files in that directory?",
+        "options": [
+            "Only rules explicitly imported via @import in the project CLAUDE.md",
+            "Rules are loaded in the order they appear in the .claude/rules/ directory",
+            "Rules with glob patterns matching the file path, plus the nearest directory-level CLAUDE.md, plus project-level CLAUDE.md",
+            "All rules in .claude/rules/ are always applied regardless of file path"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Rules with glob patterns matching the file path, plus the nearest directory-level CLAUDE.md, plus project-level CLAUDE.md"
+    },
+    {
+        "number": 55,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou've created a skill in .claude/skills/test_generator/ with context: fork in the frontmatter. What does this configuration do?",
+        "options": [
+            "The skill forks the project repository, creating a temporary branch for test generation",
+            "The skill runs in parallel with the main session, allowing concurrent operations",
+            "The skill executes in the current session context, sharing all files and previous interactions",
+            "The skill runs in an isolated sub-agent with its own context, preventing pollution of the main Claude Code session"
+        ],
+        "correct_option": 4,
+        "correct_answer": "The skill runs in an isolated sub-agent with its own context, preventing pollution of the main Claude Code session"
+    },
+    {
+        "number": 56,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYour team runs Claude Code in a CI/CD pipeline using the -p flag. What does this flag enable?",
+        "options": [
+            "Non-interactive mode for CI execution without requiring user prompts or approval",
+            "Plan-mode-only execution, forcing all changes to go through planning first",
+            "Performance profiling to measure execution time and resource usage",
+            "Parallel execution, allowing multiple Claude Code instances to run simultaneously"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Non-interactive mode for CI execution without requiring user prompts or approval"
+    },
+    {
+        "number": 57,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou want Claude Code to output structured data that can be parsed by your automation tools. You need JSON format with a specific schema. Which flags should you use together?",
+        "options": [
+            "--output-format json with --json-schema to specify the structure",
+            "--output-format structured with --schema validation",
+            "--structured-output with --format json",
+            "--json-only flag with --validate-schema"
+        ],
+        "correct_option": 1,
+        "correct_answer": "--output-format json with --json-schema to specify the structure"
+    },
+    {
+        "number": 58,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're generating a function from a prompt but Claude Code produces several incorrect implementations. You want to improve consistency in code generation. What approach would be most effective?",
+        "options": [
+            "Increase the context window to give more space for explanation",
+            "Use plan mode to force more deliberate code generation",
+            "Provide concrete input/output examples and test cases to establish expected behavior patterns",
+            "Ask Claude Code to follow your naming conventions more strictly"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Provide concrete input/output examples and test cases to establish expected behavior patterns"
+    },
+    {
+        "number": 59,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\n.mcp.json contains database credentials. How should you handle credential storage securely?",
+        "options": [
+            "Embed credentials directly in .mcp.json and restrict file permission",
+            "Use a separate .env.local file that .mcp.json references",
+            "Use environment variable expansion in .mcp.json (e.g., $DB_PASSWORD) and store variables locally",
+            "Store credentials in .claude/secrets.json with additional encryption"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use environment variable expansion in .mcp.json (e.g., $DB_PASSWORD) and store variables locally"
+    },
+    {
+        "number": 60,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're building a code review tool and need Claude Code to search for specific patterns in thousands of files. Which built-in tool is optimized for this task?",
+        "options": [
+            "The Glob tool combined with individual file reads",
+            "The Bash tool with find and grep commands",
+            "The Read tool, which can process multiple files sequentially",
+            "The Grep tool, which uses ripgrep for fast content pattern matching"
+        ],
+        "correct_option": 4,
+        "correct_answer": "The Grep tool, which uses ripgrep for fast content pattern matching"
+    }
+]

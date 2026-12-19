@@ -1,0 +1,723 @@
+[
+    {
+        "number": 1,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour agent uses a custom extraction tool with strict tool use to pull structured metadata (endpoint path, HTTP method, owning team, deprecation date) from legacy service files into a service catalog. The tool's input_schema marks all four fields as required, and a validation-retry loop resends any schema violations to the model with the specific error. During spot checks, engineers discover that for older files that contain no ownership or deprecation information, the extracted JSON passes schema validation but includes plausible-sounding fabricated team names and dates. Which change most effectively addresses this quality problem?",
+        "options": [
+            "Make the owning team and deprecation date fields nullable in the schema so the model can indicate when the source file does not contain that information.",
+            "Force the extraction tool with a tool_choice of type tool so every response is guaranteed to invoke the extraction schema.",
+            "Add a system prompt instruction stating that the model must never guess and should only report values explicitly present in the source file.",
+            "Raise the retry limit and include the full source file alongside the validation error on every retry attempt so the model has more chances to self-correct."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Make the owning team and deprecation date fields nullable in the schema so the model can indicate when the source file does not contain that information."
+    },
+    {
+        "number": 2,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer on this team needs Claude Code to diagnose an intermittent data corruption bug in an unfamiliar legacy reconciliation module. Several root causes are plausible, and the team lead requires that the full remediation approach be reviewed before any source files are changed; the engineer still wants Claude to read code and run investigation commands freely. Which workflow best satisfies these requirements?",
+        "options": [
+            "Start the session in plan mode so Claude investigates and proposes a plan, then approve the plan to transition into execution.",
+            "Run in acceptEdits mode and instruct Claude in the opening prompt not to modify any files until told, then review changes with git diff afterward.",
+            "Run in default (Manual) mode and approve each edit prompt individually as Claude works through the diagnosis and fix.",
+            "Run in dontAsk mode with only the read-oriented tools pre-approved so that any edit attempt is automatically denied."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Start the session in plan mode so Claude investigates and proposes a plan, then approve the plan to transition into execution."
+    },
+    {
+        "number": 3,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe document analysis subagent must return each finding as a claim, a supporting evidence excerpt, the source name, and the publication date so the synthesis agent can preserve attribution. Despite a detailed prose description of this format in the subagent's prompt, its outputs still vary: some findings use inline citations, others use footnote-style references, and dates are sometimes omitted, causing the synthesis agent to misattribute claims. What change would most effectively improve output consistency?",
+        "options": [
+            "Add twenty examples that all show the same citation format applied to identical journal-article sources in the prompt.",
+            "Enable extended thinking on the subagent so it deliberates about the required citation format before producing each finding.",
+            "Rewrite the subagent's prompt with a longer, more detailed prose description of the required citation and date format.",
+            "Add three to five diverse examples of correctly formatted findings in example XML tags, one with a missing publication date."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Add three to five diverse examples of correctly formatted findings in example XML tags, one with a missing publication date."
+    },
+    {
+        "number": 4,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour team added three few-shot examples to the agent's boilerplate-generation prompt, all demonstrating REST API controller scaffolding for your primary service framework. Controller output is now highly consistent, but when engineers request other kinds of boilerplate (background workers, database migration scripts), the agent inserts HTTP route handlers and controller-style annotations that do not apply to those artifacts. What change would most effectively resolve this behavior?",
+        "options": [
+            "Expand the example set to 15 or more controller examples to strengthen the pattern signal before addressing other boilerplate types.",
+            "Wrap the existing three examples in and XML tags so the agent can better distinguish them from the surrounding instructions.",
+            "Remove the few-shot examples and replace them with more detailed prose instructions describing the conventions for each boilerplate type.",
+            "Revise the example set to 3-5 diverse examples spanning the boilerplate types engineers request, such as a worker and a migration script."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Revise the example set to 3-5 diverse examples spanning the boilerplate types engineers request, such as a worker and a migration script."
+    },
+    {
+        "number": 5,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nHuman support agents report that escalated tickets from this agent arrive with only a one-line note such as \"customer disputes billing charge, please assist,\" forcing them to re-verify the customer's identity and re-investigate the issue from scratch, which roughly doubles handling time. Your ticketing system creates each ticket directly from the escalate_to_human tool call payload, and human agents have no access to the agent's conversation transcript. Which change most reliably ensures every escalation contains a complete, self-contained handoff?",
+        "options": [
+            "Define the required handoff fields (customer ID, issue, actions taken, recommendation) in the escalate_to_human input schema and validate payloads before ticket creation.",
+            "Configure a PostToolUse hook on escalate_to_human that detects sparse payloads and enriches the created ticket with additional case context after the call completes.",
+            "Include the raw conversation transcript as a single free-text field in the escalation payload so human agents can review the full interaction history themselves.",
+            "Add system prompt instructions directing the agent to always compile a thorough handoff summary covering the case details whenever it decides to escalate to a human."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Define the required handoff fields (customer ID, issue, actions taken, recommendation) in the escalate_to_human input schema and validate payloads before ticket creation."
+    },
+    {
+        "number": 6,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nThe team's main agent uses the built-in tools for everyday codebase exploration and boilerplate generation. They recently added a browser-automation MCP server exposing 25 tools to the project's .mcp.json so a specialized ui-testing subagent can verify generated frontend code. Since then, the main agent's context is consumed by the server's tool descriptions on every request, and its selection among the built-in tools has become noticeably less reliable, even though only the ui-testing subagent ever needs the browser tools. Which change most effectively resolves this?",
+        "options": [
+            "Move the browser-automation server out of .mcp.json and define it inline in the ui-testing subagent's definition using its mcpServers configuration.",
+            "Keep the server in .mcp.json and rewrite each of the 25 tool descriptions with sharper boundaries stating they apply only to browser testing.",
+            "Set tool_choice to \"any\" for the main agent so it must commit to a single tool call instead of deliberating across the enlarged tool set.",
+            "Keep the server in .mcp.json but add its tool patterns to the disallowedTools list so the main agent cannot call them."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Move the browser-automation server out of .mcp.json and define it inline in the ui-testing subagent's definition using its mcpServers configuration."
+    },
+    {
+        "number": 7,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe system's generated reports currently receive full human review before publication, and leadership wants to reduce reviewer workload. A quarterly evaluation shows 96% overall citation accuracy. Reports on niche scientific topics make up only a small fraction of total volume; general news topics account for the rest. Which review workflow design most reliably reduces reviewer effort while maintaining accuracy?",
+        "options": [
+            "Add a second pass where the synthesis agent re-reads its own report and escalates to a reviewer only when it detects problems in its own citations.",
+            "Calibrate per-claim confidence scores on a labeled validation set, route low-confidence claims to reviewers, and stratified-sample high-confidence output.",
+            "Have the report agent output a single self-assessed confidence score per report and send only reports scoring below a fixed threshold to human reviewers.",
+            "Replace full review with a uniform random sample of 10% of reports, treating the 96% aggregate accuracy as sufficient evidence for the remainder."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Calibrate per-claim confidence scores on a labeled validation set, route low-confidence claims to reviewers, and stratified-sample high-confidence output."
+    },
+    {
+        "number": 8,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nThis team's automated review job runs Claude Code against large pull requests, some touching 100+ files across the monorepo. On these large PRs, the review produces specific, well-grounded findings for the first files it analyzes, but comments on later files become vague, reference \"typical patterns\" rather than the actual code, and occasionally contradict findings made earlier in the same run. What change to the review job most effectively addresses this behavior?",
+        "options": [
+            "Restructure the job into per-file analysis passes that each produce structured findings, followed by a separate pass that loads only those findings to check cross-file consistency.",
+            "Add a system prompt instruction directing Claude to give equal attention to every file in the pull request regardless of its position in the review.",
+            "Concatenate the full diff and the complete contents of every touched file into a single prompt at the start of the run so all context is available before analysis begins.",
+            "Have the job invoke /compact after every ten files so earlier analysis is repeatedly summarized to free space for the remaining files."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Restructure the job into per-file analysis passes that each produce structured findings, followed by a separate pass that loads only those findings to check cross-file consistency."
+    },
+    {
+        "number": 9,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nIn the system described above, the document analysis subagent has two custom MCP tools: search_internal_archive (description: \"Searches documents\") and search_cached_web_pages (description: \"Search function for saved content\"). Trace logs show the subagent frequently calls search_cached_web_pages when the requested source material exists only in the internal archive, and vice versa, producing incomplete findings for the synthesis subagent. What is the highest-leverage change to fix this misrouting?",
+        "options": [
+            "Build a routing classifier that analyzes each request and programmatically selects which of the two search tools the subagent may call.",
+            "Rename the tools to longer, more descriptive identifiers while keeping the existing descriptions unchanged.",
+            "Add a set of few-shot examples to the subagent's system prompt demonstrating correct tool selection for common query types.",
+            "Rewrite each tool's description to state exactly what corpus it searches, when to use it, when NOT to use it, and what it returns."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Rewrite each tool's description to state exactly what corpus it searches, when to use it, when NOT to use it, and what it returns."
+    },
+    {
+        "number": 10,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nThe pipeline's automated review step asks Claude to return its findings as JSON that your CI code validates against a schema before posting to the pull request. Intermittently, on large pull requests with many findings, the parsing step fails because the JSON output is cut off mid-array. Inspecting the API responses for the failed runs shows stop_reason is \"max_tokens\". Which change to your validation-retry loop most effectively resolves these failures?",
+        "options": [
+            "Send the truncated JSON and the parser's error message back to Claude in a follow-up request so it can self-correct the malformed output.",
+            "Have the loop check stop_reason after each response and, when it is \"max_tokens\", retry the request with a higher max_tokens value.",
+            "Add a system prompt instruction requiring Claude to always emit complete, syntactically valid JSON before ending its response.",
+            "Enable strict tool use on the findings tool definition so schema enforcement guarantees well-formed output and removes the need for retry logic."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Have the loop check stop_reason after each response and, when it is \"max_tokens\", retry the request with a higher max_tokens value."
+    },
+    {
+        "number": 11,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour team refactors the support agent into a coordinator that delegates to specialized subagents defined programmatically through the Agent SDK's agents parameter, including a billing-dispute subagent with a detailed system prompt covering proration rules, chargeback handling, and refund eligibility. Its AgentDefinition description field reads simply \"billing agent.\" Production traces show that for most billing disputes, the coordinator never invokes this subagent and instead attempts to resolve the dispute itself, often incorrectly. What change would most directly restore correct delegation?",
+        "options": [
+            "Rewrite the subagent's description field to name the billing dispute situations it handles and signal that it should be used proactively.",
+            "Move the delegation criteria from the description field into the subagent's system prompt so it explains when the subagent should be invoked.",
+            "Convert the programmatic definition to a markdown file in .claude/agents/ so the coordinator can discover the subagent at session start.",
+            "Add the Agent tool to the billing-dispute subagent's own tools list so it registers correctly with the coordinator's delegation mechanism."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Rewrite the subagent's description field to name the billing dispute situations it handles and signal that it should be used proactively."
+    },
+    {
+        "number": 12,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nA developer productivity team uses a Playwright MCP server so their Claude Code agent can run browser-based verification. One engineer registered the server with claude mcp add using the default settings and it works on their machine, but teammates who clone the repository do not get the server at all. The team wants every developer to receive the server configuration automatically when they clone or pull the repo, and they accept that each developer will approve the server once. What should they do?",
+        "options": [
+            "Register the server at project scope so its configuration is written to .mcp.json and committed to version control.",
+            "Register the server at user scope in ~/.claude.json so it is available in every session the engineer starts.",
+            "Add the claude mcp add command to the project's CLAUDE.md so the server is loaded automatically from the project instructions.",
+            "Keep the current local-scope registration and have each teammate run claude mcp reset-project-choices after pulling the repository."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Register the server at project scope so its configuration is written to .mcp.json and committed to version control."
+    },
+    {
+        "number": 13,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nDuring an extended session exploring a 300-file legacy billing system, your agent initially reports precise findings (specific module names, dependency chains, and configuration quirks). After roughly two hours of continued exploration, engineers notice it begins describing \"typical patterns in billing systems\" instead of citing the specific files it examined, and it contradicts findings it reported earlier in the session. You already summarize the conversation history each time it grows large. What change would most effectively preserve the critical findings for the remainder of the session?",
+        "options": [
+            "Add a system prompt instruction directing the agent to answer only from files it has actually examined and never rely on general patterns.",
+            "Have the agent write key findings to a scratchpad file as it discovers them and reference that file when answering later questions.",
+            "Apply cache_control with type ephemeral to the accumulated exploration history so earlier findings persist across API calls.",
+            "Run an additional, more aggressive summarization pass over the conversation history each time the context grows large."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Have the agent write key findings to a scratchpad file as it discovers them and reference that file when answering later questions."
+    },
+    {
+        "number": 14,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer on this team spent yesterday's session having the agent trace the dependency graph of a legacy billing module, and the agent identified 20 files involved in the payment reconciliation flow. Overnight, a teammate merged a refactor that moved and renamed 6 of those files. Today the engineer wants to continue the investigation and produce a final dependency report. What is the most effective way to continue this work?",
+        "options": [
+            "Resume yesterday's named session so the full investigation context is preserved, and let the agent continue building the dependency report from where it left off.",
+            "Start a fresh session, injecting a structured summary of yesterday's findings and noting which 6 files were moved so the agent re-verifies those areas.",
+            "Start a fresh session with no prior context and have the agent re-trace the entire dependency graph from scratch against the current state of the codebase.",
+            "Resume yesterday's session and immediately run /compact so the accumulated exploration output is condensed before continuing the dependency investigation."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Start a fresh session, injecting a structured summary of yesterday's findings and noting which 6 files were moved so the agent re-verifies those areas."
+    },
+    {
+        "number": 15,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nHuman agents who receive escalations from this agent report a recurring problem with the case summaries the agent attaches. In one billing dispute, the summary stated that a refund had already been issued, but that claim came only from the customer's message; the lookup_order result actually showed no refund on record. Reviewers say they cannot tell which statements in a summary came from backend tool results and which came from the customer, so they must re-investigate every case from scratch. What change would most effectively fix the escalation summaries?",
+        "options": [
+            "Have the agent append an overall confidence score to each escalation summary so reviewers know how much scrutiny each case requires before acting.",
+            "Add a second summarization pass that condenses the full case history into a shorter, cleaner narrative before the summary is sent to the human agent.",
+            "Instruct the agent to treat backend tool results as authoritative and omit any customer statements that contradict system records from the escalation summary.",
+            "Require each fact in the summary to cite its origin (customer statement or specific tool result) and annotate conflicts between the two with attribution."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Require each fact in the summary to cite its origin (customer statement or specific tool result) and annotate conflicts between the two with attribution."
+    },
+    {
+        "number": 16,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe web search and document analysis subagents in this system call three different MCP tools that return timestamps in inconsistent formats: one returns Unix epoch integers, one returns strings like \"March 31, 2026\", and one returns ISO 8601 strings. As a result, the synthesis subagent sometimes mis-orders findings chronologically. Which approach most reliably ensures the agents always reason over consistent timestamp formats?",
+        "options": [
+            "Register a PreToolUse hook that uses updatedInput to rewrite each outgoing tool call so the MCP servers return timestamps in ISO 8601 format.",
+            "Register a PostToolUse hook matched to those MCP tools that converts all timestamps in the tool response to ISO 8601 before the result enters the agent's context.",
+            "Add explicit instructions to each subagent's system prompt directing it to convert every timestamp it encounters to ISO 8601 before comparing dates.",
+            "Register a SubagentStop hook that scans each subagent's final summary and rewrites any inconsistently formatted dates before it returns to the coordinator."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Register a PostToolUse hook matched to those MCP tools that converts all timestamps in the tool response to ISO 8601 before the result enters the agent's context."
+    },
+    {
+        "number": 17,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline includes a job that generates unit tests for each pull request using claude -p. The CI runner has the project's full build and test dependencies installed, and the job's permission configuration allows Claude Code to execute the test command and read its output. Engineers report that a meaningful share of the generated tests either fail to compile or fail immediately when run against the current code, forcing them to fix the tests manually before merging. Which refinement to the test-generation job would most effectively improve the reliability of the generated tests?",
+        "options": [
+            "Include two or three few-shot examples of well-structured test cases in the prompt so Claude follows a proven pattern.",
+            "Ask Claude to review its generated tests at the end of the run and confirm they appear correct before finishing.",
+            "Add an instruction to the project CLAUDE.md stating that all generated tests must compile and pass before being committed.",
+            "Update the job's prompt to have Claude run the generated tests, read the failures, and iterate until the suite passes."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Update the job's prompt to have Claude run the generated tests, read the failures, and iterate until the suite passes."
+    },
+    {
+        "number": 18,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour team's analysis of disputed review comments shows a clear pattern: most false positives occur when a pull request uses a coding pattern that your team's guidelines are silent or ambiguous about, yet the review agent posts these as definitive findings that developers then contest. You want the agent to reliably distinguish between findings it should post automatically and findings that should be routed to a human reviewer for a judgment call. Which design most effectively achieves this?",
+        "options": [
+            "Instruct the agent to route a finding to a human reviewer whenever the pull request discussion shows developer pushback or negative sentiment about the comment.",
+            "Have the agent attach a self-reported confidence score to each finding and automatically route any finding below a fixed threshold to a human reviewer.",
+            "Add explicit escalation criteria to the review prompt, with few-shot examples demonstrating which findings to route to a human versus post automatically.",
+            "Configure the agent to suppress any finding that involves a pattern not explicitly covered by the team's guidelines, so disputed comments are never posted."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Add explicit escalation criteria to the review prompt, with few-shot examples demonstrating which findings to route to a human versus post automatically."
+    },
+    {
+        "number": 19,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nYour team develops this system in a monorepo where each subagent lives in its own package (agents/search, agents/analysis, agents/synthesis, agents/report), and TypeScript test files (*.test.ts) sit next to the code they verify in every package. You want Claude Code to apply the team's testing conventions whenever it works with test files, while keeping always-loaded context to a minimum. Which approach best meets both goals?",
+        "options": [
+            "Create a rule file in .claude/rules/ with YAML frontmatter listing paths: [\"**/*.test.ts\"] so it loads only for matching files.",
+            "Create a testing rule file in .claude/rules/ without any frontmatter, relying on the rules directory to scope it automatically.",
+            "Add the testing conventions to a standards file and reference it from the root CLAUDE.md with an @import so all packages receive it.",
+            "Place a directory-level CLAUDE.md file containing the testing conventions inside each of the four agent package directories."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Create a rule file in .claude/rules/ with YAML frontmatter listing paths: [\"**/*.test.ts\"] so it loads only for matching files."
+    },
+    {
+        "number": 20,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour agent handles a complex billing dispute spanning 45 turns, during which the customer references two orders, states a preferred resolution (partial refund to the original card), and negotiates an adjusted amount of $83.50. Your application summarizes older conversation history each time it approaches a size threshold. Logs show that after the third summarization pass, the agent quotes an incorrect refund amount and asks the customer to restate the resolution they already chose, damaging the interaction. What change would most effectively prevent this loss of critical information?",
+        "options": [
+            "Instruct the agent to call get_customer and lookup_order at the start of every turn to refresh the relevant order and account details from backend systems.",
+            "Extract transactional facts (amounts, order numbers, customer-stated preferences) into a case facts block included in every prompt and excluded from summarization.",
+            "Apply cache_control markers to the older conversation history so prompt caching preserves those earlier turns and their details across subsequent API calls.",
+            "Raise the size threshold that triggers summarization so that fewer compression passes occur before a typical billing dispute conversation concludes."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Extract transactional facts (amounts, order numbers, customer-stated preferences) into a case facts block included in every prompt and excluded from summarization."
+    },
+    {
+        "number": 21,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nThe team lead who bootstrapped this agent's codebase wrote detailed conventions for the MCP tool wrapper code (structured error handling, when tool code should route to escalate_to_human, refund validation standards) in the ~/.claude/CLAUDE.md file on their own machine. In the lead's sessions, Claude Code follows these conventions consistently. Two engineers who recently cloned the repository report that Claude Code ignores the conventions entirely, and running /memory in their sessions confirms no file containing the conventions is loaded. Which change most effectively ensures every current and future team member gets these conventions automatically?",
+        "options": [
+            "Have each engineer paste the conventions into their own ~/.claude/CLAUDE.md as a step in the onboarding checklist.",
+            "Move the conventions into a CLAUDE.local.md at the project root and commit that file to the repository.",
+            "Move the conventions out of the lead's user-level file into a CLAUDE.md at the repository root and commit it to version control.",
+            "Keep the conventions where they are and add an @import in the lead's user-level file that points to a shared file inside the repository."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Move the conventions out of the lead's user-level file into a CLAUDE.md at the repository root and commit it to version control."
+    },
+    {
+        "number": 22,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline runs automated PR reviews with claude -p using the –bare flag so every run starts identically regardless of the runner's local configuration. The repository contains a pr-security-reviewer subagent defined as a Markdown file in .claude/agents/, and developers confirm the subagent is delegated to correctly in their local interactive sessions. In CI logs, however, the subagent is never spawned and the main agent performs all analysis itself, consuming most of the context window. What change restores subagent delegation in CI while preserving the pipeline's requirement for consistent, configuration-independent startup?",
+        "options": [
+            "Add an @-mention of pr-security-reviewer to the -p prompt to guarantee the subagent is invoked.",
+            "Pass the subagent definition explicitly to the headless invocation using the --agents flag.",
+            "Remove the --bare flag from the invocation so the run auto-discovers the repository's .claude/agents/ directory.",
+            "Copy the subagent definition to ~/.claude/agents/ on the CI runner so it loads at user scope."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Pass the subagent definition explicitly to the headless invocation using the --agents flag."
+    },
+    {
+        "number": 23,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour team adds a PreToolUse hook to this agent that intercepts process_refund calls and normalizes the amount field, since the agent sometimes passes amounts as strings like \"$45.00\" instead of numeric values. The hook matches on process_refund and returns updatedInput containing just the corrected amount field. After deployment, every intercepted process_refund call fails schema validation because order_id and customer_id are missing from the tool input. What change fixes this behavior?",
+        "options": [
+            "Return the corrected amount in the hook's additionalContext field so Claude reissues the tool call with the normalized value.",
+            "Have the hook return an updatedInput object that includes the original order_id and customer_id fields alongside the normalized amount.",
+            "Move the normalization logic to a PostToolUse hook so the corrected amount is applied after the tool input has been fully assembled.",
+            "Set the hook's permissionDecision to allow so the runtime merges updatedInput with the original tool input before execution."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Have the hook return an updatedInput object that includes the original order_id and customer_id fields alongside the normalized amount."
+    },
+    {
+        "number": 24,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe report generation stage in this system produces reports that often exceed 30 pages with dozens of citations. Currently, a single reviewer agent receives the entire completed report in one pass and is asked to verify that every citation supports its claim and that statistics are consistent throughout. Quality audits show the reviewer reliably catches problems in the report's opening sections, frequently misses citation errors in the middle and later sections, and occasionally issues contradictory findings about the same statistic. Which architectural change would most effectively improve review reliability?",
+        "options": [
+            "Have the report generator agent review its own report within its generation conversation before handoff, since it retains full context on every citation.",
+            "Enable extended thinking for the reviewer agent so it reasons more deliberately over the entire completed report within a single review pass.",
+            "Run the same full-report review three times in parallel with separate reviewer instances and merge the union of all findings from the three runs.",
+            "Split the review into independent per-section passes that verify citations locally, plus a separate pass that checks statistics for cross-section consistency."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Split the review into independent per-section passes that verify citations locally, plus a separate pass that checks statistics for cross-section consistency."
+    },
+    {
+        "number": 25,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nDuring development, the team prototyped the coordinator's control loop directly against the Claude API. The loop terminates when the assistant's text response contains the phrase \"RESEARCH COMPLETE\". In testing, some runs end prematurely when a synthesized finding happens to include that phrase, while other runs never terminate because the model phrases its conclusion differently. Which change most reliably fixes the loop termination logic?",
+        "options": [
+            "Inspect stop_reason on each response, continuing the loop on tool_use and terminating on end_turn, keeping an iteration cap only as a safety net.",
+            "Terminate the loop when the assistant's latest response contains structured report elements such as section headers, citation markers, and a conclusion.",
+            "Strengthen the system prompt so the model outputs the exact phrase \"RESEARCH COMPLETE\" only once, on its own line, when the report is fully finished.",
+            "Replace the phrase check with a fixed cap of 25 iterations so every research run terminates deterministically after a bounded number of turns."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Inspect stop_reason on each response, continuing the loop on tool_use and terminating on end_turn, keeping an iteration cap only as a safety net."
+    },
+    {
+        "number": 26,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe document analysis subagent in this system emits findings by calling an extract_findings tool whose input_schema marks claim, evidence_excerpt, source_name, and publication_date as required for every finding. An audit reveals that when a source document contains no publication date, the subagent fills publication_date with a plausible-looking but fabricated date, which corrupts the temporal reconciliation logic in the final reports. What change most effectively addresses this behavior?",
+        "options": [
+            "Set tool_choice to force the extract_findings tool on every request so schema compliance is guaranteed for each finding.",
+            "Make publication_date nullable in the tool's input_schema and instruct the model to return null when the source contains no date.",
+            "Add a validation-retry loop that detects suspicious dates and returns the validation error to the subagent for self-correction.",
+            "Strengthen the subagent's system prompt with an explicit rule that publication dates must never be invented and must appear verbatim in the source."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Make publication_date nullable in the tool's input_schema and instruct the model to return null when the source contains no date."
+    },
+    {
+        "number": 27,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour support agent runs as a Python Agent SDK service on an autoscaled container fleet, and each customer contact may be routed to a different container instance. When a customer follows up on an open billing dispute two days later, the agent must resume the original conversation, including all prior tool calls and reasoning, even though the follow-up request lands on a container that never handled the customer before. Session IDs are stored in your case management database. What should you implement so the agent can reliably resume the prior session on any container?",
+        "options": [
+            "Pass continue_conversation=True on the follow-up query so the SDK automatically locates and resumes the customer's previous session.",
+            "Keep each customer's session open with a ClaudeSDKClient instance so context carries over automatically to their next contact.",
+            "Mirror session transcripts to shared storage with a SessionStore adapter and resume the stored session ID on the handling container.",
+            "Fork the original session on the new container so the follow-up begins with a copy of the prior conversation history."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Mirror session transcripts to shared storage with a SessionStore adapter and resume the stored session ID on the handling container."
+    },
+    {
+        "number": 28,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nThis team has added the anthropics/claude-code-action@v1 workflow so Claude Code can automatically apply repetitive boilerplate updates and push commits to pull request branches. The workflow file explicitly passes github_token: ${{ secrets.GITHUB_TOKEN }} to the action. Claude's commits appear on the PR branches as expected, but the repository's required CI status checks never run on those commits, leaving every PR blocked from merging. What change should the team make?",
+        "options": [
+            "Add actions: read to the workflow permissions so Claude Code can start and monitor the CI checks on the commits it pushes.",
+            "Grant id-token: write in the workflow's permissions block so the passed GITHUB_TOKEN gains the scope needed to trigger downstream workflow runs.",
+            "Switch the action from automation mode to interactive mode so Claude's commits are made in response to @claude comments and therefore trigger the checks.",
+            "Remove the github_token input so the action commits using its default Claude GitHub App authentication, or supply a custom GitHub App token instead."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Remove the github_token input so the action commits using its default Claude GitHub App authentication, or supply a custom GitHub App token instead."
+    },
+    {
+        "number": 29,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nThe automated PR reviewer in this pipeline currently uses the instruction \"Review the diff and only flag important, high-confidence issues.\" Developers report that it still leaves many comments about naming preferences and hypothetical edge cases that never occur, and they have started ignoring its feedback entirely, including occasional legitimate bug findings. Which prompt change would most effectively reduce false positives while preserving detection of genuine defects?",
+        "options": [
+            "Strengthen the existing instruction by adding \"be extremely conservative\" and \"only report issues you are certain about\" to the reviewer prompt.",
+            "Have the reviewer attach a self-reported confidence score to every finding and configure the pipeline to discard any finding below a fixed threshold.",
+            "Replace the vague instruction with explicit criteria: report logic bugs and security flaws, skip style preferences and speculative edge cases.",
+            "Restructure the prompt with XML tags so the review instructions, the diff, and the output format are wrapped in clearly delimited sections."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Replace the vague instruction with explicit criteria: report logic bugs and security flaws, skip style preferences and speculative edge cases."
+    },
+    {
+        "number": 30,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour audit team finds that in 6% of refund cases, the agent approves refunds that violate policy (wrong refund amount or ineligible order). The current safeguard is a self-review step: before calling process_refund, the agent is prompted within the same conversation to re-check its own decision against the refund policy, and it approves its own decision nearly every time, including in the cases later flagged by auditors. Which architectural change would most effectively catch flawed refund decisions before execution?",
+        "options": [
+            "Append a follow-up message in the same conversation instructing the agent to compare its decision line by line against the refund policy and explicitly justify each criterion before proceeding.",
+            "Route each proposed refund decision, plus the case facts and policy criteria, to a separate Claude instance without access to the original conversation for an approve or reject verdict.",
+            "Enable extended thinking for the self-review step so the agent reasons more thoroughly through the refund policy criteria before confirming its own refund decision.",
+            "Have the agent attach a self-reported confidence score to each refund decision and route the case for human review only when the score falls below a defined threshold."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Route each proposed refund decision, plus the case facts and policy criteria, to a separate Claude instance without access to the original conversation for an approve or reject verdict."
+    },
+    {
+        "number": 31,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nThe system prompt for this agent currently instructs it to \"escalate to a human whenever the issue seems too complex to resolve or the customer appears frustrated.\" Production transcripts show the agent escalates simple billing corrections when customers use strong language, yet attempts genuinely ambiguous policy-exception disputes on its own, and first-contact resolution is stuck at 64%. Which prompt change would most effectively make the escalation behavior consistent and improve resolution rates?",
+        "options": [
+            "Enable extended thinking so the agent deliberates more thoroughly before choosing between resolving a case on its own and escalating it to a human agent.",
+            "Instruct the agent to assess the customer's sentiment in each message and call escalate_to_human whenever it detects a high level of frustration in the conversation.",
+            "Have the agent output a self-reported confidence score with each resolution decision and escalate any case where the confidence score falls below a fixed threshold.",
+            "Replace the vague escalation language with explicit conditions: the customer explicitly requests a human, the request falls outside documented policy, or no progress after tool calls."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Replace the vague escalation language with explicit conditions: the customer explicitly requests a human, the request falls outside documented policy, or no progress after tool calls."
+    },
+    {
+        "number": 32,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour team defines a docs-writer subagent programmatically via the Agent SDK's agents parameter. In a typical session, the main agent reads a dozen source files in a legacy module, determines which functions form the public API versus internal helpers, and then delegates \"write API documentation for the payments module\" to the subagent. In production, the subagent re-explores files the main agent already read, and its output describes internal helper functions that the main agent had already classified as private. What is the best way to fix this behavior?",
+        "options": [
+            "Move the public versus private API conventions into the subagent's description field so they are forwarded when Claude routes the task.",
+            "Include the classified public API surface and relevant file paths in the delegation prompt the coordinator passes to the subagent.",
+            "Add the Agent tool to the subagent's tools list so it can query the coordinator for the findings gathered earlier in the session.",
+            "Set the subagent's model field to match the main agent's model so that both agent instances share the same conversation history."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Include the classified public API surface and relevant file paths in the delegation prompt the coordinator passes to the subagent."
+    },
+    {
+        "number": 33,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nAdoption has grown, and the team now wants the agent to also handle shipping updates, loyalty point adjustments, and subscription changes. This would expand the single agent's tool set from 4 MCP tools to 18. In pilot testing with all 18 tools attached, misrouting increased sharply: the agent sometimes calls loyalty tools during billing disputes and shipping tools during refund requests, even though each tool has a well-written description. Which architectural change most effectively restores reliable tool selection?",
+        "options": [
+            "Split the work across specialized subagents by request category, giving each subagent only the small set of tools relevant to its role.",
+            "Rename every tool with a category prefix such as billing_process_refund so the agent can identify the correct tool by its name.",
+            "Add few-shot examples to the system prompt demonstrating the correct tool to call for each of the request types across all 18 tools.",
+            "Set tool_choice to \"any\" on every request so the agent is guaranteed to invoke one of the available tools rather than responding with text."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Split the work across specialized subagents by request category, giving each subagent only the small set of tools relevant to its role."
+    },
+    {
+        "number": 34,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nDuring a production run, the web search subagent times out on several queries. Its current behavior is to return a generic \"search unavailable\" message to the coordinator, which then retries the identical query a few times before giving up, and the final report silently omits those topic areas. You want to redesign error propagation so the coordinator can recover intelligently. Which approach best achieves this?",
+        "options": [
+            "Configure the coordinator to terminate the entire research run whenever any subagent reports a failure, so incomplete reports are never delivered to end users.",
+            "Have the subagent return an empty result set with a success status so the coordinator and synthesis agent can continue processing without interruption.",
+            "Have the coordinator repeatedly re-invoke the web search subagent with the identical query until it eventually succeeds, since timeouts are usually transient.",
+            "Have the subagent retry locally with backoff, then return a structured error with the failure type, attempted query, partial results, and suggested alternatives."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Have the subagent retry locally with backoff, then return a structured error with the failure type, attempted query, partial results, and suggested alternatives."
+    },
+    {
+        "number": 35,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline's automated review works well on small pull requests, but on large PRs touching 40 or more files, a single review pass over the full diff produces contradictory findings (flagging a pattern in one file while approving the same pattern in another) and misses inconsistencies that span multiple files, such as an API signature change not reflected in its callers. You want to redesign how the review task is decomposed. Which approach best addresses both problems?",
+        "options": [
+            "Move large PR reviews to asynchronous batch processing so each diff is analyzed without time pressure and retried if inconsistent.",
+            "Keep the single full-diff review pass but enable extended thinking so the model reasons more carefully before producing findings.",
+            "Include the entire repository contents in the review prompt so the model has complete codebase context when evaluating each changed file.",
+            "Run a focused analysis pass on each changed file individually, then a separate cross-file integration pass over the aggregated findings."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Run a focused analysis pass on each changed file individually, then a separate cross-file integration pass over the aggregated findings."
+    },
+    {
+        "number": 36,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nThis team maintains the agent's codebase with Claude Code and shares a project skill at .claude/skills/triage-refund/SKILL.md that walks developers through the refund-dispute triage checklist. After the team revises the checklist and merges the change, one developer reports that /triage-refund still follows the old steps, even after pulling the latest code and restarting Claude Code. Every other developer sees the updated behavior. What is the most likely fix?",
+        "options": [
+            "Set the name field in the project SKILL.md frontmatter so the project version wins the naming conflict.",
+            "Have the developer run /compact in their session to force Claude Code to reload the skill definitions.",
+            "Move the project skill's content into a .claude/commands/triage-refund.md file, since legacy command files take precedence over skills.",
+            "Have the developer remove or rename the same-named skill directory under ~/.claude/skills/ so it no longer shadows the project skill."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Have the developer remove or rename the same-named skill directory under ~/.claude/skills/ so it no longer shadows the project skill."
+    },
+    {
+        "number": 37,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe team runs the coordinator through the Agent SDK's query function and, to prevent runaway API costs, set max_turns to 5. Simple research topics complete successfully, but complex topics requiring several subagent delegations consistently end with a ResultMessage whose subtype is error_max_turns; the run stops before a final report is produced, leaving only partial intermediate findings with missing citations. Which change best balances reliable task completion with cost control?",
+        "options": [
+            "Detect the error_max_turns result subtype and automatically restart the run in a fresh session with the same prompt until a report is produced.",
+            "Remove max_turns and instead cancel the query with a fixed wall-clock timeout sized to the longest acceptable research run.",
+            "Keep max_turns at 5 for cost control and add system prompt instructions requiring the coordinator to complete all delegation within five turns.",
+            "Raise max_turns to a generous safety-net value, rely on the loop ending when Claude responds without tool calls, and cap spend with max_budget_usd."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Raise max_turns to a generous safety-net value, rely on the loop ending when Claude responds without tool calls, and cap spend with max_budget_usd."
+    },
+    {
+        "number": 38,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe document analysis subagent retrieves sources through a custom MCP tool called fetch_document. Production logs show three distinct failure causes: malformed document IDs, rate limiting from the archive's API, and documents restricted behind institutional access. In all three cases, the tool returns a tools/call CallToolResult with isError set to true and the message \"Document retrieval failed\". The subagent reacts identically to every failure, retrying the same call several times before giving up and omitting the source from its analysis. What change to the tool's error handling would most improve the subagent's ability to recover appropriately?",
+        "options": [
+            "Have the tool return a successful result with an empty content array on failure so the subagent continues its analysis without interruption.",
+            "Return a distinct, descriptive message for each failure type along with structured metadata such as an error category and a retryable flag.",
+            "Add an instruction to the coordinator's system prompt directing all subagents to retry any failed tool call up to three times with exponential backoff.",
+            "Return all three failure types as JSON-RPC protocol error responses so the client handles them uniformly instead of the model."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Return a distinct, descriptive message for each failure type along with structured metadata such as an error category and a retryable flag."
+    },
+    {
+        "number": 39,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer on this team asks Claude Code to migrate a legacy service off a deprecated logging library and onto a structured logging framework. The change will touch roughly 60 files, and there are at least two valid approaches (introducing a compatibility wrapper versus replacing call sites directly). Which workflow best fits this task?",
+        "options": [
+            "Run the session with bypassPermissions so the large number of edits proceeds without repeated approval prompts slowing down the migration.",
+            "Stay in the default permission mode and instruct Claude in the prompt to fully describe its migration plan before making any changes.",
+            "Start the session in plan mode so Claude researches the codebase and proposes an approach, then approve the plan and let Claude execute the edits.",
+            "Begin the session in acceptEdits mode so edits apply immediately, then review the accumulated changes with git diff after the migration completes."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Start the session in plan mode so Claude researches the codebase and proposes an approach, then approve the plan and let Claude execute the edits."
+    },
+    {
+        "number": 40,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nDuring an automated pipeline run, Claude Code attempts to fix a flagged issue by modifying one specific configuration block in a large shared lint configuration file. The Edit tool call fails because the old_string it supplied matches text that appears in several places in the file, and only one of those occurrences should be changed. What is the most appropriate way to apply this change?",
+        "options": [
+            "Retry the Edit call with replace_all set to true so the operation succeeds despite the duplicate matches.",
+            "Switch to the Write tool and supply the corrected configuration block as the content to write to the file.",
+            "Fall back to a Bash sed command to perform the substitution so Edit's matching requirements do not apply.",
+            "Retry the Edit call with an old_string expanded to include surrounding lines that match only the intended block."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Retry the Edit call with an old_string expanded to include surrounding lines that match only the intended block."
+    },
+    {
+        "number": 41,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline's automated review job invokes claude -p with a prompt that describes in prose how each review comment should be formatted: a severity label, the file path, the line number, and a one-sentence remediation suggestion. Across pipeline runs, Claude produces comments in noticeably different structures, and the downstream step that posts feedback to the pull request intermittently fails to parse them. Which refinement to the prompt would most effectively make the output consistent?",
+        "options": [
+            "Add two or three concrete examples to the prompt, each pairing a sample diff snippet with the exact review comment output expected for it.",
+            "Run the review job with plan mode enabled so Claude proposes its comment format for approval before generating the feedback.",
+            "Move the formatting instructions into the project-level CLAUDE.md so they load automatically at the start of every pipeline run.",
+            "Rewrite the prose formatting rules to be longer and more detailed, covering additional edge cases and clarifying each field's requirements."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add two or three concrete examples to the prompt, each pairing a sample diff snippet with the exact review comment output expected for it."
+    },
+    {
+        "number": 42,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nThe team's nightly job submits roughly 3,000 test-generation requests (one per changed source file) to the Message Batches API and downloads the results JSONL file the next morning. Occasionally, generated test cases are committed against the wrong source files. Investigation shows the results pipeline assumes the Nth line in the results file corresponds to the Nth request that was submitted. What is the most robust way to fix this mapping problem?",
+        "options": [
+            "Assign each request a unique custom_id derived from the source file identifier and join results back to files using that field.",
+            "Wait until the batch processing_status reaches ended before downloading results, since ordering is only guaranteed for completed batches.",
+            "Sort the submitted requests deterministically before batch creation so the results file is produced in the same predictable order.",
+            "Instruct Claude to include the source file path in each generated response and parse that path to associate results with files."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Assign each request a unique custom_id derived from the source file identifier and join results back to files using that field."
+    },
+    {
+        "number": 43,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nThe automated review workflow posts inline feedback to pull requests through a custom MCP server that exposes a post_review_comment tool backed by the GitHub API. Pipeline logs show that when the GitHub API times out intermittently, the MCP server surfaces the failure as a JSON-RPC error response, and Claude Code abandons the review run instead of retrying the comment. How should the team change the server's error handling so the agent can recover from these transient failures?",
+        "options": [
+            "Have the server catch the timeout and return an empty content array, letting the agent infer from the missing confirmation that the comment was not posted.",
+            "Return the timeout inside the tool result with isError set to true, with metadata marking it as a transient, retryable failure and a descriptive message.",
+            "Keep reporting the timeout as a JSON-RPC error response, but include a well-chosen integer error code and a detailed message describing the timeout.",
+            "Return a normal successful tool result whose text content simply says the operation failed, so the agent can read the outcome and decide how to proceed."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Return the timeout inside the tool result with isError set to true, with metadata marking it as a transient, retryable failure and a descriptive message."
+    },
+    {
+        "number": 44,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThe team maintains this research system's codebase with Claude Code and has created a project skill at .claude/skills/publish-report/SKILL.md that pushes a finished report to the team's shared distribution channel. During long working sessions, Claude has occasionally invoked /publish-report on its own and distributed an unfinished draft. The team wants the skill to stay visible in the slash menu for every developer but be triggered only by a human. What should they do?",
+        "options": [
+            "Add user-invocable: false to the skill's SKILL.md frontmatter.",
+            "Remove the description field from the skill's frontmatter so Claude stops loading it automatically.",
+            "Add disable-model-invocation: true to the skill's SKILL.md frontmatter.",
+            "Add a rule to the project CLAUDE.md instructing Claude never to run the publish skill on its own."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Add disable-model-invocation: true to the skill's SKILL.md frontmatter."
+    },
+    {
+        "number": 45,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour team's agent automates repetitive database schema changes through an MCP server that exposes two tools: dry_run_migration (validates a migration against a staging snapshot) and apply_migration (executes it). Team policy requires a successful dry run before any migration is applied. Session logs show that in about 7% of runs the agent calls apply_migration directly, and one of those runs applied a migration that a dry run would have flagged as destructive. Which change most reliably enforces the required ordering?",
+        "options": [
+            "Add a PreToolUse hook that denies apply_migration unless a successful dry_run_migration result exists for that migration in the session.",
+            "Revise the system prompt and the apply_migration tool description to state that a successful dry run is mandatory before any migration is applied.",
+            "Prompt instructions and tool descriptions produce probabilistic compliance, and the observed 7% skip rate shows the agent already fails to follow this kind of guidance reliably. When a skipped step can apply a destructive migration, instructions alone cannot provide the deterministic guarantee the policy requires.",
+            "Add a PostToolUse hook on apply_migration that checks whether dry_run_migration ran first and returns a blocking error if it did not.",
+            "Add a deny permission rule for apply_migration in the SDK options so the agent can never invoke it without explicit approval configuration."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add a PreToolUse hook that denies apply_migration unless a successful dry_run_migration result exists for that migration in the session."
+    },
+    {
+        "number": 46,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour team defines a legacy-explorer subagent programmatically through the agents parameter in the SDK's query() options. Its configuration includes a detailed system prompt for tracing legacy code paths, a restricted tool set of Read, Grep, and Glob, and a description field set simply to \"Helper agent\". During testing, Claude never delegates exploration work to legacy-explorer; the main agent reads dozens of files directly, filling the main conversation context, even though logs confirm Claude successfully spawns the built-in general-purpose subagent for other tasks. What change would most effectively get Claude to delegate exploration tasks to this subagent?",
+        "options": [
+            "Move the delegation criteria into the subagent's system prompt so the instructions carry more weight during selection.",
+            "Rewrite the subagent's description field to state specifically that it should be used for exploring unfamiliar or legacy codebases.",
+            "Remove Read, Grep, and Glob from the main agent's allowed tools so exploration work must be routed to the subagent.",
+            "Redefine the subagent as a markdown file in the .claude/agents/ directory so it is discovered through the filesystem instead."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Rewrite the subagent's description field to state specifically that it should be used for exploring unfamiliar or legacy codebases."
+    },
+    {
+        "number": 47,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nIn addition to its MCP tools, the support agent has been granted the built-in Read, Grep, Glob, and Bash tools so it can consult a local repository of refund policy documents stored as markdown files in nested directories organized by region and product line. When resolving a billing dispute, the agent must locate every policy document that mentions the phrase \"restocking fee\" and then load only those specific documents into context. Which tool usage pattern should you guide the agent toward?",
+        "options": [
+            "Use Glob with a pattern like **/*restocking* to find the relevant files, then Read each match.",
+            "Use Grep to search file contents for the phrase across the repository, then Read each matching file.",
+            "Use Read on the repository's root directory so all policy documents enter context, letting the model scan them itself.",
+            "Use Bash to run a recursive shell search command across the repository, then Read each matching file."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Use Grep to search file contents for the phrase across the repository, then Read each matching file."
+    },
+    {
+        "number": 48,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nProduction traces from this agent show two recurring failure patterns with the lookup_order tool, whose current description reads only \"Gets order data.\" First, the agent frequently passes customer email addresses as the order identifier, triggering validation errors. Second, the agent calls lookup_order when customers ask general return-policy questions that the tool cannot answer, wasting turns before responding. Which change is the highest-leverage fix for both failure patterns?",
+        "options": [
+            "Rename the tool to lookup_order_by_order_id so the agent infers the correct identifier type and intended purpose from the tool name itself.",
+            "Add several few-shot transcripts to the system prompt demonstrating correctly formatted lookup_order calls with valid IDs for the agent to imitate.",
+            "Insert a request classification layer that inspects each customer message and disables lookup_order whenever the request appears to be a policy question.",
+            "Rewrite the lookup_order description to state the expected order ID format, what it returns, and that it should not be used for policy questions."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Rewrite the lookup_order description to state the expected order ID format, what it returns, and that it should not be used for policy questions."
+    },
+    {
+        "number": 49,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nThis team's monorepo stores prompt template files with a .prompt.md extension next to each subagent's code, scattered across agents/search/, agents/analysis/, agents/synthesis/, and agents/report/. The team wants Claude Code to follow strict citation-formatting conventions whenever anyone edits these template files, wants the conventions shared with every teammate through the repository, and wants to avoid consuming context in sessions where no template files are touched. What is the most maintainable configuration approach?",
+        "options": [
+            "Place a directory-level CLAUDE.md containing the conventions inside each of the four agent subdirectories.",
+            "Add the citation-formatting conventions to ~/.claude/CLAUDE.md so they are present in every session.",
+            "Append the citation-formatting conventions to the root project CLAUDE.md so they are loaded at the start of every session.",
+            "Create a rule file in .claude/rules/ with YAML frontmatter setting paths to [\"**/*.prompt.md\"] and commit it to the repository."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Create a rule file in .claude/rules/ with YAML frontmatter setting paths to [\"**/*.prompt.md\"] and commit it to the repository."
+    },
+    {
+        "number": 50,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline runs each pull request review as two sequential headless steps on the same runner: the first invocation runs claude -p with –output-format json to analyze the diff and identify risky changes, and a later step in the same job must generate targeted test cases that build directly on the first step's full analysis, including its tool calls and findings. Multiple pull request jobs frequently execute concurrently on this shared runner in the same workspace directory. What is the most reliable way to give the second invocation the first invocation's context?",
+        "options": [
+            "Have the first invocation write its analysis findings into CLAUDE.md so the second invocation loads them as project context at startup.",
+            "Run the second invocation with the --continue flag so it automatically picks up the most recent session on the runner.",
+            "Issue the second invocation as a fresh command and rely on Claude retaining the first invocation's conversation state server-side.",
+            "Capture the session ID from the first invocation's JSON output and pass it to the second invocation using the resume option."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Capture the session ID from the first invocation's JSON output and pass it to the second invocation using the resume option."
+    },
+    {
+        "number": 51,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nThis team wants every engineer to get access to an internal documentation-search MCP server automatically when they clone the repository, so it is defined in a project-level .mcp.json checked into version control. The server's startup command requires an API token for the documentation service, and security policy prohibits committing secrets to the repository. How should the team configure the server?",
+        "options": [
+            "Have each engineer register the server with the token hardcoded in their user-level ~/.claude.json so no configuration file is committed.",
+            "Add the token to the project CLAUDE.md so Claude includes it as context and passes it to the server when the connection is established.",
+            "Commit the token directly in the .mcp.json entry, since the repository is private and the server only reaches internal documentation.",
+            "Reference the token as ${DOCS_API_TOKEN} in the committed .mcp.json entry and have each engineer set that variable in their local environment."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Reference the token as ${DOCS_API_TOKEN} in the committed .mcp.json entry and have each engineer set that variable in their local environment."
+    },
+    {
+        "number": 52,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nOne component of your productivity tooling makes a direct Messages API call for each module it analyzes, producing a JSON record with fields like name, purpose, dependencies, and risk_level that a team dashboard ingests. The current prompt simply instructs Claude to \"respond with a JSON object containing these fields,\" but roughly 7% of responses wrap the JSON in explanatory prose or omit required fields, breaking the ingestion pipeline. Which change most reliably ensures the response conforms to the expected schema?",
+        "options": [
+            "Define the module record as a JSON Schema and pass it in the request via output_config.format with type json_schema.",
+            "Prefill the assistant turn with an opening curly brace and add a closing-fence stop sequence to force raw JSON.",
+            "Embed the full schema as a fenced example in the system prompt and instruct Claude to output only JSON with no surrounding text.",
+            "Define an emit_module_record tool whose input_schema matches the record and set tool_choice to \"auto\" so Claude can call it."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Define the module record as a JSON Schema and pass it in the request via output_config.format with type json_schema."
+    },
+    {
+        "number": 53,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nProduction run logs show that in roughly 9% of runs, the coordinator spawns the report-generation subagent before the synthesis subagent has returned its consolidated findings, producing reports with missing or incomplete citations. Your team decides that synthesis must always complete before report generation begins. Which change most reliably enforces this ordering?",
+        "options": [
+            "Add a PreToolUse hook on the Task tool that denies any spawn of the report-generation subagent until a synthesis findings artifact has been produced.",
+            "Revise the coordinator's system prompt to state that the synthesis subagent must always be invoked before the report-generation subagent.",
+            "Add few-shot examples to the coordinator's prompt demonstrating the correct sequence of subagent invocations for a typical research run.",
+            "Add a PostToolUse hook on the Task tool that detects out-of-order report-generation spawns and returns an error message to the coordinator."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add a PreToolUse hook on the Task tool that denies any spawn of the report-generation subagent until a synthesis findings artifact has been produced."
+    },
+    {
+        "number": 54,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nYour agent spawns subagents to investigate separate areas of an unfamiliar legacy codebase, and each subagent returns a prose summary that a synthesis step combines into an onboarding document. Engineers reviewing the document report two problems: architectural claims have no file references they can verify, and in one case two subagents described the same feature-flag mechanism differently but the final document presented only one version with no mention of the disagreement. What change most effectively addresses both problems?",
+        "options": [
+            "Pass each subagent's full raw exploration transcript into the synthesis agent's context so that no source detail is lost during compression.",
+            "Add a post-synthesis verification pass where a second Claude instance re-reads the codebase to attach file references to each claim in the finished document.",
+            "Require each subagent to return findings as structured claim-source mappings (claim, file path, code excerpt) that the synthesis step must preserve, annotating any conflicting findings with both sources.",
+            "Add a system prompt instruction telling the synthesis agent to include a file citation for every claim in the final document and to select the more plausible finding when subagent reports conflict."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Require each subagent to return findings as structured claim-source mappings (claim, file path, code excerpt) that the synthesis step must preserve, annotating any conflicting findings with both sources."
+    },
+    {
+        "number": 55,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour team keeps the agent's MCP tool implementations (including process_refund) in a Git repository, and you want every pull request touching that code to receive an automated Claude Code review during the CI pipeline. A pipeline script must consume the review results programmatically and fail the build when critical issues are detected, with no human involvement in triggering or approving the run. Which approach should you use?",
+        "options": [
+            "Configure the Claude Code GitHub Action without a prompt input so reviewers trigger a review by commenting @claude on each pull request.",
+            "Resume a long-lived named review session with claude -r on each pipeline run so the reviewer retains context from all previous reviews.",
+            "Start claude in its default interactive mode on the CI runner and pipe the review prompt to it through standard input.",
+            "Invoke claude with the -p flag and the review prompt in the pipeline job, using --output-format json so the script can parse the result."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Invoke claude with the -p flag and the review prompt in the pipeline job, using --output-format json so the script can parse the result."
+    },
+    {
+        "number": 56,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline's code review step depends on a custom MCP server that pulls ticket context from your internal issue tracker so reviews can reference requirements. The engineer who built it registered the server with user scope on their own machine, so reviews work in their sessions, but the server is unavailable to other developers' clones and to the CI runners. Which change most effectively makes the server available consistently across the team and the pipeline?",
+        "options": [
+            "Document the server's startup command in the project's CLAUDE.md so Claude Code launches it automatically whenever a session begins.",
+            "Ask each teammate to add the server with local scope in their project directory, keeping the configuration private to each checkout.",
+            "Define the server in a project-scoped .mcp.json committed to the repository, using environment variable expansion for the credential.",
+            "Add a setup script that runs claude mcp add with user scope on every developer machine and every CI runner during onboarding."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Define the server in a project-scoped .mcp.json committed to the repository, using environment variable expansion for the credential."
+    },
+    {
+        "number": 57,
+        "question": "You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour pipeline uses the Claude Agent SDK to review pull requests. The main agent first reads the PR diff and collects the failing CI logs, then delegates deeper analysis to a test-gap-analyzer subagent defined via the agents parameter. In production runs, the subagent's findings describe generic testing best practices and never reference the specific modules that changed in the PR or the failures the main agent already collected. What is the most effective way to fix this?",
+        "options": [
+            "Include the diff summary and the collected failure details directly in the delegation prompt sent to the subagent.",
+            "Configure a hook that copies the parent's full message history into the subagent's context window when it is spawned.",
+            "Expand the subagent's tools list to match the parent's allowedTools so it inherits the parent session's accumulated state.",
+            "Move the diff summary and failure details into the subagent's description field so they load when the subagent is spawned."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Include the diff summary and the collected failure details directly in the delegation prompt sent to the subagent."
+    },
+    {
+        "number": 58,
+        "question": "You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nYour team is using Claude Code to implement the escalation decision logic that determines when this agent should call escalate_to_human instead of process_refund. Over three iterations, you described the escalation policy in prose, Claude implemented it faithfully, and only while reviewing the resulting behavior did you discover scenarios you had never considered (chargebacks already in dispute, refund requests exceeding a customer's lifetime spend, repeat contacts within 24 hours). You conclude the gaps are in your own understanding of the escalation domain, not in Claude's compliance with your instructions. Which refinement approach would most effectively break this cycle?",
+        "options": [
+            "Provide two or three concrete input and output examples of escalation decisions in the prompt so the expected behavior is communicated unambiguously.",
+            "Write a test suite covering the escalation policy first, then share failing test output so Claude iterates until every test passes.",
+            "Switch to plan mode so Claude presents its full implementation approach for your review and approval before making any file edits.",
+            "Have Claude interview you with questions about escalation edge cases and policy boundaries, then implement based on your answers."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Have Claude interview you with questions about escalation edge cases and policy boundaries, then implement based on your answers."
+    },
+    {
+        "number": 59,
+        "question": "You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nDuring testing, the synthesis subagent's output frequently references vague \"industry reports\" and invents citations instead of citing the specific sources the other agents actually found. The web search and document analysis subagents both completed successfully and returned detailed, source-attributed findings to the coordinator. The coordinator's logs show it invoked the synthesis subagent with the delegation prompt: \"Synthesize the findings from the earlier research on this topic into key themes.\" What change most reliably fixes this handoff failure?",
+        "options": [
+            "Increase the synthesis subagent's turn limit so it has more iterations to gather the missing findings and sources before producing its final output.",
+            "Modify the coordinator to embed the full search and analysis findings, with source URLs and document names, in the synthesis subagent's delegation prompt.",
+            "Update the synthesis subagent's system prompt with an instruction to review the coordinator's conversation history and cite only sources found there.",
+            "Add the Task tool to the synthesis subagent's allowed tools so it can query the completed search subagent for the source-attributed findings it produced."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Modify the coordinator to embed the full search and analysis findings, with source URLs and document names, in the synthesis subagent's delegation prompt."
+    },
+    {
+        "number": 60,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nThe agent is helping engineers migrate a legacy monorepo off a deprecated internal logging package. As its first step, it must produce a list of every TypeScript file that contains an import of that package, without pulling unrelated file contents into its context window. Which built-in tool usage should the agent apply for this discovery step?",
+        "options": [
+            "Call Grep with a pattern for the deprecated import, scoped to TypeScript files via its glob parameter, to return matching file paths.",
+            "Call Read on the repository root directory so the agent can scan the tree and identify files that reference the deprecated package.",
+            "Call Glob with a pattern for all TypeScript files, then Read each returned file to check whether it contains the deprecated import.",
+            "Call Bash to run a recursive shell grep across the repository tree and parse its raw text output for the matching file paths."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Call Grep with a pattern for the deprecated import, scoped to TypeScript files via its glob parameter, to return matching file paths."
+    }
+]

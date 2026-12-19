@@ -1,0 +1,722 @@
+[
+    {
+        "number": 1,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your team uses test-driven iteration for test generation: write expected tests, generate implementations, then share test failures back to Claude Code. What makes this approach effective?",
+        "options": [
+            "Failures prove the tests are working",
+            "Failures measure code quality",
+            "Failures provide concrete data showing exactly where implementation diverges from expectations, enabling targeted fixes without abstract guessing",
+            "Failures show which tests are wrong"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Failures provide concrete data showing exactly where implementation diverges from expectations, enabling targeted fixes without abstract guessing"
+    },
+    {
+        "number": 2,
+        "question": "SCENARIO: You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour automated PR review workflow invokes Claude Code non-interactively across many services in a single repository. The team has strict security review conventions for database migration SQL files, which live in a migrations folder inside each service (for example, services/billing/migrations/ and services/auth/migrations/). You want these conventions applied whenever a review touches a migration file, but you do not want them consuming context on the many review runs that touch no migrations. What is the most maintainable way to configure this?",
+        "options": [
+            "Create a rule file in .claude/rules/ with YAML frontmatter containing paths: [\"**/migrations/*.sql\"] and commit it to the repository.",
+            "Reference the migration conventions from the root CLAUDE.md using @path/to/file import syntax so they are pulled in only when needed.",
+            "Create a rule file in .claude/rules/ without a paths field and state in its content that it applies only to SQL migration files.",
+            "Add a CLAUDE.md file inside each service's migrations directory containing the security review conventions."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Create a rule file in .claude/rules/ with YAML frontmatter containing paths: [\"**/migrations/*.sql\"] and commit it to the repository."
+    },
+    {
+        "number": 3,
+        "question": "SCENARIO: You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nEngineers on this team ask the agent to \"add comprehensive test coverage to the legacy billing module.\" Nobody on the team knows which parts of the module are untested, which functions have hidden dependencies, or which behaviors are safe to exercise in tests; that knowledge must come from investigating the code itself. You need to choose a task decomposition strategy for this work. Which approach fits best?",
+        "options": [
+            "Skip decomposition and have the main agent load the whole module into context and write all tests in one continuous pass.",
+            "Spawn one subagent per source file at the start of the run so each writes tests for its file in parallel, maximizing throughput.",
+            "Use dynamic adaptive decomposition, having the agent explore the module first and generate subsequent subtasks based on what each investigation step reveals.",
+            "Use a fixed sequential pipeline that applies the same predetermined series of steps to the module, since prompt chaining gives more predictable behavior."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use dynamic adaptive decomposition, having the agent explore the module first and generate subsequent subtasks based on what each investigation step reveals."
+    },
+    {
+        "number": 4,
+        "question": "SCENARIO: You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to your backend systems through custom Model Context Protocol (MCP) tools (get_customer, lookup_order, process_refund, escalate_to_human). Your target is a first-contact resolution rate of 80% or higher, with reliable escalation to a human when a case falls outside what the agent should handle.\nTo improve quality, the team plans a nightly compliance audit: every resolved conversation from the day (roughly 5,000 transcripts) is re-reviewed by Claude to detect missed escalations and policy violations, with results consumed by the QA team the next morning. Leadership also wants to reduce inference costs wherever possible, including on the live agent's customer-facing calls. Which processing strategy best balances cost and responsiveness?",
+        "options": [
+            "Move both the live agent's customer-facing calls and the nightly transcript audits onto the Message Batches API so the 50% discount applies uniformly to all inference traffic.",
+            "Submit the nightly transcript audits through the Message Batches API with a custom_id per transcript, keeping live customer-facing calls on synchronous Messages API requests.",
+            "Keep both workloads on synchronous Messages API calls, running the 5,000 audit requests in parallel overnight so all results are ready before the QA team arrives in the morning.",
+            "Run the nightly audits inside a single batch as agentic loops, where each batched request calls lookup_order mid-request and receives the tool results before producing its verdict."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Submit the nightly transcript audits through the Message Batches API with a custom_id per transcript, keeping live customer-facing calls on synchronous Messages API requests."
+    },
+    {
+        "number": 5,
+        "question": "An MCP server is being used to provide access to a legacy database. The database is slow, taking 30 seconds to return results. How should the tool be designed?",
+        "options": [
+            "The tool should be split into 10 smaller tools that each take 3 seconds.",
+            "The tool should return 'Loading...' and the agent should use a loop to check the status every second.",
+            "The tool should block the agent until the 30 seconds are up.",
+            "The tool should accept an 'email' parameter and send the results asynchronously once the query is complete."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The tool should accept an 'email' parameter and send the results asynchronously once the query is complete."
+    },
+    {
+        "number": 6,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JSON schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.\nQuestion:When you need to extract similar information from different document types (invoices, receipts, bills), what's the best schema strategy?",
+        "options": [
+            "Use a base schema with type-specific extensions (inheritance)",
+            "Create separate schemas for each document type",
+            "Create a unified schema that works for all types",
+            "Ask the user which document type to extract from"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use a base schema with type-specific extensions (inheritance)"
+    },
+    {
+        "number": 7,
+        "question": "In Claude Code, you want to define a custom command '/review-security' that always uses a specific set of audit prompts. What should you create?",
+        "options": [
+            "A section in the CLAUDE.md file titled 'Slash Commands'.",
+            "A bash alias in your '.zshrc' file.",
+            "A custom 'Post ToolUse' hook.",
+            "A custom 'Agent Skill' in the '.claude/skills/' directory."
+        ],
+        "correct_option": 4,
+        "correct_answer": "A custom 'Agent Skill' in the '.claude/skills/' directory."
+    },
+    {
+        "number": 8,
+        "question": "Scenario:Customer Support Resolution Agent– You are building a customer support resolution agent using the Claude Agent SDK. The agent handles high-ambiguity requests like returns, billing disputes, and account issues. It has access to backend systems through custom MCP tools (get_customer,lookup_order,process_refund,escalate_to_human). Target is 80%+ first-contact resolution while knowing when to escalate.\nYou're resuming a support session from yesterday using the--resumeflag in the Claude SDK. The agent had gathered customer details and identified a billing dispute.\nWhat's the risk of resuming a stale session versus starting fresh with a summary?",
+        "options": [
+            "There's no meaningful difference; resume and fresh start produce identical agent behavior",
+            "Resuming is always faster and has no downsides compared to starting fresh",
+            "Resuming uses the old session's context window, potentially hitting limits faster if the conversation was long",
+            "Resuming guarantees the agent remembers the context, whereas a fresh session requires re-teaching the agent what happened"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Resuming uses the old session's context window, potentially hitting limits faster if the conversation was long"
+    },
+    {
+        "number": 9,
+        "question": "Scenario: Claude Code for Continuous Integration. You are integrating Claude Code into your CI/CD pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Your CI pipeline runs Claude Code with--output-format jsonto integrate results into your dashboard. What flag should you also use to ensure output matches your expected schema?",
+        "options": [
+            "--schema-compliance to verify schema adherence",
+            "--validate-schema to check output validity",
+            "--json-schema to specify the exact output structure expected",
+            "--strict-json for enforcement"
+        ],
+        "correct_option": 3,
+        "correct_answer": "--json-schema to specify the exact output structure expected"
+    },
+    {
+        "number": 10,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI pipeline runs automated code review on every PR. For a codebase with hundreds of files changed, how should you structure Claude Code to avoid overwhelming developers with feedback?",
+        "options": [
+            "Run multiple independent reviewers and aggregate findings",
+            "Run per-file analysis first, then cross-file integration checks in separate passes",
+            "Review only files that changed significantly to reduce noise",
+            "Analyze all files together in one comprehensive review for consistency"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Run per-file analysis first, then cross-file integration checks in separate passes"
+    },
+    {
+        "number": 11,
+        "question": "You are configuring Claude Code for a large monorepo. You want to prevent Claude from ever reading or indexing the '.env.production' file for security reasons. Which file should you use?",
+        "options": [
+            ".claudeignore",
+            "CLAUDE.md",
+            ".gitignore",
+            "package.json"
+        ],
+        "correct_option": 1,
+        "correct_answer": ".claudeignore"
+    },
+    {
+        "number": 12,
+        "question": "Which Claude Code command is used to see a list of all files modified in the current session?",
+        "options": [
+            "claude status",
+            "claude list-changes",
+            "claude diff",
+            "claude log"
+        ],
+        "correct_option": 1,
+        "correct_answer": "claude status"
+    },
+    {
+        "number": 13,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JSON schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.\nYour extraction pipeline processes restaurant menus and must output structured JSON with fields for item names, descriptions, prices, and dietary tags. Menus use inconsistent formatting.\nAsk:What is the most reliable approach?",
+        "options": [
+            "Define a strict output schema and include format normalization rules in the prompt.",
+            "Extract data as is and normalize formats in post processing code afterward.",
+            "Request multiple extraction attempts and select the most common format.",
+            "Use separate extraction calls for each field."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Define a strict output schema and include format normalization rules in the prompt."
+    },
+    {
+        "number": 14,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into yourCI/CD pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI process uses Claude Code with the-p flagin a GitHub Actions workflow.\nWhat does this enable?",
+        "options": [
+            "Preview mode, showing potential changes without applying them",
+            "Parallel execution of multiple Claude Code instances simultaneously",
+            "Non-interactive mode, allowing Claude Code to run without requiring approvals or human interaction",
+            "Performance profiling to measure execution time"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Non-interactive mode, allowing Claude Code to run without requiring approvals or human interaction"
+    },
+    {
+        "number": 15,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JSON schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems.\nMonitoring shows many extractions fail Pydantic validation with specific errors such asexpected float for quantity but got a range value like 2 to 3. Retrying without modification produces identical failures. What is the most effective recovery?(Choose one)",
+        "options": [
+            "Pre process source documents to standardize problematic formats before extraction.",
+            "Use a larger model tier to reprocess failed documents.",
+            "Send a follow up request including the validation error and ask the model to correct its output.",
+            "Set temperature to zero to ensure consistent formatting."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Send a follow up request including the validation error and ask the model to correct its output."
+    },
+    {
+        "number": 16,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nAn engineer who just joined the team asks the agent to help them understand the authentication and authorization architecture across a large multi service codebase. What exploration strategy most effectively builds understanding under context limits?",
+        "options": [
+            "Launch parallel subagents to explore different services simultaneously and then synthesize their findings.",
+            "Read CLAUDE.md and README files first, then ask the engineer to identify the most important files.",
+            "Read every file containing auth related keywords in content or filename.",
+            "Use Grep to find authentication entry points, read those files, and follow imports and function calls incrementally."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use Grep to find authentication entry points, read those files, and follow imports and function calls incrementally."
+    },
+    {
+        "number": 17,
+        "question": "How is Claude Code restricted to edit only files within the '/src' directory?",
+        "options": [
+            "Set 'ALLOWED_DIR' in environment.",
+            "Add '/src' to '.claudeignore'.",
+            "Run Claude Code from within the '/src' directory.",
+            "Use a 'Pre-ToolUse' hook."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Run Claude Code from within the '/src' directory."
+    },
+    {
+        "number": 18,
+        "question": "Which file definesGlobal Variablesthat the Claude Code agent should use across all files?",
+        "options": [
+            "CLAUDE.md",
+            "The project's README.md file.",
+            ".claude-globals.json'",
+            "The .env file."
+        ],
+        "correct_option": 1,
+        "correct_answer": "CLAUDE.md"
+    },
+    {
+        "number": 19,
+        "question": "A developer wants to ensure that Claude Code never modifies any files in the 'archive/' folder. What is the correct way to enforce this?",
+        "options": [
+            "Tell Claude 'Don't touch the archive folder' in the first turn.",
+            "Make the 'archive/' folder 'read-only' at the OS level.",
+            "Use a 'Post ToolUse' hook to undo any changes to the folder.",
+            "Add 'archive/' to a .claudeignore file at the root."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Add 'archive/' to a .claudeignore file at the root."
+    },
+    {
+        "number": 20,
+        "question": "You are building a multi-agent research system where a coordinator agent delegates to subagents for web search and document analysis. The synthesis subagent is failing to provide citations for its findings, even though the coordinator's system prompt explicitly requires them. What is the most likely cause?",
+        "options": [
+            "The coordinator forgot to pass the 'require citations' instruction to the synthesis subagent.",
+            "The synthesis subagent's 'allowedTools' list does not include the Citation tool.",
+            "The coordinator is using the Task tool with incorrect parameters.",
+            "The web search subagent is not returning source URLs in its output."
+        ],
+        "correct_option": 1,
+        "correct_answer": "The coordinator forgot to pass the 'require citations' instruction to the synthesis subagent."
+    },
+    {
+        "number": 21,
+        "question": "When using the Messages API, which 'role' is required for the message containing the results of a tool execution?",
+        "options": [
+            "user",
+            "tool",
+            "system",
+            "assistant"
+        ],
+        "correct_option": 1,
+        "correct_answer": "user"
+    },
+    {
+        "number": 22,
+        "question": "Scenario: Code Generation with Claude Code\nYou are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution.\nYou're designing a multi-step code generation workflow. Step 1 generates a module skeleton, Step 2 adds implementations, and Step 3 creates tests. All steps depend on the previous output. Should you use prompt chaining or dynamic task decomposition?",
+        "options": [
+            "Prompt chaining, since each step follows predictably from the previous one",
+            "Both equally; the choice doesn't matter for structured workflows",
+            "Dynamic task decomposition, which adapts based on intermediate results",
+            "Prompt chaining only if you can predict all possible outcomes in Step 1"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Prompt chaining, since each step follows predictably from the previous one"
+    },
+    {
+        "number": 23,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your CI coordinator agent needs to spawn test-generation subagents scoped to write tests but not modify source code. How do you restrict the subagent?",
+        "options": [
+            "Set allowedTools in the Task definition to include only Read, Write (for test files), and Grep",
+            "Add a system prompt instruction not to modify source code",
+            "Create a separate test-generation tool rather than a subagent",
+            "Trust the agent to understand boundaries via instructions"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Set allowedTools in the Task definition to include only Read, Write (for test files), and Grep"
+    },
+    {
+        "number": 24,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your CI/CD pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nQuestion:Your CI test generation runs overnight using the Batch API. Your SLA requires review turnaround within 30 hours. How often should you submit test generation batches?",
+        "options": [
+            "Every 10 hours",
+            "Once per day at midnight",
+            "Every 4 hours (6 batches per day to stay within 30-hour SLA window)",
+            "Once per PR submission"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Every 4 hours (6 batches per day to stay within 30-hour SLA window)"
+    },
+    {
+        "number": 25,
+        "question": "Scenario: Claude Code for Continuous Integration\nYou are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour CI system includes Claude Code's findings in pull request comments. Different team members see duplicate or contradictory comments in the same PR. Why might independent review instances be better?",
+        "options": [
+            "Independent instances eliminate bias completely",
+            "Independent instances run in parallel, completing reviews faster",
+            "Independent instances catch issues the other misses; fresh perspective reduces blind spots",
+            "Independent instances require less configuration than a single instance"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Independent instances catch issues the other misses; fresh perspective reduces blind spots"
+    },
+    {
+        "number": 26,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're designing an MCP tool that Claude Code will use for code analysis. The tool can analyze complexity, identify bottlenecks, and suggest optimizations. How should you structure the tool definition?",
+        "options": [
+            "One generic analysis tool with vague description letting Claude Code figure out usage",
+            "One tool with a clear description of its capabilities and parameters specifying which analysis to run",
+            "Three separate tools (one per capability) with specific names like analyze_complexity, find_bottlenecks, suggest_optimizations",
+            "One tool per language to analyze TypeScript, Python, Java, etc. separately"
+        ],
+        "correct_option": 2,
+        "correct_answer": "One tool with a clear description of its capabilities and parameters specifying which analysis to run"
+    },
+    {
+        "number": 27,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent is tasked with understanding a codebase's entry point (main function, initialization code). Where should it start?",
+        "options": [
+            "Ask the user where the entry point is",
+            "Use Bash to trace execution flow from the project's build/run configuration",
+            "Use Glob to find files named main, init, or start; check which is actually called",
+            "Start with the main.py or index.js file (common entry points)"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Use Bash to trace execution flow from the project's build/run configuration"
+    },
+    {
+        "number": 28,
+        "question": "A developer is using Claude Code to navigate an unfamiliar codebase. They want to understand the high-level architecture before diving into specific files. Which workflow is most effective?",
+        "options": [
+            "Ask Claude to 'guess' the architecture based on the file names.",
+            "Instruct Claude to read every file in the root directory one by one.",
+            "Use the 'ls -R' command followed by reading the README.md and CLAUDE.md files.",
+            "Run a 'grep' search for the word 'Architecture'."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use the 'ls -R' command followed by reading the README.md and CLAUDE.md files."
+    },
+    {
+        "number": 29,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent writes generated code, it should include comments. What kind of comments are most useful?",
+        "options": [
+            "Copy the style of comments from the codebase and include reasoning for non-obvious decisions",
+            "Minimal comments; let the code speak for itself",
+            "Include extensive comments explaining every line",
+            "Use docstring format comments for all functions"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Copy the style of comments from the codebase and include reasoning for non-obvious decisions"
+    },
+    {
+        "number": 30,
+        "question": "You are creating a productivity tool that allows Claude to search through internal Slack channels. You notice that Claude frequently searches for the same keywords in every turn. How can you optimize this?",
+        "options": [
+            "Disable the search tool after the first use.",
+            "Instruct the agent to maintain a 'Search_History.md' file to track what it has already checked.",
+            "Increase the model's temperature to 1.0 to encourage variety.",
+            "Tell the agent to 'remember what you searched' in the system prompt."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Instruct the agent to maintain a 'Search_History.md' file to track what it has already checked."
+    },
+    {
+        "number": 31,
+        "question": "You are building a support agent that must handle multi-page PDF documentation. Users frequently ask questions that require combining information from page 2 and page 50. Which strategy best ensures the agent can accurately synthesize this information?",
+        "options": [
+            "Use a 'Coordinator' to segment the document into chapters and delegate synthesis to a subagent that sees a structured summary of each chapter.",
+            "Instruct the agent to 'read the entire document carefully before answering'.",
+            "Load the entire PDF into a single message and use Prompt Caching.",
+            "Use vision to 'see' the document layout."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use a 'Coordinator' to segment the document into chapters and delegate synthesis to a subagent that sees a structured summary of each chapter."
+    },
+    {
+        "number": 32,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: Your code generation is producing TypeScript that sometimes has type errors. Including tsconfig.json and type definitions in context, what else would improve accuracy?",
+        "options": [
+            "Increase the context window to provide more space",
+            "Ask Claude Code to be extra careful with type safety",
+            "Use TypeScript compiler errors as feedback for refinement",
+            "Provide example TypeScript showing proper typing patterns and how to reference types correctly"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Provide example TypeScript showing proper typing patterns and how to reference types correctly"
+    },
+    {
+        "number": 33,
+        "question": "You are building a CI/CD pipeline that uses Claude Code to automatically update documentation. To prevent the agent from accidentally deleting the 'SUMMARY.md' file, what is the best safeguard?",
+        "options": [
+            "Set the file permission to 'Read Only' in the CI environment.",
+            "Add a warning in the CLAUDE.md file: 'DO NOT DELETE SUMMARY.md'.",
+            "Use a smaller model like Haiku that is 'less capable' of complex deletes.",
+            "Implement a 'Pre ToolUse' hook that blocks any 'rm' command targeting that specific file."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Implement a 'Pre ToolUse' hook that blocks any 'rm' command targeting that specific file."
+    },
+    {
+        "number": 34,
+        "question": "You are deploying a support agent in a global market where users speak 20 different languages. What is the most cost-effective and architecturally clean way to handle this?",
+        "options": [
+            "Deploy 20 different instances of the agent, each with a localized system prompt.",
+            "Only support English and ask the user to use a browser extension for translation.",
+            "Use a translation API to translate every user message to English and back again.",
+            "Use a single agent with a system prompt that includes: 'You are a multilingual assistant. Always respond in the user's language.'"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use a single agent with a system prompt that includes: 'You are a multilingual assistant. Always respond in the user's language.'"
+    },
+    {
+        "number": 35,
+        "question": "When building an MCP tool that returns 10MB of raw log data, how should you optimize the response for the agent?",
+        "options": [
+            "Implement server-side filtering to return only the 100 most relevant log lines or high-signal errors.",
+            "Compress the log data using GZIP before returning it.",
+            "Return the data in 100 separate 100KB chunks.",
+            "Return the full 10MB to ensure no information is lost."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Implement server-side filtering to return only the 100 most relevant log lines or high-signal errors."
+    },
+    {
+        "number": 36,
+        "question": "When extracting data from a multi-column table in a PDF, you receive a 'stop_reason' of 'max_tokens' and the JSON is cut off. What is the best immediate fix?",
+        "options": [
+            "Switch to 'tool_choice' type 'any'.",
+            "Increase the 'max_tokens' value in the API request to accommodate the full expected size of the JSON output.",
+            "Provide few-shot examples of smaller tables.",
+            "Enable 'Extended Thinking' mode."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Increase the 'max_tokens' value in the API request to accommodate the full expected size of the JSON output."
+    },
+    {
+        "number": 37,
+        "question": "During a multi-agent research session, the 'Search' subagent fails because a target website's API is down. How should a robust 'Coordinator' agent handle this partial failure?",
+        "options": [
+            "Immediately terminate the entire session and return an error to the user.",
+            "Ask the user to fix the website's API before continuing.",
+            "Use its internal reasoning to 'hallucinate' plausible data to fill the gap.",
+            "Catch the error from the Search subagent and re-task it to use an alternative tool or data source."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Catch the error from the Search subagent and re-task it to use an alternative tool or data source."
+    },
+    {
+        "number": 38,
+        "question": "Scenario: Claude Code for Continuous Integration — You are integrating Claude Code into your CI/CD pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives.\nYour code review agent is configured withallowedTools: [\"Read\", \"Grep\", \"Glob\"]. What type of review is this agent optimized for?",
+        "options": [
+            "Documentation generation and testing",
+            "Automated code fixing and refactoring",
+            "Static analysis and pattern finding without modifying code",
+            "Performance optimization and algorithmic improvement"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Static analysis and pattern finding without modifying code"
+    },
+    {
+        "number": 39,
+        "question": "In which scenario is 'plan' mode in Claude Code most beneficial for a developer?",
+        "options": [
+            "When performing a complex refactor that affects multiple modules and architectural layers.",
+            "When performing a simple one-line bug fix in a single file.",
+            "When searching the codebase for a specific string using 'grep'.",
+            "When running a single unit test using the 'bash' tool."
+        ],
+        "correct_option": 1,
+        "correct_answer": "When performing a complex refactor that affects multiple modules and architectural layers."
+    },
+    {
+        "number": 40,
+        "question": "An architect is designing a pipeline to extract data from 10,000 unstructured invoices. The extraction requires high precision but can be processed overnight. Which approach is most cost-effective?",
+        "options": [
+            "Message Batches API",
+            "Streaming Messages API.",
+            "Claude Code with a custom 'Extractor' skill.",
+            "Prompt Caching for each invoice."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Message Batches API"
+    },
+    {
+        "number": 41,
+        "question": "A support agent is being used for 'Troubleshooting' complex hardware issues. The interaction often spans 30+ turns. After 20 turns, the agent starts repeating the same basic diagnostic steps. What is the most likely cause?",
+        "options": [
+            "The temperature is set too high (1.0).",
+            "The model has run out of tokens in its context window.",
+            "The model's attention is being diluted by the growing conversation history, causing it to lose track of completed steps.",
+            "The user is providing inconsistent information."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The model's attention is being diluted by the growing conversation history, causing it to lose track of completed steps."
+    },
+    {
+        "number": 42,
+        "question": "You are building a 'Legal Discovery' system where an agent must find relevant clauses across 10,000 documents. To ensure high recall for information located in the middle of long documents, which strategy should you use?",
+        "options": [
+            "Use the 'Message Batches API' to process the full documents.",
+            "Implement a sliding window segmentation strategy where documents are split into overlapping 20-page chunks.",
+            "Load each full document into the context window for a single pass.",
+            "Instruct the model to 'be very careful with the middle pages'."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Implement a sliding window segmentation strategy where documents are split into overlapping 20-page chunks."
+    },
+    {
+        "number": 43,
+        "question": "You are running Claude Code in a CI environment with strict time limits (10 minutes per job). How can you most effectively ensure the review completes within this window?",
+        "options": [
+            "Use the --max-turns flag to limit the total number of steps Claude can take during the automated session.",
+            "Disable all 'Bash' and 'Read' tools to speed up the turns.",
+            "Switch to 'Claude 3.7 Opus' to get the answer faster in fewer turns.",
+            "Instruct Claude to 'work as fast as possible' in the CLAUDE.md file."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use the --max-turns flag to limit the total number of steps Claude can take during the automated session."
+    },
+    {
+        "number": 44,
+        "question": "A developer wants to ensure that Claude Code's automated PR feedback is posted directly as comments on the GitHub Pull Request. What is the best architectural approach?",
+        "options": [
+            "Instruct Claude to 'log in to GitHub' and post the comment itself.",
+            "Claude Code natively supports posting to GitHub via the --github flag.",
+            "Use the '--output-format json' flag and a separate script that pipes the JSON results to the GitHub PR Comments API.",
+            "Give Claude Code the 'write' permission to the '.git' directory."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use the '--output-format json' flag and a separate script that pipes the JSON results to the GitHub PR Comments API."
+    },
+    {
+        "number": 45,
+        "question": "A research agent needs to summarize 50 academic papers. You use 'Prompt Caching' to store the papers' contents. Which statement best describes the cost implications of this architecture?",
+        "options": [
+            "Caching is automatically applied and does not change the billing model.",
+            "Caching is only cost-effective for contexts under 5,000 tokens.",
+            "The first 'write' turn to the cache is more expensive than standard input, but subsequent 'hits' are 90% cheaper.",
+            "Caching reduces the cost of both input and output tokens by 50%."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The first 'write' turn to the cache is more expensive than standard input, but subsequent 'hits' are 90% cheaper."
+    },
+    {
+        "number": 46,
+        "question": "In a multi-agent research system, the 'Synthesis' agent is producing reports that lack the specific data found by the 'Search' agent. Investigation shows both agents are being called successfully. What is the most likely architectural flaw?",
+        "options": [
+            "The 'Synthesis' agent has a lower 'temperature' setting than the 'Search' agent.",
+            "The 'Search' agent's context is too large for the 'Synthesis' agent to read.",
+            "The Coordinator is not explicitly passing the 'Search' agent's results into the 'Synthesis' agent's prompt.",
+            "The 'Search' agent is using 'Prompt Caching' incorrectly."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The Coordinator is not explicitly passing the 'Search' agent's results into the 'Synthesis' agent's prompt."
+    },
+    {
+        "number": 47,
+        "question": "You want to use the 'Glob' tool to find all JavaScript files in a repository, but only those within the 'src' directory. What is the most efficient pattern to use?",
+        "options": [
+            "src/*.js",
+            "**/*.js",
+            "src/**/*.js",
+            "ls -R | grep .js"
+        ],
+        "correct_option": 3,
+        "correct_answer": "src/**/*.js"
+    },
+    {
+        "number": 48,
+        "question": "A customer support agent is receiving a high volume of off-topic requests (e.g., asking for weather updates). Which architectural component most efficiently prevents the main support agent from wasting tokens on these requests?",
+        "options": [
+            "Set the temperature to 0.0 to ensure the agent stays focused.",
+            "Increase the 'max_tokens' to allow the agent to explain why it cannot help.",
+            "Add a 'No Off-Topic' section to the system prompt.",
+            "Implement a lightweight 'Routing Classifier' (using Haiku) to filter or redirect requests before they reach the main agent."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Implement a lightweight 'Routing Classifier' (using Haiku) to filter or redirect requests before they reach the main agent."
+    },
+    {
+        "number": 49,
+        "question": "A developer is using productivity tools to navigate an unfamiliar 5,000-file codebase. They need to find all occurrences of a specific internal error code ('ERR_731') across the entire project. Which built-in tool is most efficient for this task?",
+        "options": [
+            "Glob",
+            "Read",
+            "Grep",
+            "Bash"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Grep"
+    },
+    {
+        "number": 50,
+        "question": "A multi-agent research system uses a 'Manager' to coordinate 10 subagents. You notice the Manager frequently gets confused and re-assigns the same sub-task multiple times. Which architectural fix is most effective?",
+        "options": [
+            "Instruct the Manager to maintain a 'Task Board' file and read it at the start of every turn.",
+            "Increase the 'temperature' of the Manager.",
+            "Use 'Claude 3 Haiku' for the Manager to save on token costs.",
+            "Add more subagents to reduce the Manager's cognitive load."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Instruct the Manager to maintain a 'Task Board' file and read it at the start of every turn."
+    },
+    {
+        "number": 51,
+        "question": "In an automated CI/CD environment, you want to ensure that Claude Code's session is completely isolated from any previous runs. What is the most reliable way to achieve this?",
+        "options": [
+            "Use the /clear command at the start of every script.",
+            "Instruct Claude to 'start fresh' in the system prompt.",
+            "Use the --no-history flag.",
+            "Run Claude Code inside an ephemeral Docker container for each job."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Run Claude Code inside an ephemeral Docker container for each job."
+    },
+    {
+        "number": 52,
+        "question": "You are building a pipeline to extract data from thousands of messy HTML pages. You find that the presence of 'Navigation Bars' and 'Footers' confuses the extraction of the main article. What is the best fix?",
+        "options": [
+            "Use 'Claude 3.5 Haiku' as it is faster at reading noise.",
+            "Increase the context window to allow for more noise.",
+            "Use a pre-processing script to strip non-essential HTML tags before sending the text to Claude.",
+            "Tell Claude to 'Ignore the navigation bar' in the system prompt."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use a pre-processing script to strip non-essential HTML tags before sending the text to Claude."
+    },
+    {
+        "number": 53,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your CI system is configured to run in non-interactive mode with the -p flag. Before that, you configured it with plan mode. Should the CI version keep plan mode?",
+        "options": [
+            "Yes, but only for critical services",
+            "No, plan mode creates unnecessary latency in CI. Use direct execution for speed",
+            "It depends on the PR size",
+            "Yes, plan mode helps catch architectural issues before making changes"
+        ],
+        "correct_option": 2,
+        "correct_answer": "No, plan mode creates unnecessary latency in CI. Use direct execution for speed"
+    },
+    {
+        "number": 54,
+        "question": "When building a tool for an agent to 'update_database_record', why is it recommended to return the updated record as the tool result?",
+        "options": [
+            "It ensures that the entire database is loaded into Claude's context.",
+            "It prevents 'tool selection ambiguity' in the next turn.",
+            "It is required by the MCP specification.",
+            "It allows the agent to verify that its requested changes were applied correctly without making an additional 'read' call."
+        ],
+        "correct_option": 4,
+        "correct_answer": "It allows the agent to verify that its requested changes were applied correctly without making an additional 'read' call."
+    },
+    {
+        "number": 55,
+        "question": "A team wants to use Claude Code in CI to automatically generate a 'Security Review' for every PR. They are worried about the high token cost of reading the entire codebase for every change. What is the best optimization?",
+        "options": [
+            "Switch to Claude 3 Haiku for the review task.",
+            "Disable Prompt Caching to save on the 'Cache Write' costs.",
+            "Use the Message Batches API for the security review.",
+            "Only send the 'git diff' of the PR to Claude Code instead of the full file contents."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Only send the 'git diff' of the PR to Claude Code instead of the full file contents."
+    },
+    {
+        "number": 56,
+        "question": "A pharmaceutical company is extracting dosage information from 5,000 legacy PDF protocols. Some PDFs are low-quality scans. Which combination of features ensures the highest data quality?",
+        "options": [
+            "Claude 3.5 Sonnet + Vision + Validation-Retry Loop.",
+            "Message Batches API + Standard Messages API.",
+            "Claude 3 Opus + 100 few-shot examples.",
+            "Claude 3.5 Haiku + Prompt Caching."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Claude 3.5 Sonnet + Vision + Validation-Retry Loop."
+    },
+    {
+        "number": 57,
+        "question": "In a long Claude Code session involving 100+ files, you notice the tool is becoming slow and 'forgetful' of the initial project brief. What is the most token-efficient way to restore performance?",
+        "options": [
+            "Switch to Claude 3 Opus.",
+            "Use the /clear command and then provide a concise summary of the current state and goals.",
+            "Restart the terminal.",
+            "Increase the 'max_tokens' setting to 400,000."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Use the /clear command and then provide a concise summary of the current state and goals."
+    },
+    {
+        "number": 58,
+        "question": "You are extracting structured information from messy, unstructured medical records. Some fields, like 'middle_name', are often missing. How should you design your JSON schema to prevent the model from hallucinating values for these fields?",
+        "options": [
+            "Set 'nullable: true' for optional fields and instruct the model to return 'null' for missing data.",
+            "Use 'Claude 3 Opus' to ensure the model is smart enough to know when a field is missing.",
+            "Implement a 'Validation-Retry' loop that fails if any field is empty.",
+            "Make every field 'required' and instruct the model to use 'N/A' if unknown."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Set 'nullable: true' for optional fields and instruct the model to return 'null' for missing data."
+    },
+    {
+        "number": 59,
+        "question": "To achieve a target of 80% first-contact resolution, a support agent must manage complex, multi-turn interactions without losing track of the user's original issue. Which architectural pattern is most effective for maintaining focus in long sessions?",
+        "options": [
+            "Increase the context window to 200,000 tokens for every turn.",
+            "Instruct the agent to 'be brief and resolve the issue quickly' in the system prompt.",
+            "Use the 'Write' tool to maintain a 'CASE_SUMMARY.md' scratchpad file that is read at the start of every turn.",
+            "Switch to 'Claude 3.5 Haiku' to minimize the cost of long-running sessions."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use the 'Write' tool to maintain a 'CASE_SUMMARY.md' scratchpad file that is read at the start of every turn."
+    },
+    {
+        "number": 60,
+        "question": "You are deploying a 'Support Agent' that uses an MCP server to fetch customer history. You want to minimize latency for the user while still ensuring the agent has all the context it needs. How should you design the tool response for a 'get_user_history' call?",
+        "options": [
+            "Return the data in multiple small chunks using parallel tool calls to speed up the transfer.",
+            "Return a summary of the history as a natural language string instead of structured data.",
+            "Return the entire raw JSON dump from the database to ensure no information is lost.",
+            "Return only the last 5 relevant events and high-signal identifiers like 'order_id' or 'case_status'."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Return only the last 5 relevant events and high-signal identifiers like 'order_id' or 'case_status'."
+    }
+]

@@ -1,0 +1,722 @@
+[
+    {
+        "number": 1,
+        "question": "Which command is used to initialize a new MCP project using the official TypeScript template?",
+        "options": [
+            "npm init mcp-server",
+            "mcp init --lang ts",
+            "git clone mcp-template-repo",
+            "npx @modelcontextprotocol/create-server"
+        ],
+        "correct_option": 4,
+        "correct_answer": "npx @modelcontextprotocol/create-server"
+    },
+    {
+        "number": 2,
+        "question": "A developer wants to ensure that Claude Code never commits code that hasn't been linted. What is the best implementation?",
+        "options": [
+            "A git 'pre-commit' hook in the local .git directory.",
+            "A line in 'CLAUDE.md' saying 'Always lint your code before committing'.",
+            "A 'PreToolUse' hook that runs the linter and exits with code 2 if it finds errors.",
+            "Setting the model's temperature to 0.0."
+        ],
+        "correct_option": 3,
+        "correct_answer": "A 'PreToolUse' hook that runs the linter and exits with code 2 if it finds errors."
+    },
+    {
+        "number": 3,
+        "question": "A developer is building a 'Code Review' agent. Which architectural pattern minimizes the risk of the agent missing critical security flaws?",
+        "options": [
+            "Standard RAG: Retrieve similar bugs from the past and show them to the agent.",
+            "Single-Agent CoT: Use one agent with a very long 'Extended Thinking' budget.",
+            "Parallel Subagents: 10 agents look at 10 different files simultaneously.",
+            "Multi-Pass Review: Agent A identifies potential flaws, and Agent B (a 'Senior' persona) verifies and filters them."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Multi-Pass Review: Agent A identifies potential flaws, and Agent B (a 'Senior' persona) verifies and filters them."
+    },
+    {
+        "number": 4,
+        "question": "Which CLI command in Claude Code allows you to switch between the 'Sonnet' and 'Haiku' models for the current session?",
+        "options": [
+            "claude config",
+            "claude --model haiku",
+            "claude switch haiku",
+            "claude set-engine haiku"
+        ],
+        "correct_option": 2,
+        "correct_answer": "claude --model haiku"
+    },
+    {
+        "number": 5,
+        "question": "In a long multi-turn session, the cost of each turn is increasing rapidly. What is the most effective way to reduce costs?",
+        "options": [
+            "Switch to 'Claude 3.7 Haiku' for every 3rd turn.",
+            "Implement 'Prompt Caching' with a breakpoint after every 5-10 turns.",
+            "Reduce the 'max_tokens' parameter to 500.",
+            "Clear the conversation history every 5 turns."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Implement 'Prompt Caching' with a breakpoint after every 5-10 turns."
+    },
+    {
+        "number": 6,
+        "question": "An MCP server tool for 'SQL Query' is being abused by the agent to delete tables. How should the architect fix this?",
+        "options": [
+            "Add 'DROP TABLE' to the .claudeignore file.",
+            "The MCP server should use a database user with 'Read-Only' permissions.",
+            "Use 'Extended Thinking' to help the agent realize that deleting tables is bad.",
+            "Tell the agent 'Only perform SELECT queries' in the system prompt."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The MCP server should use a database user with 'Read-Only' permissions."
+    },
+    {
+        "number": 7,
+        "question": "An MCP server tool keeps timing out after 10 seconds. Where should the developer look to increase the timeout limit?",
+        "options": [
+            "In the .claudeignore file.",
+            "In the MCP server's TypeScript code.",
+            "In the system prompt for the model.",
+            "In the Client's configuration (e.g., the 'Claude Desktop' or custom SDK settings)."
+        ],
+        "correct_option": 4,
+        "correct_answer": "In the Client's configuration (e.g., the 'Claude Desktop' or custom SDK settings)."
+    },
+    {
+        "number": 8,
+        "question": "A developer is using the Claude Agent SDK and wants to define a custom 'Policy' that limits an agent to only 5 tool calls per task. Where is this implemented?",
+        "options": [
+            "In the MCP server configuration.",
+            "In the 'Agent' configuration or a custom 'Monitor' class within the SDK.",
+            "In the system prompt: 'Do not use more than 5 tools'.",
+            "In the '.claudeignore' file."
+        ],
+        "correct_option": 2,
+        "correct_answer": "In the 'Agent' configuration or a custom 'Monitor' class within the SDK."
+    },
+    {
+        "number": 9,
+        "question": "Which part of the Claude Agent SDK is responsible for handling the 'Turn-Based' loop between the model and the tools?",
+        "options": [
+            "The Cache Controller.",
+            "The Orchestrator or Agent class.",
+            "The System Prompt.",
+            "The MCP Server."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The Orchestrator or Agent class."
+    },
+    {
+        "number": 10,
+        "question": "A developer is using 'tool_choice' to force a 'FinalAnswer' tool. The model is still outputting 'Here is your answer' before the tool call. How to fix?",
+        "options": [
+            "Use the Message Batches API.",
+            "Set the temperature to 0.0.",
+            "Add a negative constraint to the system prompt: 'Output ONLY the tool call. Do not include any conversational filler'.",
+            "Increase the 'thinking' budget."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Add a negative constraint to the system prompt: 'Output ONLY the tool call. Do not include any conversational filler'."
+    },
+    {
+        "number": 11,
+        "question": "An agentic 'Data Analyst' keeps crashing because it retrieves a 500,000-row dataset into its context. What is the best fix?",
+        "options": [
+            "Implement a 'Summarize' or 'Aggregate' step in the database tool to return high-signal statistics instead of raw data.",
+            "Increase the 'max_tokens' parameter in the API request.",
+            "Use Prompt Caching for the 500,000 rows.",
+            "Switch to Claude 3.7 Opus for its 'infinite context' capability."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Implement a 'Summarize' or 'Aggregate' step in the database tool to return high-signal statistics instead of raw data."
+    },
+    {
+        "number": 12,
+        "question": "A developer wants Claude to write a 'Post-Mortem' report based on 10 log files. The model keeps getting confused by the timestamps. What is the best fix?",
+        "options": [
+            "Use the Message Batches API to process each log file separately.",
+            "Tell the model to 'be an expert in log analysis'.",
+            "Pre-process the logs to convert all timestamps to a relative format (e.g., 'T+5 minutes') before sending them to Claude.",
+            "Use 'Extended Thinking' with a 10,000 token budget."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Pre-process the logs to convert all timestamps to a relative format (e.g., 'T+5 minutes') before sending them to Claude."
+    },
+    {
+        "number": 13,
+        "question": "In an agentic system, the 'Orchestrator' needs to process 100 independent subtasks. What is the best way to handle this without hitting rate limits?",
+        "options": [
+            "Launch 100 parallel subagents using the real-time Messages API.",
+            "Use a single agent and process the tasks one by one in a loop.",
+            "Implement 'Prompt Caching' for each subtask.",
+            "Use the Message Batches API to submit all 100 tasks at once."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use the Message Batches API to submit all 100 tasks at once."
+    },
+    {
+        "number": 14,
+        "question": "An agent is analyzing a large codebase. What is the benefit of using 'Contextual Retrieval' over standard 'Top-K' vector search?",
+        "options": [
+            "It automatically fixes any bugs found in the retrieved code.",
+            "It prepends a brief summary of the whole file to each chunk, ensuring the model understands the chunk's purpose.",
+            "It uses Prompt Caching to make the search 90% cheaper.",
+            "It allows the model to read the entire codebase in a single turn."
+        ],
+        "correct_option": 2,
+        "correct_answer": "It prepends a brief summary of the whole file to each chunk, ensuring the model understands the chunk's purpose."
+    },
+    {
+        "number": 15,
+        "question": "Which code snippet correctly implements a 'PreToolUse' hook in a Claude Code project to block any shell command containing 'rm -rf'?",
+        "options": [
+            "if [[ $CLAUDE-COMMAND == 'rm -rf' ]]; then exit 2; fi",
+            "if [[ \"$CLAUDE_TOOL_NAME\" == 'Bash' && \"$CLAUDE_TOOL_ARG_COMMAND\" == *'rm -rf'* ]]; then exit 2; fi",
+            "if [[ $COMMAND == 'rm -rf' ]]; then return 1; fi",
+            "echo 'Blocked' && stop-agent"
+        ],
+        "correct_option": 2,
+        "correct_answer": "if [[ \"$CLAUDE_TOOL_NAME\" == 'Bash' && \"$CLAUDE_TOOL_ARG_COMMAND\" == *'rm -rf'* ]]; then exit 2; fi"
+    },
+    {
+        "number": 16,
+        "question": "A developer needs to extract a list of 'Action Items' from a meeting transcript. The output must be a JSON array of strings. Which prompt is best?",
+        "options": [
+            "Extract action items and return them as a JSON array of strings: [ 'item1', 'item2' ]",
+            "Return the action items in JSON format.",
+            "Make a list of what people need to do.",
+            "Use the 'ActionExtractor' tool to get the items."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Extract action items and return them as a JSON array of strings: [ 'item1', 'item2' ]"
+    },
+    {
+        "number": 17,
+        "question": "Which MCP transport is recommended for high-performance, local communication between a client and a server on the same machine?",
+        "options": [
+            "Webhooks",
+            "gRPC",
+            "SSE",
+            "Stdio"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Stdio"
+    },
+    {
+        "number": 18,
+        "question": "A developer is using Claude 3.7 Sonnet for a coding task. They notice the model is making 'logical leaps' and missing edge cases. Which API parameter should be enabled?",
+        "options": [
+            "max_tokens': 100000",
+            "thinking': { 'type': 'enabled', 'budget_tokens': 4000 }",
+            "top_p': 0.1",
+            "temperature': 1.0"
+        ],
+        "correct_option": 2,
+        "correct_answer": "thinking': { 'type': 'enabled', 'budget_tokens': 4000 }"
+    },
+    {
+        "number": 19,
+        "question": "Which MCP concept allows a server to notify a client that a specific piece of data (e.g., a file) has changed?",
+        "options": [
+            "Heartbeats",
+            "Polling",
+            "Tool-Callbacks",
+            "Subscriptions / Notifications"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Subscriptions / Notifications"
+    },
+    {
+        "number": 20,
+        "question": "A lead architect is designing a system where a Coordinator agent must delegate a complex coding task to a subagent. Which architectural pattern ensures the Coordinator can verify the subagent's work without re-executing the entire task?",
+        "options": [
+            "Single-Agent Loop: Have the same subagent check its own work 5 times.",
+            "Zero-Shot Delegation: Trust the subagent's first output and merge it immediately.",
+            "Reviewer-Correction Pattern: Use a separate Reviewer agent to evaluate the subagent's output against a predefined rubric.",
+            "Prompt Caching: Cache the subagent's output to speed up subsequent turns."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Reviewer-Correction Pattern: Use a separate Reviewer agent to evaluate the subagent's output against a predefined rubric."
+    },
+    {
+        "number": 21,
+        "question": "In an 'Agentic Search' workflow, how should the Coordinator handle a subagent that keeps hallucinating non-existent research papers?",
+        "options": [
+            "Tell the subagent to 'be more honest' in the system prompt.",
+            "Add a 'Verifier' tool that performs a real-time web search for the paper's DOI or title to confirm its existence.",
+            "Switch the subagent's temperature to 1.0.",
+            "Use the Message Batches API for the research tasks."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Add a 'Verifier' tool that performs a real-time web search for the paper's DOI or title to confirm its existence."
+    },
+    {
+        "number": 22,
+        "question": "A developer needs Claude to generate a valid 'Terraform' file. Which technique best prevents the use of deprecated resource names?",
+        "options": [
+            "Provide a 'Reference Doc' containing only the current, valid resource names and use it as a RAG context.",
+            "Set the temperature to 0.0.",
+            "Use the Message Batches API.",
+            "Tell the model 'Do not use deprecated features'."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Provide a 'Reference Doc' containing only the current, valid resource names and use it as a RAG context."
+    },
+    {
+        "number": 23,
+        "question": "A developer wants to use Claude Code to refactor a project. They notice Claude keeps trying to use a library that isn't installed. How can this be corrected?",
+        "options": [
+            "Update 'CLAUDE.md' with a list of 'Allowed Libraries' and 'Forbidden Libraries'.",
+            "Delete the library's documentation from the local 'node-modules' folder.",
+            "Increase the 'temperature' to 1.0 to encourage creativity.",
+            "Use a '.claudeignore' file to hide the 'package.json' file."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Update 'CLAUDE.md' with a list of 'Allowed Libraries' and 'Forbidden Libraries'."
+    },
+    {
+        "number": 24,
+        "question": "A developer is building an MCP server in Python. Which library is the official way to implement the Model Context Protocol?",
+        "options": [
+            "mcp-core-python",
+            "langchain-mcp-adapter",
+            "anthropic-mcp-lib",
+            "mcp-python-sdk"
+        ],
+        "correct_option": 4,
+        "correct_answer": "mcp-python-sdk"
+    },
+    {
+        "number": 25,
+        "question": "Which JSON Schema property is used in a tool definition to ensure the model provides a value for a specific argument?",
+        "options": [
+            "is_mandatory': true",
+            "optional': false",
+            "default': 'must-provide'",
+            "required': [ 'argument-name' ]"
+        ],
+        "correct_option": 4,
+        "correct_answer": "required': [ 'argument-name' ]"
+    },
+    {
+        "number": 26,
+        "question": "An agentic system uses a 'Planner' agent to create a list of steps and an 'Executor' agent to run them. The Executor keeps failing on step 3. What should the architect change?",
+        "options": [
+            "The Coordinator should force the Executor to restart from step 1 every time it fails.",
+            "The Planner should produce a 'Plan-to-File' (CLAUDE.md) that the Executor can read and update as it progresses.",
+            "The Executor should be given a higher 'Extended Thinking' budget.",
+            "The Planner should be replaced with a hardcoded Python script."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The Planner should produce a 'Plan-to-File' (CLAUDE.md) that the Executor can read and update as it progresses."
+    },
+    {
+        "number": 27,
+        "question": "In an agentic research pipeline, the 'Search Agent' keeps returning 404 errors for every URL it tries. What is the best 'Self-Healing' mechanism to implement?",
+        "options": [
+            "Hardcode the agent to only use one specific, verified URL.",
+            "The Coordinator should kill the Search Agent and start a new one.",
+            "The tool should return the 404 error text, and the agent's system prompt should include instructions on how to use a different search engine.",
+            "The tool should automatically retry the same URL 10 times."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The tool should return the 404 error text, and the agent's system prompt should include instructions on how to use a different search engine."
+    },
+    {
+        "number": 28,
+        "question": "When extracting structured data, why is it better to use 'tool_use' than just asking for 'raw JSON' in the text?",
+        "options": [
+            "The 'tool_use' mechanism provides built-in schema validation and a more deterministic output format.",
+            "Tool-use automatically caches the result.",
+            "Tool-use is 50% cheaper than standard text output.",
+            "Tool-use allows the model to 'think' for longer."
+        ],
+        "correct_option": 1,
+        "correct_answer": "The 'tool_use' mechanism provides built-in schema validation and a more deterministic output format."
+    },
+    {
+        "number": 29,
+        "question": "A developer is implementing a complex workflow where an agent must first 'Plan' a series of shell commands and then 'Execute' them. Which approach best minimizes the risk of the agent executing a destructive command by mistake?",
+        "options": [
+            "Implement a 'PreToolUse' hook that parses the command and requires manual shell confirmation for any 'rm' or 'chmod' operations.",
+            "Use the 'Message Batches API' to run the commands in a sandbox environment.",
+            "Add a 'Safety Officer' subagent that reads the agent's logs every 30 minutes.",
+            "Increase the 'Extended Thinking' budget to 10000 tokens to ensure the agent 'thinks' more about safety."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Implement a 'PreToolUse' hook that parses the command and requires manual shell confirmation for any 'rm' or 'chmod' operations."
+    },
+    {
+        "number": 30,
+        "question": "You are creating an MCP tool that returns a list of files. How should the tool indicate a 'Generic Error' (e.g., Folder not found) to Claude?",
+        "options": [
+            "Throw an unhandled exception in the MCP server's TypeScript code.",
+            "Set 'is_error': true in the tool result and provide the error message in the 'content'.",
+            "Return an empty string ''.",
+            "Return a JSON object: { 'status': 'fail', 'code': 404 }."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Set 'is_error': true in the tool result and provide the error message in the 'content'."
+    },
+    {
+        "number": 31,
+        "question": "What is the primary benefit of the 'Message Batches API' for an enterprise processing 1 million documents a month?",
+        "options": [
+            "Support for images and multimodal inputs.",
+            "50% lower cost per token compared to the real-time Messages API.",
+            "Higher reasoning quality for complex tasks.",
+            "Real-time streaming of results as they are processed."
+        ],
+        "correct_option": 2,
+        "correct_answer": "50% lower cost per token compared to the real-time Messages API."
+    },
+    {
+        "number": 32,
+        "question": "An architect wants to cache a 150k token 'Technical Specification' that is used by 20 different agents. What is the most important consideration?",
+        "options": [
+            "The specification must be placed at the very end of the prompt.",
+            "The specification must be identical (character-for-character) in every request for the cache hit to occur.",
+            "All 20 agents must use the 'Claude 3.7 Haiku' model.",
+            "The specification must be updated every 5 minutes to keep the cache 'fresh'."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The specification must be identical (character-for-character) in every request for the cache hit to occur."
+    },
+    {
+        "number": 33,
+        "question": "In an MCP architecture, what is a 'Prompt' from the server's perspective?",
+        "options": [
+            "An action that the agent takes on the server's filesystem.",
+            "A database query executed by the agent.",
+            "A real-time notification sent from the server to the client.",
+            "A reusable text template that the client can use to start a conversation or perform a specific task."
+        ],
+        "correct_option": 4,
+        "correct_answer": "A reusable text template that the client can use to start a conversation or perform a specific task."
+    },
+    {
+        "number": 34,
+        "question": "A developer wants to change the default editor used by Claude Code for 'editing files'. Which configuration method is correct?",
+        "options": [
+            "Update the 'config.json' file with 'editor-path': '/usr/bin/vim'.",
+            "Claude Code uses its own internal agentic tools for file editing; it does not rely on an external 'EDITOR' environment variable.",
+            "Add 'Use Vim for all edits' to the CLAUDE.md file.",
+            "Set the 'EDITOR' environment variable to 'code' or 'vim'."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Claude Code uses its own internal agentic tools for file editing; it does not rely on an external 'EDITOR' environment variable."
+    },
+    {
+        "number": 35,
+        "question": "Which agentic pattern is most suitable for a 'Customer Support' agent that needs to verify user identity before accessing account data?",
+        "options": [
+            "Single-Agent Zero-Shot: Trust the agent to ask for a password before calling the 'get_account' tool.",
+            "Gatekeeper Pattern: A dedicated agent handles authentication and only 'hands off' the session to the Support agent once verified.",
+            "Message Batches API: Submit all support requests in a single batch once a day.",
+            "Parallel Execution: Run the 'Identity Check' and the 'Account Access' in parallel to save time."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Gatekeeper Pattern: A dedicated agent handles authentication and only 'hands off' the session to the Support agent once verified."
+    },
+    {
+        "number": 36,
+        "question": "In a 'Plan-to-File' pattern, why should the agent 'Check-Off' completed steps in the CLAUDE.md file?",
+        "options": [
+            "To save on 'Input Token' costs.",
+            "To provide the agent with a 'Visual' sense of progress and prevent it from repeating finished tasks.",
+            "To automatically generate a weekly report for the developer.",
+            "To trigger a 'PostToolUse' hook."
+        ],
+        "correct_option": 2,
+        "correct_answer": "To provide the agent with a 'Visual' sense of progress and prevent it from repeating finished tasks."
+    },
+    {
+        "number": 37,
+        "question": "In an agentic 'Code Migration' task, the agent gets stuck in a loop trying to fix the same syntax error. What should the Coordinator do?",
+        "options": [
+            "Increase the 'temperature' to 1.0 to find a 'creative' fix.",
+            "Force the agent to use 'Claude 3.7 Haiku' for the next 10 turns.",
+            "Escalate to a human and provide the agent's 'Thinking' logs to help the human understand the struggle.",
+            "Clear the agent's memory and restart the task from scratch."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Escalate to a human and provide the agent's 'Thinking' logs to help the human understand the struggle."
+    },
+    {
+        "number": 38,
+        "question": "An agentic system for 'Travel Planning' uses a subagent to find hotels. Sometimes the subagent returns hotels that are sold out. What is the best architectural fix?",
+        "options": [
+            "Give the subagent a 'Check Availability' tool and update its instructions to use it before reporting results.",
+            "Switch the subagent to Claude 3.7 Opus.",
+            "Instruct the Coordinator to 'double check' the subagent's work.",
+            "Increase the 'Extended Thinking' budget to 8000 tokens."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Give the subagent a 'Check Availability' tool and update its instructions to use it before reporting results."
+    },
+    {
+        "number": 39,
+        "question": "In the 'Contextual Retrieval' pattern, what is the role of the 'Subagent'?",
+        "options": [
+            "To read individual document chunks and write a 1-2 sentence context-setting prefix for each.",
+            "To convert the document from PDF to Text.",
+            "To encrypt the document chunks for security.",
+            "To act as the main search engine for the user."
+        ],
+        "correct_option": 1,
+        "correct_answer": "To read individual document chunks and write a 1-2 sentence context-setting prefix for each."
+    },
+    {
+        "number": 40,
+        "question": "A developer wants to use Prompt Caching for a RAG system. The system uses a 50k token 'Company Handbook' and a 5k token 'User History'. What is the most efficient caching strategy?",
+        "options": [
+            "Place the 50k token handbook at the beginning of the prompt with a cache_control block, followed by the user history.",
+            "Create a separate cache breakpoint for every 100 tokens in the prompt.",
+            "Place the dynamic 'User History' first, then the 'Company Handbook'.",
+            "Apply a cache_control block only to the 'User History' section."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Place the 50k token handbook at the beginning of the prompt with a cache_control block, followed by the user history."
+    },
+    {
+        "number": 41,
+        "question": "A high-security financial agent is being designed. Which 'Stop Reason' should trigger an immediate human review before any further action is taken?",
+        "options": [
+            "The agent returns 'end_turn'.",
+            "The agent uses 'Extended Thinking'.",
+            "The agent hits 'max_tokens'.",
+            "The agent attempts to call a tool named 'execute_wire_transfer'."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The agent attempts to call a tool named 'execute_wire_transfer'."
+    },
+    {
+        "number": 42,
+        "question": "You are configuring Claude Code for a large monorepo. Claude is hitting the context limit because it keeps reading too many files. How do you fix this?",
+        "options": [
+            "Increase the 'Prompt Caching' TTL.",
+            "Use '.claudeignore' to hide irrelevant directories and sub-projects from the agent's view.",
+            "Instruct Claude in 'CLAUDE.md' to only look at 5 files at a time.",
+            "Switch to Claude 3.7 Opus for its larger context window."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Use '.claudeignore' to hide irrelevant directories and sub-projects from the agent's view."
+    },
+    {
+        "number": 43,
+        "question": "Which of the following content blocks correctly formats a tool result for the Messages API?",
+        "options": [
+            "{ 'role': 'tool', 'content': 'Success' }",
+            "{ 'type': 'tool_output', 'id': 'id-123', 'data': 'Success' }",
+            "{ 'type': 'tool_result', 'tool_use_id': 'id-123', 'content': 'Success' }",
+            "{ 'tool_id': 'id-123', 'result': 'Success' }"
+        ],
+        "correct_option": 3,
+        "correct_answer": "{ 'type': 'tool_result', 'tool_use_id': 'id-123', 'content': 'Success' }"
+    },
+    {
+        "number": 44,
+        "question": "A developer wants to use Claude Code to build a project from scratch. Which command should they use to ensure the agent understands the full requirements?",
+        "options": [
+            "claude generate-code",
+            "claude 'Build a project based on the requirements in requirements.txt'",
+            "claude --task build-all",
+            "claude --init"
+        ],
+        "correct_option": 2,
+        "correct_answer": "claude 'Build a project based on the requirements in requirements.txt'"
+    },
+    {
+        "number": 45,
+        "question": "What does a 'cache-hit' signify in the billing details of an Anthropic API call?",
+        "options": [
+            "The user's previous message was identical to the current one.",
+            "The model's response was already stored in a local database.",
+            "The tool execution result was successfully retrieved from a cache.",
+            "The tokens were retrieved from the server-side cache and billed at a 90% discount."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The tokens were retrieved from the server-side cache and billed at a 90% discount."
+    },
+    {
+        "number": 46,
+        "question": "What is the function of the 'CLAUDE.md' file in a Claude Code project?",
+        "options": [
+            "To act as a changelog for the project's git commits.",
+            "To store the user's Anthropic API key and billing details.",
+            "To list the dependencies and libraries used in the project.",
+            "To provide the agent with project-specific instructions, coding standards, and architectural context."
+        ],
+        "correct_option": 4,
+        "correct_answer": "To provide the agent with project-specific instructions, coding standards, and architectural context."
+    },
+    {
+        "number": 47,
+        "question": "A developer is using Claude Code and wants to run a specific setup script. Where are custom commands defined?",
+        "options": [
+            "In the CLAUDE.md file.",
+            "In the package.json.",
+            "In a .clauderc file.",
+            "In the .claude/skills/ directory as a Markdown skill file."
+        ],
+        "correct_option": 4,
+        "correct_answer": "In the .claude/skills/ directory as a Markdown skill file."
+    },
+    {
+        "number": 48,
+        "question": "Which 'stop_reason' value is returned by the Messages API when the model needs to call a tool to proceed?",
+        "options": [
+            "stop_sequence",
+            "tool_use",
+            "end_turn",
+            "max_tokens"
+        ],
+        "correct_option": 2,
+        "correct_answer": "tool_use"
+    },
+    {
+        "number": 49,
+        "question": "Which JSON structure is required for an MCP tool definition to specify that a parameter named 'count' must be an integer between 1 and 10?",
+        "options": [
+            "count': 'int(1,10)'",
+            "params': [ { 'name': 'count', 'range': [1, 10] } ]",
+            "count': { 'type': 'integer', 'minimum': 1, 'maximum': 10 }",
+            "count': { 'val': '1-10', 'format': 'int' }"
+        ],
+        "correct_option": 3,
+        "correct_answer": "count': { 'type': 'integer', 'minimum': 1, 'maximum': 10 }"
+    },
+    {
+        "number": 50,
+        "question": "Which MCP transport is best for connecting a web-based IDE to a remote server?",
+        "options": [
+            "SSE (Server-Sent Events)",
+            "GraphQL.",
+            "Stdio.",
+            "WebSockets."
+        ],
+        "correct_option": 1,
+        "correct_answer": "SSE (Server-Sent Events)"
+    },
+    {
+        "number": 51,
+        "question": "A 'Reviewer' agent keeps approving code with vulnerabilities. What is the most effective fix?",
+        "options": [
+            "Instruct the Coder to 'be secure'.",
+            "Switch to a faster model.",
+            "Increase temperature to 0.8.",
+            "Provide a 'Security Checklist' tool that it must call and fill out."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Provide a 'Security Checklist' tool that it must call and fill out."
+    },
+    {
+        "number": 52,
+        "question": "Which MCP protocol message allows a client to execute a function on the server?",
+        "options": [
+            "tools/call",
+            "server/call-function",
+            "call/tool",
+            "tools/execute"
+        ],
+        "correct_option": 1,
+        "correct_answer": "tools/call"
+    },
+    {
+        "number": 53,
+        "question": "How can you best ensure Claude never uses 'slang'?",
+        "options": [
+            "Use the Message Batches API.",
+            "Define a 'Formal Persona' and a negative constraint: 'Do not use slang'.",
+            "Use 'Extended Thinking' for every sentence.",
+            "Set 'temperature' to 0.0."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Define a 'Formal Persona' and a negative constraint: 'Do not use slang'."
+    },
+    {
+        "number": 54,
+        "question": "An MCP 'search_docs' tool returns 50,000 words. How to prevent context overflow?",
+        "options": [
+            "MCP server splits response into 50 results.",
+            "Tool should return a 'Summary' and 'Deep-Link' IDs for sections.",
+            "Instruct agent to only read 100 words.",
+            "Use Prompt Caching for the 50,000 words."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Tool should return a 'Summary' and 'Deep-Link' IDs for sections."
+    },
+    {
+        "number": 55,
+        "question": "A developer wants Claude to output a list of users in a very specific XML format. Which technique is most effective?",
+        "options": [
+            "Set the temperature to 1.0.",
+            "Use 'Extended Thinking' to plan tags.",
+            "Tell the model to 'Be a professional XML developer'.",
+            "Provide a 'Few-Shot' example of the XML structure and a detailed schema definition."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Provide a 'Few-Shot' example of the XML structure and a detailed schema definition."
+    },
+    {
+        "number": 56,
+        "question": "How to 'pin' a specific library version so Claude Code uses the correct syntax?",
+        "options": [
+            "List the library version and doc link in 'CLAUDE.md'.",
+            "Use the '--version-lock' flag.",
+            "Delete all other versions on the computer.",
+            "Install with 'npm install --save-exact'."
+        ],
+        "correct_option": 1,
+        "correct_answer": "List the library version and doc link in 'CLAUDE.md'."
+    },
+    {
+        "number": 57,
+        "question": "Where should 'API Keys' for an MCP server's legacy backend be stored?",
+        "options": [
+            "Passed as an argument from the client.",
+            "In the environment variables of the MCP server process.",
+            "Hardcoded in 'tool-description'.",
+            "In a public 'CLAUDE.md' file."
+        ],
+        "correct_option": 2,
+        "correct_answer": "In the environment variables of the MCP server process."
+    },
+    {
+        "number": 58,
+        "question": "Which 'role' is required for the message containing 'tool_result' blocks?",
+        "options": [
+            "tool",
+            "user",
+            "system",
+            "assistant"
+        ],
+        "correct_option": 2,
+        "correct_answer": "user"
+    },
+    {
+        "number": 59,
+        "question": "Which MCP protocol message is used by the client to discover what tools a server offers?",
+        "options": [
+            "server/get-tools",
+            "tools/list",
+            "mcp/init-tools",
+            "tools/discover"
+        ],
+        "correct_option": 2,
+        "correct_answer": "tools/list"
+    },
+    {
+        "number": 60,
+        "question": "When using 'forced tool use' with the 'tool_choice' parameter, what is a primary limitation the architect must consider?",
+        "options": [
+            "The model is forbidden from using any other tools in that specific turn.",
+            "The model will likely skip providing a conversational 'thought' or explanation before the tool call.",
+            "The request will always be billed at a higher 'Priority' rate.",
+            "The model's temperature is automatically locked to 0.0."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The model will likely skip providing a conversational 'thought' or explanation before the tool call."
+    }
+]

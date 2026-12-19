@@ -1,0 +1,768 @@
+[
+    {
+        "number": 1,
+        "question": "Your synthesis agent receives a long aggregated input and reliably reports findings from the opening and closing sections while omitting the middle. Which two-part mitigation is recommended?",
+        "options": [
+            "Shorten the input by half and accept reduced coverage.",
+            "Place a summary of key findings at the beginning of the input, and organize the detailed results under explicit section headers so each part is clearly delineated.",
+            "Randomize the section order on each run so no section is systematically disadvantaged.",
+            "Repeat the middle sections at the end of the input so they appear in a favourable position."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Place a summary of key findings at the beginning of the input, and organize the detailed results under explicit section headers so each part is clearly delineated."
+    },
+    {
+        "number": 2,
+        "question": "A team proposes escalating any conversation where the agent's self-reported confidence drops below a threshold, arguing this is a principled, quantitative trigger. What is the flaw?",
+        "options": [
+            "Self-reported confidence is an unreliable proxy for case complexity — the agent is often confident on precisely the cases it handles worst — so the trigger will miss hard cases and escalate easy ones.",
+            "Confidence scores cannot be produced in the same response as a structured output payload.",
+            "Confidence thresholds are only valid when applied at the field level in extraction pipelines.",
+            "The threshold would need to be recalculated after every model update, making it impractical to maintain."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Self-reported confidence is an unreliable proxy for case complexity — the agent is often confident on precisely the cases it handles worst — so the trigger will miss hard cases and escalate easy ones."
+    },
+    {
+        "number": 3,
+        "question": "Which TWO of the following are error-propagation anti-patterns in a multi-agent system?",
+        "options": [
+            "Annotating the final report to show which topic areas have gaps because sources were unavailable.",
+            "Returning an empty result marked as successful when a source could not be reached.",
+            "Terminating the entire research workflow when a single subagent fails.",
+            "Returning structured error context containing the failure type, the attempted query and any partial results.",
+            "Recovering from a transient fault inside the subagent and continuing without escalating it."
+        ],
+        "correct_option": [
+            2,
+            3
+        ],
+        "correct_answer": [
+            "Returning an empty result marked as successful when a source could not be reached.",
+            "Terminating the entire research workflow when a single subagent fails."
+        ]
+    },
+    {
+        "number": 4,
+        "question": "During a large exploration, you want the main agent to retain a coherent high-level picture while specific questions — \"where are all the test files\", \"trace the refund flow dependencies\" — are answered without flooding its context. What approach applies?",
+        "options": [
+            "Answer each question in the main session and run /compact after each one.",
+            "Spawn a subagent per specific question, so the verbose investigation happens in isolation and the main agent receives only the answer while continuing to coordinate.",
+            "Split the exploration across several engineers so no single session carries all the questions.",
+            "Ask the questions in a single batched prompt so the answers arrive together."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Spawn a subagent per specific question, so the verbose investigation happens in isolation and the main agent receives only the answer while continuing to coordinate."
+    },
+    {
+        "number": 5,
+        "question": "Late in an extended session, Claude begins describing \"typical patterns\" for a service rather than the specific classes it identified earlier, and gives two different answers to the same question. What is happening and what should you do?",
+        "options": [
+            "The model is hallucinating due to high temperature; set temperature to zero and continue.",
+            "Context degradation in an extended session; have the agent maintain a scratchpad file recording key findings and reference it when answering subsequent questions.",
+            "The session has hit its iteration cap and is producing filler; raise the cap.",
+            "The codebase itself is inconsistent, so both answers may be correct."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Context degradation in an extended session; have the agent maintain a scratchpad file recording key findings and reference it when answering subsequent questions."
+    },
+    {
+        "number": 6,
+        "question": "Your extraction system reports 96% accuracy overall. Segmenting the data shows 99% on typed invoices, 97% on digital PDFs and 71% on scanned handwritten forms, which are 4% of volume. Leadership wants to reduce human review. What should you recommend?",
+        "options": [
+            "Reduce review proportionally across all document types, since the aggregate comfortably exceeds the target.",
+            "Raise the confidence threshold globally until the aggregate reaches 99%.",
+            "Exclude handwritten forms from the accuracy calculation, since they are a small share of volume.",
+            "Keep full human review on the handwritten segment while reducing it on the segments that demonstrably perform well, because aggregate accuracy masks the weak segment."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Keep full human review on the handwritten segment while reducing it on the segments that demonstrably perform well, because aggregate accuracy masks the weak segment."
+    },
+    {
+        "number": 7,
+        "question": "Reviewer capacity allows you to check about 8% of extractions. Which routing policy makes best use of it?",
+        "options": [
+            "Review the first 8% of each day's volume, so results are available early in the day.",
+            "Review the 8% with the longest source documents, since longer documents are harder.",
+            "Review 8% chosen at random, so the sample is statistically representative.",
+            "Route extractions with low calibrated confidence and those from ambiguous or internally contradictory source documents to review, and sample the remainder to monitor the automated tier."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Route extractions with low calibrated confidence and those from ambiguous or internally contradictory source documents to review, and sample the remainder to monitor the automated tier."
+    },
+    {
+        "number": 8,
+        "question": "Your pipeline summarizes each source before synthesis to save context. Reports are readable but claims can no longer be traced to sources. Where is provenance being lost, and what is the fix?",
+        "options": [
+            "In the synthesis step, which should be instructed to add citations to the finished report.",
+            "In the summarization step: findings are compressed without preserving claim-source mappings, so subagents should output structured claim-source mappings that downstream agents preserve and merge.",
+            "In the search step, which should retain full page content so citations remain available later.",
+            "In the report generation step, which should append a bibliography of every source consulted."
+        ],
+        "correct_option": 2,
+        "correct_answer": "In the summarization step: findings are compressed without preserving claim-source mappings, so subagents should output structured claim-source mappings that downstream agents preserve and merge."
+    },
+    {
+        "number": 9,
+        "question": "Your agent calls lookup_order, the MCP server returns a structured error indicating the order service is temporarily unavailable, and your loop treats any error as terminal and exits with an apology to the customer. Given a correct agentic loop design, what should happen when a tool returns an error result?",
+        "options": [
+            "The error should be returned to the model as the tool_result for that tool_use block, so the model can incorporate it and decide whether to retry, try a different tool, or explain the situation.",
+            "The loop should terminate, because a tool error means stop_reason can no longer be trusted.",
+            "The application should strip the error and return an empty result so the model continues without being distracted by the failure.",
+            "The application should retry the same tool call up to five times before returning anything to the model."
+        ],
+        "correct_option": 1,
+        "correct_answer": "The error should be returned to the model as the tool_result for that tool_use block, so the model can incorporate it and decide whether to retry, try a different tool, or explain the situation."
+    },
+    {
+        "number": 10,
+        "question": "You are auditing an agentic loop implementation. Which THREE behaviors are required for the loop to function correctly?",
+        "options": [
+            "Sending only the latest tool result to the model on each iteration to keep the request small.",
+            "Appending tool results to the conversation history so the model can reason over accumulated findings.",
+            "Re-sending the original user request as a new user message on each iteration to keep the objective in view.",
+            "Inspecting stop_reason on every API response to decide whether to execute a tool or finish.",
+            "Returning a tool_result block correlated to each tool_use block before sending anything else."
+        ],
+        "correct_option": [
+            2,
+            4,
+            5
+        ],
+        "correct_answer": [
+            "Appending tool results to the conversation history so the model can reason over accumulated findings.",
+            "Inspecting stop_reason on every API response to decide whether to execute a tool or finish.",
+            "Returning a tool_result block correlated to each tool_use block before sending anything else."
+        ]
+    },
+    {
+        "number": 11,
+        "question": "Your coordinator decomposes \"assess the security posture of our payments platform\" into two subtasks: \"review authentication code\" and \"review the payment gateway integration.\" The resulting report is thorough on both but says nothing about secrets management, dependency vulnerabilities, or logging of sensitive data. What is the root cause?",
+        "options": [
+            "The subagents applied overly restrictive relevance criteria and filtered out findings outside their named areas.",
+            "The synthesis step lacks instructions to identify coverage gaps in what it receives.",
+            "The subagents were given too few tools to investigate secrets and dependency issues.",
+            "The coordinator's task decomposition was too narrow, so the subagent assignments did not cover all relevant domains of a security posture assessment."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The coordinator's task decomposition was too narrow, so the subagent assignments did not cover all relevant domains of a security posture assessment."
+    },
+    {
+        "number": 12,
+        "question": "For observability reasons your team wants a single place to see, for any research task, which subagents ran, what each returned, and where a failure occurred. Which architectural property delivers this?",
+        "options": [
+            "Giving every subagent the same logging tool so their traces share a format.",
+            "Running all subagents in a single session so their turns appear in one transcript.",
+            "Persisting each subagent's output to a shared scratchpad file that an external monitor reads.",
+            "Routing all subagent communication through the coordinator, so the hub is the single point at which information flow, error handling, and results can be observed."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Routing all subagent communication through the coordinator, so the hub is the single point at which information flow, error handling, and results can be observed."
+    },
+    {
+        "number": 13,
+        "question": "A query arrives that requires only document analysis of three uploaded PDFs — no web research and no report generation. Your coordinator invokes all four subagents anyway. Which coordinator responsibility is not being exercised?",
+        "options": [
+            "Result aggregation, since the coordinator is not merging the subagent outputs correctly.",
+            "Error handling, since unnecessary subagents are more likely to fail.",
+            "Context injection, since the unused subagents receive prompts without relevant context.",
+            "Deciding which subagents to invoke based on the requirements and complexity of the query."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Deciding which subagents to invoke based on the requirements and complexity of the query."
+    },
+    {
+        "number": 14,
+        "question": "Your coordinator invokes the same document analysis subagent three times in one research task, once per document. On the third invocation the subagent has no recollection of the first two documents and produces an analysis that contradicts its earlier findings. What is the correct understanding?",
+        "options": [
+            "Subagents do not share memory between invocations; if the third analysis must be consistent with the first two, the coordinator must include those findings in the third prompt.",
+            "Subagents share memory across invocations within a task, so the contradiction indicates a state corruption bug.",
+            "The subagent's context was compacted between invocations, discarding the earlier documents.",
+            "The contradiction indicates the subagent's system prompt is non-deterministic and should specify temperature 0."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Subagents do not share memory between invocations; if the third analysis must be consistent with the first two, the coordinator must include those findings in the third prompt."
+    },
+    {
+        "number": 15,
+        "question": "You are preparing the prompt for a synthesis subagent that must combine outputs from a web search subagent and a document analysis subagent. Which content must the coordinator include for synthesis to succeed?",
+        "options": [
+            "The complete findings from both upstream subagents, embedded directly in the synthesis prompt in a structure that preserves each claim's source.",
+            "A summary of the coordinator's own reasoning about the topic, from which synthesis can infer the findings.",
+            "Only the topic and quality criteria, since the synthesis subagent will retrieve findings through its own tools.",
+            "A reference to the session ID of each upstream subagent so synthesis can retrieve their outputs."
+        ],
+        "correct_option": 1,
+        "correct_answer": "The complete findings from both upstream subagents, embedded directly in the synthesis prompt in a structure that preserves each claim's source."
+    },
+    {
+        "number": 16,
+        "question": "An engineer reports that emitting several Task tool calls in one coordinator response \"does not seem to be faster\" because each subagent still takes 40 seconds. Investigation shows the coordinator emits one Task call, waits for the tool_result, then emits the next in the following turn. What is happening?",
+        "options": [
+            "Parallelism requires the subagents to be defined with a parallel flag in their AgentDefinition.",
+            "The subagents are being spawned across separate turns rather than in a single response, so they execute sequentially; parallel execution requires multiple Task calls emitted in one response.",
+            "The Task tool serializes execution by design, so parallelism must be implemented outside the Agent SDK.",
+            "Each subagent is waiting on the coordinator's context lock, which is released only at the end of a turn."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The subagents are being spawned across separate turns rather than in a single response, so they execute sequentially; parallel execution requires multiple Task calls emitted in one response."
+    },
+    {
+        "number": 17,
+        "question": "Your agent must confirm a customer's shipping address before reissuing a replacement item. Prompt instructions achieve about 97% compliance. Replacements are low value, easily reversed, and misdirected shipments are recovered at modest cost. Should you add a programmatic prerequisite gate?",
+        "options": [
+            "No — deterministic enforcement is warranted where failures carry serious consequences; for a low-value, easily reversible action, the added rigidity and engineering cost may not be justified, and prompt guidance with monitoring can be adequate.",
+            "Yes — any workflow ordering requirement should be enforced programmatically, since prompts are probabilistic.",
+            "No — prerequisite gates cannot be applied to address confirmation because it is a conversational step rather than a tool call.",
+            "Yes — the 3% failure rate will compound across turns until compliance approaches zero."
+        ],
+        "correct_option": 1,
+        "correct_answer": "No — deterministic enforcement is warranted where failures carry serious consequences; for a low-value, easily reversible action, the added rigidity and engineering cost may not be justified, and prompt guidance with monitoring can be adequate."
+    },
+    {
+        "number": 18,
+        "question": "A customer raises a return, a warranty question, and a complaint about a support agent in one message. Your agent investigates the return, then the warranty, then the complaint, each in a separate sequential pass that re-establishes the customer context. Average handling time is four minutes. What is the recommended improvement?",
+        "options": [
+            "Handle only the return and direct the customer to separate channels for the other two items.",
+            "Decompose the message into three items and investigate them in parallel against the shared customer context, then synthesize one unified resolution.",
+            "Escalate to a human, since three concerns exceed the agent's design scope.",
+            "Ask the customer to resubmit each concern as its own conversation so each gets a clean context."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Decompose the message into three items and investigate them in parallel against the shared customer context, then synthesize one unified resolution."
+    },
+    {
+        "number": 19,
+        "question": "Your order lookup tool returns a payload containing full card numbers in a billing block. The agent has no need for card data and it must never appear in context. Which mechanism is appropriate?",
+        "options": [
+            "A system prompt instruction telling the agent never to repeat card numbers in its responses.",
+            "A PostToolUse hook that intercepts the tool result and strips the billing block before the result is appended to the conversation.",
+            "A tool_choice restriction that prevents the agent from calling lookup_order when billing data is present.",
+            "A validation rule that rejects any agent response containing a card number pattern."
+        ],
+        "correct_option": 2,
+        "correct_answer": "A PostToolUse hook that intercepts the tool result and strips the billing block before the result is appended to the conversation."
+    },
+    {
+        "number": 20,
+        "question": "Your architecture review asks when a hook should be preferred to a prompt instruction. Which TWO situations call for a hook?",
+        "options": [
+            "A regulatory rule that a category of transaction must never be executed autonomously above a stated value.",
+            "A stylistic preference that the agent's replies should open with the customer's first name.",
+            "Normalizing heterogeneous timestamp and status formats returned by different MCP tools so the model reasons over one representation.",
+            "A guideline that the agent should generally prefer the knowledge base over ticket history for how-to questions.",
+            "A request that the agent keep its responses under 150 words where possible."
+        ],
+        "correct_option": [
+            1,
+            3
+        ],
+        "correct_answer": [
+            "A regulatory rule that a category of transaction must never be executed autonomously above a stated value.",
+            "Normalizing heterogeneous timestamp and status formats returned by different MCP tools so the model reasons over one representation."
+        ]
+    },
+    {
+        "number": 21,
+        "question": "Your team debates whether to review each pull request with one prompt covering all concerns or with a chain of focused passes. Which consideration most strongly favors the chained approach for a high-volume, unchanging review workflow?",
+        "options": [
+            "Chained passes consume fewer total tokens than a single combined pass.",
+            "Chained passes can be executed in parallel, whereas a single pass cannot.",
+            "Chained passes let each concern receive the model's full attention, avoiding the attention dilution that makes single-pass reviews deep on one concern and superficial on the rest.",
+            "Chained passes allow a different model to be used for each concern."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Chained passes let each concern receive the model's full attention, avoiding the attention dilution that makes single-pass reviews deep on one concern and superficial on the rest."
+    },
+    {
+        "number": 22,
+        "question": "An engineer must understand and document an undocumented scheduling service before a rewrite. Which decomposition sequence reflects the recommended approach for an open-ended task of this kind?",
+        "options": [
+            "Map the structure first, identify the high-impact areas, then create a prioritized plan that is revised as dependencies are discovered.",
+            "Write the target documentation structure first, then fill each section by searching for the relevant code.",
+            "Read every file, then write the documentation in one pass while the whole service is in context.",
+            "Split the service into equal-sized file groups and document each group independently, then concatenate."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Map the structure first, identify the high-impact areas, then create a prioritized plan that is revised as dependencies are discovered."
+    },
+    {
+        "number": 23,
+        "question": "You are returning to a multi-day investigation you have been running under a named session. Nothing in the codebase has changed since you last worked, and you want to continue exactly where you left off. Which mechanism applies?",
+        "options": [
+            "fork_session, to branch from the prior state without altering it.",
+            "/compact, to reduce the prior session before continuing in it.",
+            "Starting a new session and pasting a structured summary of the prior work.",
+            "--resume with the session name, to continue that specific prior conversation."
+        ],
+        "correct_option": 4,
+        "correct_answer": "--resume with the session name, to continue that specific prior conversation."
+    },
+    {
+        "number": 24,
+        "question": "You want to compare a repository-pattern refactor against a service-layer refactor. Both should start from the same architectural analysis you completed this morning, and the two explorations must not influence each other. What is the correct approach?",
+        "options": [
+            "Run both explorations in the same session, separated by /compact so the first does not carry into the second.",
+            "Resume the analysis session twice from different terminals so each exploration has its own view.",
+            "Use fork_session to create two independent branches from the shared analysis baseline, one per refactoring approach.",
+            "Export the analysis to a scratchpad file and start two new sessions that each read the file."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use fork_session to create two independent branches from the shared analysis baseline, one per refactoring approach."
+    },
+    {
+        "number": 25,
+        "question": "You have two tools, get_account_balance and get_transaction_history, with clear non-overlapping descriptions. The agent still calls get_account_balance for questions such as \"what did I spend last month?\" What should you check first?",
+        "options": [
+            "Whether the tools should be consolidated into a single account tool with a mode enum.",
+            "Whether get_transaction_history is listed after get_account_balance in the tools array.",
+            "Whether the model supports more than one financial tool per conversation.",
+            "Whether the system prompt contains keyword-sensitive wording — for example describing the agent as a \"balance and spending assistant\" — that creates an unintended association with the balance tool."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Whether the system prompt contains keyword-sensitive wording — for example describing the agent as a \"balance and spending assistant\" — that creates an unintended association with the balance tool."
+    },
+    {
+        "number": 26,
+        "question": "Your web research subagent has a fetch_url tool that accepts any URL. It has begun retrieving forum threads and marketing pages, which the analysis subagent then treats as evidence. You want to constrain it without removing the agent's ability to load sources. What is the recommended change?",
+        "options": [
+            "Replace fetch_url with a constrained load_document tool that validates the URL against the criteria for an acceptable document source before loading it.",
+            "Add a system prompt rule listing domains the agent must not fetch.",
+            "Keep fetch_url but add a PostToolUse hook that discards pages shorter than 2,000 words.",
+            "Remove fetch_url from the subagent entirely and route all loading through the coordinator."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Replace fetch_url with a constrained load_document tool that validates the URL against the criteria for an acceptable document source before loading it."
+    },
+    {
+        "number": 27,
+        "question": "A refund tool returns isError true with the message \"Refund exceeds the per-transaction limit for this account tier.\" The agent retries the identical call three times and then tells the customer the system is unavailable. What is missing from the error response?",
+        "options": [
+            "A retriable flag set to false, together with a customer-friendly explanation of the business rule, so the agent stops retrying and communicates the actual constraint.",
+            "An HTTP status code so the agent can map the failure to a standard category.",
+            "A stack trace so the agent can determine which validation rule fired.",
+            "A suggested alternative refund amount that would fall within the limit."
+        ],
+        "correct_option": 1,
+        "correct_answer": "A retriable flag set to false, together with a customer-friendly explanation of the business rule, so the agent stops retrying and communicates the actual constraint."
+    },
+    {
+        "number": 28,
+        "question": "Which classification is correct for an MCP tool call that fails because the authenticated service account lacks the scope required to issue refunds?",
+        "options": [
+            "Transient, since credentials may be refreshed and the call could succeed later.",
+            "Permission, since the caller lacks the authority to perform the action; the agent should not retry and should route the request to a workflow that has the necessary authority.",
+            "Business, since refund issuance is governed by policy.",
+            "Validation, since the request was well formed but lacked a required attribute."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Permission, since the caller lacks the authority to perform the action; the agent should not retry and should route the request to a workflow that has the necessary authority."
+    },
+    {
+        "number": 29,
+        "question": "You are defining the error contract for a new MCP tool. Which THREE fields give the agent what it needs to choose a recovery path?",
+        "options": [
+            "A human-readable description of what went wrong and, where applicable, what would make the call succeed.",
+            "The internal service name and host that produced the failure.",
+            "A numeric severity from 1 to 5 assigned by the tool implementation.",
+            "errorCategory, distinguishing transient, validation, business and permission failures.",
+            "isRetryable, stating whether another attempt could succeed."
+        ],
+        "correct_option": [
+            1,
+            4,
+            5
+        ],
+        "correct_answer": [
+            "A human-readable description of what went wrong and, where applicable, what would make the call succeed.",
+            "errorCategory, distinguishing transient, validation, business and permission failures.",
+            "isRetryable, stating whether another attempt could succeed."
+        ]
+    },
+    {
+        "number": 30,
+        "question": "Your report generation subagent has been given the web search tools \"in case it needs to fill gaps.\" It now spends much of its time searching rather than writing, and reports arrive late and inconsistently sourced. What principle has been violated?",
+        "options": [
+            "Context isolation: the report agent is inheriting the search agent's context.",
+            "Deterministic enforcement: the search behavior should have been blocked by a prerequisite gate.",
+            "Scoped tool access: agents given tools outside their specialization tend to misuse them, so each subagent's tool set should be restricted to its role.",
+            "Error propagation: search failures inside the report agent are not reaching the coordinator."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Scoped tool access: agents given tools outside their specialization tend to misuse them, so each subagent's tool set should be restricted to its role."
+    },
+    {
+        "number": 31,
+        "question": "Which statement correctly describes the difference between tool_choice \"any\" and forced tool selection?",
+        "options": [
+            "\"any\" lets the model decide whether to call a tool; forced selection requires that some tool be called.",
+            "\"any\" requires the model to call a tool but leaves the choice of which one to the model; forced selection names the specific tool that must be called.",
+            "\"any\" applies to the first turn only; forced selection applies to every turn in the conversation.",
+            "\"any\" is a synonym for \"auto\" when only one tool is defined; forced selection additionally validates the parameters."
+        ],
+        "correct_option": 2,
+        "correct_answer": "\"any\" requires the model to call a tool but leaves the choice of which one to the model; forced selection names the specific tool that must be called."
+    },
+    {
+        "number": 32,
+        "question": "An engineer has a shared analytics MCP server configured in the project .mcp.json and a personal prototype server in ~/.claude.json. They ask which tools will be available in a session. What is correct?",
+        "options": [
+            "Tools from all configured MCP servers are discovered at connection time and are available to the agent simultaneously.",
+            "Only the user-scoped server's tools load, because user configuration is applied last.",
+            "Only the project-scoped server's tools load, because project scope takes precedence over user scope.",
+            "The engineer must choose one scope per session using a CLI flag."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Tools from all configured MCP servers are discovered at connection time and are available to the agent simultaneously."
+    },
+    {
+        "number": 33,
+        "question": "Your issue-tracking MCP server exposes a search_issues tool. Agents repeatedly call it with speculative queries — \"billing bug\", \"payment error\", \"checkout failure\" — before finding the right issue, costing several calls per task. What server-side change reduces this?",
+        "options": [
+            "Increase the number of results search_issues returns so the first call is more likely to contain the target.",
+            "Add a fuzzy matching parameter to search_issues so near-miss queries still return the target.",
+            "Expose an MCP resource containing a catalog of open issues with their identifiers, titles and components, so the agent can see what exists instead of probing for it.",
+            "Add few-shot examples of effective issue queries to the agent's system prompt."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Expose an MCP resource containing a catalog of open issues with their identifiers, titles and components, so the agent can see what exists instead of probing for it."
+    },
+    {
+        "number": 34,
+        "question": "You need to change a single constant in a 40-line configuration file where the constant name appears exactly once. Which built-in tool is the appropriate choice?",
+        "options": [
+            "Edit, using the unique constant name as the anchor for a targeted modification.",
+            "Read the file and then Write the whole file back with the change applied.",
+            "Bash with an inline sed expression, to avoid loading the file into context at all.",
+            "Glob to confirm the file exists, then Write a replacement file."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Edit, using the unique constant name as the anchor for a targeted modification."
+    },
+    {
+        "number": 35,
+        "question": "An engineer needs a list of every configuration file in a repository — any file named config.yaml, config.yml, or config.json, anywhere in the tree — and separately needs to know which of them set the flag enable_beta. Which tool sequence is correct?",
+        "options": [
+            "Grep for the filenames to build the list, then Grep again for the flag.",
+            "Glob to find the files by name pattern, then Grep for enable_beta to find which of them set the flag.",
+            "Read the repository root directory listing, then Read each candidate file.",
+            "Glob for the filenames, then Read every matched file in full to inspect its contents."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Glob to find the files by name pattern, then Grep for enable_beta to find which of them set the flag."
+    },
+    {
+        "number": 36,
+        "question": "Your repository has a root CLAUDE.md with general standards and a CLAUDE.md in services/billing/ with billing-specific rules. An engineer asks what happens when they edit a file in services/billing/. What is the correct description of the hierarchy?",
+        "options": [
+            "Only the directory-level file applies; the root file is superseded entirely within that subtree.",
+            "Only the root file applies; directory-level CLAUDE.md files are informational and are not loaded.",
+            "Both files apply, but the root file is applied only if the directory-level file is under 100 lines.",
+            "Configuration applies in layers — user, project and directory — so the engineer receives the general project standards together with the more localized billing rules for files in that subtree."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Configuration applies in layers — user, project and directory — so the engineer receives the general project standards together with the more localized billing rules for files in that subtree."
+    },
+    {
+        "number": 37,
+        "question": "A contractor joins for three months and wants Claude Code to always explain its reasoning in more detail than the team norm, without changing anything teammates experience. Where should that preference live?",
+        "options": [
+            "In the project CLAUDE.md, marked as applying to contractors.",
+            "In a .claude/rules/ file scoped with paths to the contractor's assigned directories.",
+            "In the contractor's user-level ~/.claude/CLAUDE.md, which applies only on their machine and is not shared through version control.",
+            "In a skill the contractor invokes at the start of each session."
+        ],
+        "correct_option": 3,
+        "correct_answer": "In the contractor's user-level ~/.claude/CLAUDE.md, which applies only on their machine and is not shared through version control."
+    },
+    {
+        "number": 38,
+        "question": "You are writing a /scaffold-service skill that requires a service name. Developers frequently invoke it with no argument and get a generic scaffold they must discard. Which frontmatter option addresses this?",
+        "options": [
+            "argument-hint, which prompts the developer for the required parameter when the skill is invoked without arguments.",
+            "context: fork, so a failed invocation does not pollute the main session.",
+            "allowed-tools, restricting the skill so it cannot write files until an argument is supplied.",
+            "A required field in the SKILL.md body listing the parameters the skill expects."
+        ],
+        "correct_option": 1,
+        "correct_answer": "argument-hint, which prompts the developer for the required parameter when the skill is invoked without arguments."
+    },
+    {
+        "number": 39,
+        "question": "Your team wants a /deploy-check command available to everyone who clones the repository, and a personal /scratch command that only you use. Where does each belong?",
+        "options": [
+            "Both in .claude/commands/, with the personal one prefixed to signal ownership.",
+            "Both in ~/.claude/commands/, with the team command distributed through a setup script.",
+            "/deploy-check in .claude/commands/ in the repository so it is version controlled and available to all developers; /scratch in ~/.claude/commands/ so it stays personal.",
+            "/deploy-check in the project CLAUDE.md as a documented procedure; /scratch in .claude/commands/."
+        ],
+        "correct_option": 3,
+        "correct_answer": "/deploy-check in .claude/commands/ in the repository so it is version controlled and available to all developers; /scratch in ~/.claude/commands/ so it stays personal."
+    },
+    {
+        "number": 40,
+        "question": "A rule file in .claude/rules/ carries frontmatter with paths: [\"**/*.sql\"] and contains your team's query style and index-hint conventions. An engineer asks what determines when Claude applies these conventions. What is the correct answer?",
+        "options": [
+            "They are applied whenever the engineer's session includes any file from the database package.",
+            "They are applied only when the engineer explicitly references the rule file in their prompt.",
+            "They load conditionally, activating when the files being edited match the glob pattern, so they are absent from sessions that touch no SQL files.",
+            "They load at session start alongside CLAUDE.md and remain active for the whole session."
+        ],
+        "correct_option": 3,
+        "correct_answer": "They load conditionally, activating when the files being edited match the glob pattern, so they are absent from sessions that touch no SQL files."
+    },
+    {
+        "number": 41,
+        "question": "Your monorepo has Go services, TypeScript frontends and Python data jobs, each with distinct conventions, spread across a directory structure that does not cleanly separate them. Which TWO outcomes follow from moving each language's conventions into path-scoped .claude/rules/ files?",
+        "options": [
+            "Each session carries only the conventions matching the files being edited, reducing irrelevant context and token usage.",
+            "Conventions apply by file type wherever those files live, so a Python job nested inside a TypeScript package still receives the Python conventions.",
+            "Conflicts between language conventions are resolved automatically by the rule loader in favour of the most specific glob.",
+            "The conventions no longer need to be committed to version control, since path scoping distributes them at runtime.",
+            "Claude will refuse to edit files that do not match any configured glob pattern."
+        ],
+        "correct_option": [
+            1,
+            2
+        ],
+        "correct_answer": [
+            "Each session carries only the conventions matching the files being edited, reducing irrelevant context and token usage.",
+            "Conventions apply by file type wherever those files live, so a Python job nested inside a TypeScript package still receives the Python conventions."
+        ]
+    },
+    {
+        "number": 42,
+        "question": "A ticket asks you to add a date-range validation conditional to one endpoint handler: reject requests where the end date precedes the start date. The endpoint, the validation location and the error response format are all established. Which mode applies?",
+        "options": [
+            "Plan mode, because validation changes affect API behavior and should be reviewed before implementation.",
+            "Direct execution, because the change is well understood, single-file and narrowly scoped.",
+            "Plan mode, because the change may reveal similar gaps in other endpoints that should be addressed together.",
+            "An Explore subagent first, to check whether other endpoints share the defect."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Direct execution, because the change is well understood, single-file and narrowly scoped."
+    },
+    {
+        "number": 43,
+        "question": "Which pair of characteristics most reliably indicates that a task warrants plan mode rather than direct execution?",
+        "options": [
+            "The change is urgent and the requester is senior.",
+            "The task touches unfamiliar code and the engineer wants a record of what Claude did.",
+            "The task spans many files and there are multiple valid approaches with different architectural consequences.",
+            "The task involves a language the engineer does not know well and the test suite is slow."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The task spans many files and there are multiple valid approaches with different architectural consequences."
+    },
+    {
+        "number": 44,
+        "question": "A migration script Claude wrote fails on rows where an optional middle_name column is null, producing the literal string \"null\" in the output. You have described the problem once in prose and the fix regressed a different case. What is the most effective way to communicate the requirement?",
+        "options": [
+            "Provide the specific test case — an example input row with a null middle name and the exact expected output row — so the required handling is unambiguous.",
+            "Ask Claude to enumerate all edge cases in the script and handle each of them.",
+            "Rewrite the prose description with stronger emphasis on null handling.",
+            "Add a CLAUDE.md rule that null values must always be handled explicitly in migrations."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Provide the specific test case — an example input row with a null middle name and the exact expected output row — so the required handling is unambiguous."
+    },
+    {
+        "number": 45,
+        "question": "A generated module has four independent defects: a typo in a log message, a missing index on a lookup table, an incorrect HTTP status code on one branch, and a stale comment. None of the fixes affect any other. What is the recommended approach?",
+        "options": [
+            "Send all four in one message, since batching always reduces the number of turns and therefore the cost.",
+            "Address them sequentially, verifying after each, since the problems are independent and sequential iteration keeps regressions attributable.",
+            "Regenerate the module with all four requirements stated upfront.",
+            "Fix the two functional defects yourself and leave the cosmetic ones for a later cleanup pass."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Address them sequentially, verifying after each, since the problems are independent and sequential iteration keeps regressions attributable."
+    },
+    {
+        "number": 46,
+        "question": "Your CI-invoked reviewer produces feedback that is technically correct but ignores the project's fixture conventions, recommends test patterns your team has deliberately moved away from, and does not know which integration test harness is available. The pipeline invokes Claude Code with -p and a well-written prompt. What is missing?",
+        "options": [
+            "A larger diff context window, so the reviewer can see more of the surrounding code.",
+            "A second review pass that checks the first pass's suggestions against the codebase.",
+            "A --json-schema, so the findings are structured enough to be filtered against team conventions.",
+            "Project context in CLAUDE.md — testing standards, what your team considers a valuable test, and the available fixtures — which is how CI-invoked Claude Code receives project knowledge."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Project context in CLAUDE.md — testing standards, what your team considers a valuable test, and the available fixtures — which is how CI-invoked Claude Code receives project knowledge."
+    },
+    {
+        "number": 47,
+        "question": "A pipeline engineer proposes running Claude Code in CI without -p, arguing that the job will simply time out harmlessly if it waits for input, and that timeouts are cheap. Why is -p still required?",
+        "options": [
+            "Without -p, Claude Code runs in interactive mode and waits for input, so the job hangs rather than producing a result; -p processes the prompt, writes the result to stdout, and exits.",
+            "Without -p, Claude Code runs with a reduced tool set that excludes file reads.",
+            "Without -p, output is written to a session file rather than stdout and cannot be captured by the pipeline.",
+            "Without -p, each run creates a new session that must be cleaned up manually."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Without -p, Claude Code runs in interactive mode and waits for input, so the job hangs rather than producing a result; -p processes the prompt, writes the result to stdout, and exits."
+    },
+    {
+        "number": 48,
+        "question": "Your reviewer reports style preferences — naming choices, import ordering, comment density — alongside genuine bugs, and developers must sift through both. You want it to report only issues that matter. What is the most effective prompt change?",
+        "options": [
+            "Instruct the model to report at most five findings per pull request, prioritized by importance.",
+            "Instruct the model to report only findings it would consider blocking.",
+            "Define explicitly which issue classes to report — logic errors, security vulnerabilities, resource leaks, incorrect error handling — and which to skip, including minor style and patterns that are conventional in this codebase.",
+            "Instruct the model to weight its findings by how many lines of code they affect."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Define explicitly which issue classes to report — logic errors, security vulnerabilities, resource leaks, incorrect error handling — and which to skip, including minor style and patterns that are conventional in this codebase."
+    },
+    {
+        "number": 49,
+        "question": "Why does the instruction \"only report high-confidence findings\" generally fail to reduce a reviewer's false positive rate?",
+        "options": [
+            "It is usually placed too late in the prompt, so it is lost in the middle of the context.",
+            "The instruction conflicts with the output schema, which requires a finding for every file examined.",
+            "Confidence instructions apply only to the model's final summary and not to individual findings.",
+            "The model is already confident about the findings developers reject, so an instruction keyed to its own confidence does not exclude them; a categorical criterion defining what counts as reportable does."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The model is already confident about the findings developers reject, so an instruction keyed to its own confidence does not exclude them; a categorical criterion defining what counts as reportable does."
+    },
+    {
+        "number": 50,
+        "question": "Your test-generation prompt covers the common case but misses coverage gaps at the branch level — an error branch with no test, a boundary condition exercised only on the happy path. Detailed instructions about \"thorough coverage\" have not helped. What is the most effective technique?",
+        "options": [
+            "Add few-shot examples that demonstrate identifying branch-level coverage gaps, showing the branch, why it is untested, and the test that closes it.",
+            "Instruct the model to enumerate every branch in the function before writing tests.",
+            "Increase the number of tests requested per function.",
+            "Provide the coverage report and ask the model to raise the percentage."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add few-shot examples that demonstrate identifying branch-level coverage gaps, showing the branch, why it is untested, and the test that closes it."
+    },
+    {
+        "number": 51,
+        "question": "An extraction pipeline handles research papers well but returns empty values for required fields on documents that present the same information in a narrative methodology section rather than a structured table. What addition is most likely to fix this?",
+        "options": [
+            "Make the affected fields nullable so empty values are at least schema-valid.",
+            "Add few-shot examples showing correct extraction from documents with varied formats, including narrative sections where the value is stated in prose rather than tabulated.",
+            "Add a preprocessing step that converts narrative sections into tables before extraction.",
+            "Increase max_tokens so the model can process the longer narrative sections fully."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Add few-shot examples showing correct extraction from documents with varied formats, including narrative sections where the value is stated in prose rather than tabulated."
+    },
+    {
+        "number": 52,
+        "question": "You define an extraction tool whose input schema describes the fields to be extracted, and you call the API with tool_choice \"any\". Where does the extracted data appear in the response?",
+        "options": [
+            "In a text content block, formatted as JSON matching the schema.",
+            "In the response metadata, alongside stop_reason and usage.",
+            "In a tool_result block returned by the API after it validates the schema.",
+            "In the tool_use block's input, which contains the structured payload conforming to the schema; the application reads it from there rather than parsing text."
+        ],
+        "correct_option": 4,
+        "correct_answer": "In the tool_use block's input, which contains the structured payload conforming to the schema; the application reads it from there rather than parsing text."
+    },
+    {
+        "number": 53,
+        "question": "An extraction schema is producing fabricated values in two situations: a supplier_tax_id that many invoices simply do not print, and a service_category for which your five enum values do not cover every case. Which TWO schema changes address these?",
+        "options": [
+            "Make supplier_tax_id optional and nullable, so the model can return null when the invoice does not contain it.",
+            "Add an \"other\" enum value to service_category with a companion detail string populated only when \"other\" is selected.",
+            "Convert service_category to a free-text string so no case is unrepresented.",
+            "Add a prompt instruction stating that fabricating values is prohibited, while keeping both fields required.",
+            "Add a confidence score to each field so fabricated values can be filtered downstream."
+        ],
+        "correct_option": [
+            1,
+            2
+        ],
+        "correct_answer": [
+            "Make supplier_tax_id optional and nullable, so the model can return null when the invoice does not contain it.",
+            "Add an \"other\" enum value to service_category with a companion detail string populated only when \"other\" is selected."
+        ]
+    },
+    {
+        "number": 54,
+        "question": "Your validation-retry loop succeeds on some failure types and never on others. Which pair correctly classifies which is which?",
+        "options": [
+            "Retries succeed only when the temperature is raised on the second attempt; otherwise the model reproduces its first answer exactly.",
+            "Retries succeed when information is absent, because the model searches harder on the second attempt; retries do not succeed on format mismatches, which are deterministic.",
+            "Retries succeed on structural output errors and format mismatches; retries do not succeed when the required information is absent from the source document.",
+            "Retries succeed on both categories, provided the validation error message is sufficiently detailed."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Retries succeed on structural output errors and format mismatches; retries do not succeed when the required information is absent from the source document."
+    },
+    {
+        "number": 55,
+        "question": "Which failure would a strict JSON schema enforced through tool use NOT prevent?",
+        "options": [
+            "A response containing trailing prose after the JSON object.",
+            "A shipping cost recorded in the tax field, where both are correctly typed numbers.",
+            "An unquoted key or an unescaped quote inside a string value.",
+            "A required field omitted from the output entirely."
+        ],
+        "correct_option": 2,
+        "correct_answer": "A shipping cost recorded in the tax field, where both are correctly typed numbers."
+    },
+    {
+        "number": 56,
+        "question": "A source invoice states a subtotal that does not match its own line items — the document itself is internally inconsistent. What extraction design handles this correctly?",
+        "options": [
+            "Have the model correct the subtotal to match the line items and record the corrected value.",
+            "Reject the document and route it to human review without extracting anything.",
+            "Extract both values as printed and set a conflict_detected boolean, so the inconsistency is preserved and surfaced rather than silently resolved.",
+            "Extract only the line items and compute the subtotal downstream, discarding the printed value."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Extract both values as printed and set a conflict_detected boolean, so the inconsistency is preserved and surfaced rather than silently resolved."
+    },
+    {
+        "number": 57,
+        "question": "A team proposes using the Message Batches API for a pre-merge policy check because their measurements show batches usually complete in under 20 minutes. What is the correct evaluation?",
+        "options": [
+            "The proposal is sound, since observed completion times are well within the tolerance developers will accept.",
+            "The proposal is sound if the pipeline polls for completion and falls back to the synchronous API after ten minutes.",
+            "The proposal is unsound: the batch API has no guaranteed latency SLA and a window of up to 24 hours, so it must not be used for a blocking workflow developers wait on, regardless of typical completion times.",
+            "The proposal is unsound because batch requests cannot include the diff as input."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The proposal is unsound: the batch API has no guaranteed latency SLA and a window of up to 24 hours, so it must not be used for a blocking workflow developers wait on, regardless of typical completion times."
+    },
+    {
+        "number": 58,
+        "question": "You submit 12,000 documents in a batch and need to associate each response with its source document in your database. What mechanism supports this?",
+        "options": [
+            "The order of responses, which matches the order of submission.",
+            "The custom_id supplied with each request, which is returned with the corresponding response.",
+            "A hash of the request body, computed at submission and recomputed on receipt.",
+            "The batch ID combined with the index of the document in the source file."
+        ],
+        "correct_option": 2,
+        "correct_answer": "The custom_id supplied with each request, which is returned with the corresponding response."
+    },
+    {
+        "number": 59,
+        "question": "Your team argues that enabling extended thinking on the self-review step should be enough to catch defects in generated code, avoiding the cost of a second instance. What is the correct architectural response?",
+        "options": [
+            "Extended thinking should be used for generation and a second instance for review, so both benefit.",
+            "Extended thinking is equivalent to an independent instance, since it re-derives conclusions from scratch.",
+            "Extended thinking is preferable because a second instance cannot see the requirements the first instance worked from.",
+            "Extended thinking increases reasoning depth but does not remove the generating session's reasoning context, so the model remains disposed to accept its own decisions; an independent instance is more effective at catching subtle issues."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Extended thinking increases reasoning depth but does not remove the generating session's reasoning context, so the model remains disposed to accept its own decisions; an independent instance is more effective at catching subtle issues."
+    },
+    {
+        "number": 60,
+        "question": "Which risk is specifically associated with progressive summarization of a support conversation?",
+        "options": [
+            "It increases latency because each summarization is an additional model call.",
+            "It prevents the agent from escalating, because the escalation record is built from the full transcript.",
+            "It causes the agent to lose access to its tools partway through the conversation.",
+            "It condenses numerical values, percentages, dates and customer-stated expectations into vague language, so specific commitments are lost."
+        ],
+        "correct_option": 4,
+        "correct_answer": "It condenses numerical values, percentages, dates and customer-stated expectations into vague language, so specific commitments are lost."
+    }
+]

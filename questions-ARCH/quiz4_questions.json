@@ -1,0 +1,722 @@
+[
+    {
+        "number": 1,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent generates documentation from code, how should it handle inline comments that contradict the actual behavior?",
+        "options": [
+            "Use only the comments; they explain intent",
+            "Ask the user which is correct",
+            "Use only the code; comments are unreliable",
+            "Extract both code behavior and comments; flag discrepancies for human review"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Extract both code behavior and comments; flag discrepancies for human review"
+    },
+    {
+        "number": 2,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent is generating code but encounters a design pattern used inconsistently in the codebase, should it normalize to one pattern?",
+        "options": [
+            "Ask the user which pattern to follow",
+            "Use a new pattern that's clearly better",
+            "Analyze which pattern is dominant, generate code using the most common pattern, and document the choice",
+            "Generate code that matches the inconsistent pattern exactly"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Analyze which pattern is dominant, generate code using the most common pattern, and document the choice"
+    },
+    {
+        "number": 3,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: Your extraction system sometimes produces slightly different results for the same document when run multiple times. What should you do?",
+        "options": [
+            "Accept variation as normal",
+            "Run once and treat that as ground truth",
+            "Average results from multiple runs",
+            "Determinism is important; investigate and fix inconsistency sources"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Determinism is important; investigate and fix inconsistency sources"
+    },
+    {
+        "number": 4,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When extracted data will be used in critical systems (e.g., legal contracts), what additional validation is essential?",
+        "options": [
+            "Standard JSON schema validation is sufficient",
+            "Multi-level validation: schema validation, semantic validation, human review sampling, confidence thresholds for automation",
+            "Focus only on accuracy; other validation is unnecessary",
+            "Use external services to validate everything"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Multi-level validation: schema validation, semantic validation, human review sampling, confidence thresholds for automation"
+    },
+    {
+        "number": 5,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When extraction quality varies by field (some fields are highly accurate, others less so), how should your system respond?",
+        "options": [
+            "Average confidence across all fields",
+            "Set field-specific thresholds: require 95% confidence for critical fields, 70% for optional ones",
+            "Extract everything; let downstream handle quality",
+            "Use the same confidence threshold for all fields"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Set field-specific thresholds: require 95% confidence for critical fields, 70% for optional ones"
+    },
+    {
+        "number": 6,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When extracting PII (personally identifiable information), what additional safeguards are essential?",
+        "options": [
+            "Standard extraction with no special handling",
+            "Avoid extracting PII altogether",
+            "Extract PII but don't log it for privacy",
+            "Extraction should include: PII_detected flag, minimal_retention_period, access_control_required in metadata; sensitive fields should be flagged for encryption"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Extraction should include: PII_detected flag, minimal_retention_period, access_control_required in metadata; sensitive fields should be flagged for encryption"
+    },
+    {
+        "number": 7,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When your extraction output is used by multiple downstream systems with different data format requirements, how should you structure output?",
+        "options": [
+            "Include original extracted values plus pre-computed normalization for common formats (standardized, csv, xml)",
+            "Generate separate output for each downstream system",
+            "Extract once and ask each system to adapt",
+            "Provide only the raw extraction and let systems normalize"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Include original extracted values plus pre-computed normalization for common formats (standardized, csv, xml)"
+    },
+    {
+        "number": 8,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: Your extraction system needs to handle documents with quality issues (blurry, poorly scanned, multiple languages). What preprocessing should you apply before extraction?",
+        "options": [
+            "Use only documents that pass quality checks; skip poor-quality ones",
+            "Extract from raw documents; preprocessing adds latency",
+            "Ask users to provide clean documents",
+            "For images/scans, apply OCR preprocessing; for poor quality, use image enhancement; track preprocessing applied in metadata"
+        ],
+        "correct_option": 4,
+        "correct_answer": "For images/scans, apply OCR preprocessing; for poor quality, use image enhancement; track preprocessing applied in metadata"
+    },
+    {
+        "number": 9,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When extraction confidence varies by document source (brand new documents vs. legacy formats), how should you account for this?",
+        "options": [
+            "Track source_type and adjust confidence thresholds accordingly: legacy documents might need lower thresholds due to format inconsistency",
+            "Ignore source; confidence should be uniform",
+            "Require higher confidence for all documents regardless of source",
+            "Extract with uniform confidence; downstream systems should account for source"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Track source_type and adjust confidence thresholds accordingly: legacy documents might need lower thresholds due to format inconsistency"
+    },
+    {
+        "number": 10,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When extraction fails partially (some fields succeeded, others failed), how should output be structured?",
+        "options": [
+            "Return all fields with extraction_status per field: success, not_found, ambiguous, extraction_failed",
+            "Return error and ask for retry",
+            "Return only successfully extracted fields; skip failed ones",
+            "Return only if all fields extract successfully"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Return all fields with extraction_status per field: success, not_found, ambiguous, extraction_failed"
+    },
+    {
+        "number": 11,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When you discover that extracted data contains systematic errors (e.g., dates always off by one month), what's the recovery strategy?",
+        "options": [
+            "Accept the error; downstream systems should validate",
+            "Ignore past errors and focus on preventing future ones",
+            "Identify the error pattern, fix the extraction logic, re-process affected documents, track what was corrected",
+            "Manually correct the data in the database"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Identify the error pattern, fix the extraction logic, re-process affected documents, track what was corrected"
+    },
+    {
+        "number": 12,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When scaling extraction to millions of documents, what efficiency optimization is most important?",
+        "options": [
+            "Process everything with highest accuracy (slow but accurate)",
+            "Process documents in parallel with multiple model instances",
+            "Use a faster, less accurate model",
+            "Use batch processing to reduce per-document overhead; prioritize high-confidence extractions for fast processing"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use batch processing to reduce per-document overhead; prioritize high-confidence extractions for fast processing"
+    },
+    {
+        "number": 13,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: Your extraction system extracts text that should be interpreted as structured data (e.g., 'Q1 2024' should be structured as quarter:1, year:2024). How should you handle this?",
+        "options": [
+            "Extract the text as-is; downstream systems interpret it",
+            "Ask users how to interpret the text",
+            "Include both original text and parsed structure in output: {\"period_text\": \"Q1 2024\", \"period_structured\": {\"quarter\": 1, \"year\": 2024}, \"parsing_confidence\": 0.95}",
+            "Always parse to structured form; don't return raw text"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Include both original text and parsed structure in output: {\"period_text\": \"Q1 2024\", \"period_structured\": {\"quarter\": 1, \"year\": 2024}, \"parsing_confidence\": 0.95}"
+    },
+    {
+        "number": 14,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When validating extracted data against downstream system requirements, what integration pattern is most maintainable?",
+        "options": [
+            "Use a validation service that both extraction and downstream systems call",
+            "Each downstream system validates independently",
+            "Validate in the extraction system before passing to downstream",
+            "Don't validate; systems handle their own errors"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use a validation service that both extraction and downstream systems call"
+    },
+    {
+        "number": 15,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When your extraction system discovers that two fields contradict each other (e.g., 'total amount' doesn't equal sum of 'line_items'), what should happen?",
+        "options": [
+            "Return an error requiring human intervention",
+            "Use one value and discard the other",
+            "Recalculate one field to match the other",
+            "Include both values with a detected_contradiction flag and explanation of the discrepancy"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Include both values with a detected_contradiction flag and explanation of the discrepancy"
+    },
+    {
+        "number": 16,
+        "question": "Scenario: Structured Data Extraction You are building a structured data extraction system using Claude. The system extracts information from unstructured documents, validates the output using JavaScript Object Notation (JSON) schemas, and maintains high accuracy. It must handle edge cases gracefully and integrate with downstream systems. Question: When you need to extract data that changes over time (e.g., status field with multiple values), how should the schema handle this?",
+        "options": [
+            "Extract all statuses but don't track changes",
+            "Ask the user which status matters",
+            "Extract only the current status",
+            "Extract status_history as an array with timestamps: [{status: \"pending\", timestamp: \"2024-01-01\"}, {status: \"approved\", timestamp: \"2024-02-01\"}]"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Extract status_history as an array with timestamps: [{status: \"pending\", timestamp: \"2024-01-01\"}, {status: \"approved\", timestamp: \"2024-02-01\"}]"
+    },
+    {
+        "number": 17,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You want to create a prompt that makes decisions between three approaches to solving a problem. Claude Code needs to understand all three before choosing. Should you include detailed implementation for each approach?",
+        "options": [
+            "Show high-level overview of each approach with trade-offs; full implementation details confuse decision-making",
+            "Show only the recommended approach to speed up decision-making",
+            "Include full implementation details for all three approaches",
+            "Let Claude Code propose approaches and you choose"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Show high-level overview of each approach with trade-offs; full implementation details confuse decision-making"
+    },
+    {
+        "number": 18,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You have a Glob tool for finding files by pattern and a custom database tool for complex queries. When should you use Glob vs the custom tool?",
+        "options": [
+            "Use whichever has a shorter name for simplicity",
+            "Glob for speed, custom tool when accuracy matters",
+            "Custom tool for all searches to avoid context pollution from Glob results",
+            "Glob for pattern-based file discovery, custom tool for semantic database queries requiring understanding"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Glob for pattern-based file discovery, custom tool for semantic database queries requiring understanding"
+    },
+    {
+        "number": 19,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're implementing a code generation workflow with prompt chaining: generate models, then generate services, then generate tests. Step 2 depends on Step 1 output. What context should Step 2 include?",
+        "options": [
+            "No Step 1 output; let Step 2 infer requirements from the original prompt",
+            "A summary of Step 1 findings to reduce token usage",
+            "The complete output from Step 1 (generated models) so Step 2 can reference exact structure",
+            "Only the Step 1 errors so Step 2 avoids repeating mistakes"
+        ],
+        "correct_option": 3,
+        "correct_answer": "The complete output from Step 1 (generated models) so Step 2 can reference exact structure"
+    },
+    {
+        "number": 20,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: Your Claude Code session has processed 20 files and built substantial context about your codebase. You now need a completely independent analysis (code review by a different perspective). Should you resume this session or start fresh?",
+        "options": [
+            "Start a fresh session so the review isn't biased by generation context from the same session",
+            "Resume but clear the session state to reset perspective",
+            "Resume the session to maintain context efficiency",
+            "Use the same session but switch to a different tool"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Start a fresh session so the review isn't biased by generation context from the same session"
+    },
+    {
+        "number": 21,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: Your skill in .claude/skills/analyzer/ is designed to discover potential issues in code. Should it use context: fork?",
+        "options": [
+            "Only if the skill is used frequently",
+            "No, to keep all analysis in one coherent context",
+            "Yes, because discovery work generates many tool calls that shouldn't pollute the main context",
+            "It depends on the size of the codebase"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Yes, because discovery work generates many tool calls that shouldn't pollute the main context"
+    },
+    {
+        "number": 22,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're debugging why Claude Code keeps selecting a certain tool unexpectedly. What's the primary factor in tool selection?",
+        "options": [
+            "How recently the tool was used",
+            "The implementation complexity of the tool",
+            "The order tools appear in the configuration",
+            "The tool description, which is how the model determines when the tool is relevant"
+        ],
+        "correct_option": 4,
+        "correct_answer": "The tool description, which is how the model determines when the tool is relevant"
+    },
+    {
+        "number": 23,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're building a code review skill that should flag security issues but currently generates too many false positives. What's the correct approach to improve precision?",
+        "options": [
+            "Require developer approval for security findings before posting",
+            "Ask Claude Code to reduce false positives in the prompt",
+            "Define explicit security patterns to check (SQL injection, unvalidated input to shell); disable patterns with false positives",
+            "Set a high confidence threshold and only flag high-confidence issues"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Define explicit security patterns to check (SQL injection, unvalidated input to shell); disable patterns with false positives"
+    },
+    {
+        "number": 24,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You want to use fork_session to create parallel exploration branches. When would this be useful?",
+        "options": [
+            "When you need to continue interrupted work from where you left off",
+            "When you want to run multiple tasks in parallel",
+            "When you want to reduce memory usage in a session",
+            "When you want to explore multiple refactoring strategies simultaneously without committing to one"
+        ],
+        "correct_option": 4,
+        "correct_answer": "When you want to explore multiple refactoring strategies simultaneously without committing to one"
+    },
+    {
+        "number": 25,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: Your project has a .claude/rules/backend.yaml file with a paths field. What does the paths field control?",
+        "options": [
+            "The directory where rule files should be stored",
+            "Glob patterns determining which files in the project this rule applies to",
+            "File paths to import from the rule file",
+            "Directory paths where tests must be located"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Glob patterns determining which files in the project this rule applies to"
+    },
+    {
+        "number": 26,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You've configured a tool with the description 'Analyzes code for issues.' Claude Code selects it unexpectedly for unrelated tasks. What should you do?",
+        "options": [
+            "Increase the description length to provide more detail",
+            "Ask Claude Code to use the tool more carefully",
+            "Move the tool earlier in the configuration so it's checked first",
+            "Make the description more specific: 'Identifies null pointer exceptions and type errors in Python code'"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Make the description more specific: 'Identifies null pointer exceptions and type errors in Python code'"
+    },
+    {
+        "number": 27,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: You want to create a reusable skill for the synthesis subagent to evaluate finding quality. Where should you define this skill?",
+        "options": [
+            ".claude/commands/ as a command that the subagent can invoke",
+            ".claude/skills/ as a skill that can be referenced in the subagent's system prompt or invoked programmatically",
+            "As a PostToolUse hook that validates synthesis results",
+            "As a custom tool in the MCP configuration so all agents can use it"
+        ],
+        "correct_option": 2,
+        "correct_answer": ".claude/skills/ as a skill that can be referenced in the subagent's system prompt or invoked programmatically"
+    },
+    {
+        "number": 28,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Your research system needs to extract structured findings (topics, key claims, confidence scores) from synthesis output. How should you configure this?",
+        "options": [
+            "Have the coordinator prompt the synthesis subagent to return JSON and validate it programmatically",
+            "Create a Claude Code command that parses synthesis output and applies format rules",
+            "Use the Batch API to process findings in bulk with consistent formatting",
+            "Use a JSON schema tool with tool_choice set to force the tool, combined with a detailed system prompt"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Use a JSON schema tool with tool_choice set to force the tool, combined with a detailed system prompt"
+    },
+    {
+        "number": 29,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: When the coordinator detects research gaps mid-session and needs to refine subagent queries, what is the most efficient approach to preserve prior research while exploring new directions?",
+        "options": [
+            "Restart the entire research from scratch with refined queries",
+            "Have the coordinator explicitly summarize prior findings, identify specific gaps, then re-invoke subagents with targeted prompts that reference the prior work",
+            "Queue all gap queries and execute them in batch mode overnight",
+            "Use fork_session and spawn parallel research branches for gap exploration"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Have the coordinator explicitly summarize prior findings, identify specific gaps, then re-invoke subagents with targeted prompts that reference the prior work"
+    },
+    {
+        "number": 30,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Your synthesis subagent occasionally reports 'insufficient data' when the coordinator believes enough research has been done. How should you structure this decision-making to be more reliable?",
+        "options": [
+            "Have the coordinator override the subagent and force synthesis anyway",
+            "Implement a voting system: synthesize if 2 of 3 subagents say 'ready'",
+            "Trust the subagent's judgment; synthesize only when it reports readiness",
+            "Define explicit synthesis completion criteria in the coordinator's prompt: 'Proceed to synthesis when we have X sources, Y topics, and Z confidence score'"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Define explicit synthesis completion criteria in the coordinator's prompt: 'Proceed to synthesis when we have X sources, Y topics, and Z confidence score'"
+    },
+    {
+        "number": 31,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Your coordinator tracks research state in its conversation history. What information must you capture to allow session resumption with full context recovery?",
+        "options": [
+            "Full verbatim search results; the coordinator needs all original data to reason accurately",
+            "Just the final findings; the conversation history contains the rest",
+            "Only tool call IDs and timestamps; the model can reconstruct context from them",
+            "Research phase status, sources found, identified gaps, confidence scores, and key decisions (topic prioritization, search strategy changes)"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Research phase status, sources found, identified gaps, confidence scores, and key decisions (topic prioritization, search strategy changes)"
+    },
+    {
+        "number": 32,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Which architectural pattern best handles the scenario where a subagent needs output from multiple other subagents but those outputs aren't yet available?",
+        "options": [
+            "Implement asynchronous subagent invocation: coordinator invokes all subagents, collects results, then passes to downstream subagents",
+            "Use a publish-subscribe pattern where subagents broadcast results and others subscribe",
+            "Have the requesting subagent wait (idle) until other subagents complete",
+            "Have the requesting subagent re-invoke other subagents internally to get fresh data"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Implement asynchronous subagent invocation: coordinator invokes all subagents, collects results, then passes to downstream subagents"
+    },
+    {
+        "number": 33,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: When defining tool input schemas for your subagents, what detail level is necessary to prevent misuse?",
+        "options": [
+            "Very strict schemas with regex patterns for all string fields",
+            "Detailed schemas with field descriptions, example values, constraints, and valid ranges",
+            "Minimal schemas with just required fields; let the model figure out the rest",
+            "Open-ended schemas with optional fields for maximum flexibility"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Detailed schemas with field descriptions, example values, constraints, and valid ranges"
+    },
+    {
+        "number": 34,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: You need to ensure that subagent invocations don't overlap (e.g., two synthesis attempts on partially complete research). What pattern prevents this race condition?",
+        "options": [
+            "Use a message queue to serialize subagent requests",
+            "Let the model naturally avoid conflicts through its reasoning in the coordinator",
+            "Implement a locking mechanism at the tool level to prevent concurrent calls",
+            "Have the coordinator use explicit synchronization: invoke subagents sequentially, wait for completion before invoking the next"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Have the coordinator use explicit synchronization: invoke subagents sequentially, wait for completion before invoking the next"
+    },
+    {
+        "number": 35,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Your research coordinator needs to balance thoroughness (exploring all angles) vs efficiency (completing within SLA). How should you structure this trade-off?",
+        "options": [
+            "Implement a quality-vs-speed slider that users can adjust per request",
+            "Always prioritize thoroughness; users expect comprehensive research",
+            "Define explicit research boundaries in the coordinator's prompt: max N subagent invocations, max M minutes, max K tokens",
+            "Let the coordinator decide dynamically based on initial findings"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Define explicit research boundaries in the coordinator's prompt: max N subagent invocations, max M minutes, max K tokens"
+    },
+    {
+        "number": 36,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: When a subagent's tool returns an error, what should the subagent do vs what should the coordinator do?",
+        "options": [
+            "The subagent should ignore errors and try a different tool immediately",
+            "Errors should be logged but not acted upon; the model will figure out what happened",
+            "All errors should bubble up to the coordinator for centralized error handling",
+            "The subagent should decide how to respond: retry with different parameters, try an alternative tool, or report failure to the coordinator"
+        ],
+        "correct_option": 4,
+        "correct_answer": "The subagent should decide how to respond: retry with different parameters, try an alternative tool, or report failure to the coordinator"
+    },
+    {
+        "number": 37,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: Your system reports findings from multiple subagent invocations across a long research session. How should you handle the risk that findings become stale (e.g., old web search results)?",
+        "options": [
+            "Accept staleness as inevitable; focus on explaining methodology rather than freshness",
+            "Implement a staleness threshold: re-run research if the oldest findings are >N hours old",
+            "Always re-run all research to ensure fresh data before synthesis",
+            "Document timestamps for each source; include recency metadata in the final report"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Document timestamps for each source; include recency metadata in the final report"
+    },
+    {
+        "number": 38,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: When your coordinator needs to decide if a subagent should attempt a task or if prerequisites aren't met, where should this logic live?",
+        "options": [
+            "In a separate validation tool",
+            "In a PostToolUse hook that validates prerequisites before invoking the subagent",
+            "In the coordinator's agentic loop: evaluate prerequisites before invoking the Task tool",
+            "In the subagent's system prompt as self-checks"
+        ],
+        "correct_option": 3,
+        "correct_answer": "In the coordinator's agentic loop: evaluate prerequisites before invoking the Task tool"
+    },
+    {
+        "number": 39,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports. Question: When designing your research system's completion criteria, what makes them most useful for the coordinator?",
+        "options": [
+            "Ask the user when research is done",
+            "Fuzzy criteria: 'enough research', 'good coverage'",
+            "Always aim for 100% completeness",
+            "Explicit measurable criteria: 'X sources per topic, Y% average confidence,"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Explicit measurable criteria: 'X sources per topic, Y% average confidence,"
+    },
+    {
+        "number": 40,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your CI pipeline uses Claude Code with the -p flag to pipe review prompts non-interactively. A developer wants to know why review comments are sometimes generic. What's likely the issue?",
+        "options": [
+            "The prompt context is being truncated or incomplete, reducing Claude Code's understanding of the specific codebase patterns",
+            "Claude Code is designed to give generic comments in CI mode",
+            "The pipeline isn't sending enough tokens",
+            "The -p flag automatically generates generic feedback"
+        ],
+        "correct_option": 1,
+        "correct_answer": "The prompt context is being truncated or incomplete, reducing Claude Code's understanding of the specific codebase patterns"
+    },
+    {
+        "number": 41,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your CI pipeline generates test cases via Claude Code and outputs results using –output-format json with a –json-schema defining expected test structure. Why is the schema essential?",
+        "options": [
+            "The schema prevents hallucinations in code",
+            "The schema forces Claude Code to produce consistent, parseable test output that your test runner can directly execute without transformation",
+            "The schema makes the output file smaller",
+            "The schema enables faster execution"
+        ],
+        "correct_option": 2,
+        "correct_answer": "The schema forces Claude Code to produce consistent, parseable test output that your test runner can directly execute without transformation"
+    },
+    {
+        "number": 42,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your team runs code review via Claude Code in a dedicated CI session separate from developers' local sessions. Why is this session isolation important for reducing false positives?",
+        "options": [
+            "Isolation prevents developers from seeing the review",
+            "The fresh session context prevents biases from local explorations and enables systematic analysis of the codebase",
+            "Separate sessions allow faster execution",
+            "Separate sessions are less expensive"
+        ],
+        "correct_option": 2,
+        "correct_answer": "The fresh session context prevents biases from local explorations and enables systematic analysis of the codebase"
+    },
+    {
+        "number": 43,
+        "question": "Scenario: Claude Code for Continuous Integration You are integrating Claude Code into your Continuous Integration/Continuous Deployment (CI/CD) pipeline. The system runs automated code reviews, generates test cases, and provides feedback on pull requests. You need to design prompts that provide actionable feedback and minimize false positives. Question: Your CI review job includes prior review findings in the context to avoid duplicate comments. On the next PR push, the developer fixed one issue but not others. How should you update the context?",
+        "options": [
+            "Include prior findings plus a count of how many were fixed",
+            "Ignore prior findings entirely for each new push",
+            "Include all prior findings so nothing is missed",
+            "Include only the prior findings that remain unfixed, removing resolved issues from the context"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Include only the prior findings that remain unfixed, removing resolved issues from the context"
+    },
+    {
+        "number": 44,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You want to create a code generation command that's available only to your team, not shared beyond the project. Where should this go?",
+        "options": [
+            "A custom tool in your project's MCP server",
+            "A bash script in the repository root",
+            ".claude/commands/ in the project repository for version control and team sharing",
+            "A skill in .claude/skills/ instead of a command"
+        ],
+        "correct_option": 3,
+        "correct_answer": ".claude/commands/ in the project repository for version control and team sharing"
+    },
+    {
+        "number": 45,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're using Claude Code to refactor a legacy module. Multiple strategies could work. Direct execution would start changing files immediately. What's the value of using plan mode here?",
+        "options": [
+            "Plan mode runs faster than direct execution",
+            "Plan mode lets you choose between strategies before committing to changes",
+            "Plan mode prevents mistakes, making review unnecessary",
+            "Plan mode automatically selects the best strategy without human input"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Plan mode lets you choose between strategies before committing to changes"
+    },
+    {
+        "number": 46,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You want Claude Code to generate API endpoint handlers with consistent error handling and logging. What's the most effective approach?",
+        "options": [
+            "Write detailed documentation of error handling standards",
+            "Ask Claude Code to follow best practices for API handlers",
+            "Use a code linter to validate generated handlers after creation",
+            "Provide 3-4 complete endpoint examples showing error handling, logging, and expected format"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Provide 3-4 complete endpoint examples showing error handling, logging, and expected format"
+    },
+    {
+        "number": 47,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're creating a CLAUDE.md file for your project. Should user-level CLAUDE.md (~/.claude/CLAUDE.md) be version-controlled?",
+        "options": [
+            "No, user-level CLAUDE.md is personal and shouldn't be in version control",
+            "Yes, all CLAUDE.md files should be version-controlled for team consistency",
+            "It depends on the file size",
+            "Only if the user is a team lead"
+        ],
+        "correct_option": 1,
+        "correct_answer": "No, user-level CLAUDE.md is personal and shouldn't be in version control"
+    },
+    {
+        "number": 48,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You have MCP servers configured in your project .mcp.json. A developer wants to add a personal MCP server that's specific to their workflow. Where should they configure this?",
+        "options": [
+            "In a .mcp-local.json that's git-ignored",
+            "In the project .mcp.json for team consistency",
+            "In ~/.claude.json for personal, non-shared configuration",
+            "In a custom .claude/personal.json file"
+        ],
+        "correct_option": 3,
+        "correct_answer": "In ~/.claude.json for personal, non-shared configuration"
+    },
+    {
+        "number": 49,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're building a prompt that extracts structured data from code comments. The extraction often fails on edge cases. What technique should you use?",
+        "options": [
+            "Provide retry-with-error-feedback: show extraction errors and ask Claude Code to fix them",
+            "Ask Claude Code to be extra careful with edge cases",
+            "Increase the context window to provide more examples",
+            "Use a validator tool to check extraction results"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Provide retry-with-error-feedback: show extraction errors and ask Claude Code to fix them"
+    },
+    {
+        "number": 50,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: Your team runs Claude Code to generate different types of artifacts: code, tests, documentation, and review comments. Should each use a separate session or share one?",
+        "options": [
+            "Separate sessions per artifact type to keep context isolated and prevent cross-contamination",
+            "One shared session for efficiency and consistency",
+            "The session choice doesn't significantly impact results",
+            "Separate for complex work, shared for simple work"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Separate sessions per artifact type to keep context isolated and prevent cross-contamination"
+    },
+    {
+        "number": 51,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent is analyzing a large monorepo with multiple languages and frameworks. What's the strategy for understanding the structure quickly?",
+        "options": [
+            "Use Glob to find root configuration files and Grep to understand the language breakdown per directory",
+            "Ask the user to explain the monorepo structure",
+            "Read every file to understand the full structure",
+            "Visualize the repo with external tools"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use Glob to find root configuration files and Grep to understand the language breakdown per directory"
+    },
+    {
+        "number": 52,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent implements error handling in generated code, what patterns should it follow?",
+        "options": [
+            "Ignore errors; assume everything works",
+            "Include try-catch/try-except blocks matching the codebase's error handling style",
+            "Implement comprehensive error handling with custom error types and logging",
+            "Ask the user how to handle errors"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Include try-catch/try-except blocks matching the codebase's error handling style"
+    },
+    {
+        "number": 53,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent needs to understand how the codebase handles logging. What should it search for?",
+        "options": [
+            "Use Grep to find logger instantiation patterns and examine how logging is configured",
+            "Ask the user about logging setup",
+            "Search for the word 'log'",
+            "Read all files looking for log statements"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use Grep to find logger instantiation patterns and examine how logging is configured"
+    },
+    {
+        "number": 54,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent is generating a new module that follows the codebase's architecture. How should it validate the architecture?",
+        "options": [
+            "Use MCP tools to validate against an architectural standard",
+            "Trust the agent to understand architecture from prompts",
+            "Ask the user about the architecture",
+            "Read key architectural documents, examine module structure, verify the generated module matches the pattern"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Use MCP tools to validate against an architectural standard"
+    },
+    {
+        "number": 55,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent modifies configuration files, how should it handle comments and formatting?",
+        "options": [
+            "Preserve existing comments and formatting as much as possible",
+            "Don't modify configuration files; generate new ones instead",
+            "Ask the user about formatting preferences",
+            "Reformat the file for consistency and remove unnecessary comments"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Ask the user about formatting preferences"
+    },
+    {
+        "number": 56,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent is tasked with fixing a failing test. What's the first step?",
+        "options": [
+            "Modify the function the test is testing",
+            "Skip the failing test",
+            "Run the test with Bash to see the failure message, analyze it, understand what the function should do",
+            "Ask the user why the test is failing"
+        ],
+        "correct_option": 4,
+        "correct_answer": "Ask the user why the test is failing"
+    },
+    {
+        "number": 57,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent has modified multiple files as part of a feature implementation, how should it verify the feature is complete and correct?",
+        "options": [
+            "Run test suites with Bash, check build status with Bash, verify documentation is updated",
+            "Assume the implementation is correct",
+            "Generate a test that exercises the new feature",
+            "Ask the user to test the feature"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Run test suites with Bash, check build status with Bash, verify documentation is updated"
+    },
+    {
+        "number": 58,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent is building a system that generates boilerplate code for different frameworks (React, Vue, Angular). How should it handle framework-specific differences?",
+        "options": [
+            "Generate generic code that works with all frameworks",
+            "Create separate prompts for each framework",
+            "Use MCP servers for each framework",
+            "For each framework, Glob+Read examples, understand framework-specific patterns, generate framework-specific code"
+        ],
+        "correct_option": 4,
+        "correct_answer": "For each framework, Glob+Read examples, understand framework-specific patterns, generate framework-specific code"
+    },
+    {
+        "number": 59,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent needs to understand a codebase's deployment process. Where should it look?",
+        "options": [
+            "Ask the user about deployment",
+            "Read the project documentation",
+            "Use Glob+Grep to find deployment scripts, CI/CD configs (GitHub Actions, Jenkins, Makefile), and Dockerfiles",
+            "Use an MCP deployment tool"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Use Glob+Grep to find deployment scripts, CI/CD configs (GitHub Actions, Jenkins, Makefile), and Dockerfiles"
+    },
+    {
+        "number": 60,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: When your agent generates code, how should it decide whether the code should be in a new file vs. added to an existing file?",
+        "options": [
+            "Analyze the codebase structure and follow existing conventions for where code lives",
+            "Ask the user where code should go",
+            "Always modify existing files to avoid file proliferation",
+            "Always create new files to keep changes isolated"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Analyze the codebase structure and follow existing conventions for where code lives"
+    }
+]

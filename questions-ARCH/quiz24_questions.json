@@ -1,0 +1,345 @@
+[
+    {
+        "number": 1,
+        "question": "Scenario: Developer Productivity with Claude You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers. Question: Your agent generates code in a language it hasn't seen before in this codebase. How should it ensure correctness?",
+        "options": [
+            "Ask the user for language expertise",
+            "First Glob+Read to find examples in that language, understand idioms and patterns, then generate",
+            "Use its general knowledge and generate code as usual",
+            "Use an MCP language-specific tool"
+        ],
+        "correct_option": 2,
+        "correct_answer": "First Glob+Read to find examples in that language, understand idioms and patterns, then generate"
+    },
+    {
+        "number": 2,
+        "question": "Which code snippet correctly implements a PreToolUse hook in a Claude Code project to block any shell command containing rm -rf?",
+        "options": [
+            "Add a 'Pre ToolUse' hook that regex-checks all 'Bash' commands and blocks anything containing 'rm -rf'.",
+            "Tell the developer to always review every command before pressing 'Enter'.",
+            "if [[ \"$CLAUDE_TOOL_NAME\" == 'Bash' && \"$CLAUDE_TOOL_ARG_COMMAND\" == *'rm -rf'* ]]; then exit 2; fi",
+            "if [[ $CLAUDE-COMMAND == 'rm -rf' ]]; then exit 2; fi"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add a 'Pre ToolUse' hook that regex-checks all 'Bash' commands and blocks anything containing 'rm -rf'."
+    },
+    {
+        "number": 3,
+        "question": "A developer wants to use Claude Code to refactor a private repository that contains sensitive API keys. What is the recommended security practice?",
+        "options": [
+            "Add '.env' and other sensitive file patterns to a '.claudeignore' file.",
+            "Ask Claude in the first turn to 'not look at sensitive files'.",
+            "Only run Claude Code in 'read-only' mode.",
+            "Encrypt the sensitive files so Claude can only see the filenames."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Add '.env' and other sensitive file patterns to a '.claudeignore' file."
+    },
+    {
+        "number": 4,
+        "question": "You are building developer productivity tools using the Claude Agent SDK. The agent helps engineers explore unfamiliar codebases, understand legacy systems, generate boilerplate code, and automate repetitive tasks. It uses the built-in tools (Read, Write, Bash, Grep, Glob) and integrates with Model Context Protocol (MCP) servers.\nDuring a manual orchestration test, Claude returnsstop_reasontool_usewith two tool requests, one for reading a file and one for searching related symbols. The application executes both operations, but the following Claude response does not incorporate the retrieved file contents or search matches. Which change should this team make to the loop?",
+        "options": [
+            "Append the assistant message with the tool requests, then append one user message containing both matching tool results before the next request.",
+            "Append a new assistant message summarizing both tool outputs, then request the next turn without the original tool requests.",
+            "Append a user text note describing both outputs, then place the tool result blocks after that note in the same message.",
+            "Append two separate user messages, each containing one tool result, then request the next turn after both messages are added."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Append the assistant message with the tool requests, then append one user message containing both matching tool results before the next request."
+    },
+    {
+        "number": 5,
+        "question": "What is the token limit for the 'Output' of a single Claude 3.7 Sonnet request?",
+        "options": [
+            "200,000 tokens.",
+            "Unlimited.",
+            "4,096 tokens.",
+            "8,192 tokens"
+        ],
+        "correct_option": 4,
+        "correct_answer": "8,192 tokens"
+    },
+    {
+        "number": 6,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You want to ensure generated SQL queries in your code follow your team's formatting standards. What's the most effective approach?",
+        "options": [
+            "Use a SQL formatter tool to fix generated queries afterward",
+            "Include 3-4 correctly formatted queries as examples in the generation prompt",
+            "Ask Claude Code to follow SQL best practices",
+            "Add SQL formatting rules to CLAUDE.md"
+        ],
+        "correct_option": 2,
+        "correct_answer": "Include 3-4 correctly formatted queries as examples in the generation prompt"
+    },
+    {
+        "number": 7,
+        "question": "Scenario: Code Generation with Claude Code You are using Claude Code to accelerate software development. Your team uses it for code generation, refactoring, debugging, and documentation. You need to integrate it into your development workflow with custom slash commands, CLAUDE.md configurations, and understand when to use plan mode vs direct execution. Question: You're using Claude Code to refactor a module's error handling. Some code paths need better error messages. What's the most effective way to ensure consistency?",
+        "options": [
+            "Add error handling standards to CLAUDE.md and reference them in the prompt",
+            "Ask Claude Code to improve all error messages with better descriptions",
+            "Provide 2-3 examples showing current poor error handling and desired improved versions",
+            "Use a post-processing validation to check error message quality"
+        ],
+        "correct_option": 3,
+        "correct_answer": "Provide 2-3 examples showing current poor error handling and desired improved versions"
+    },
+    {
+        "number": 8,
+        "question": "A retail company wants to use Claude to process thousands of customer feedback emails every night to generate a sentiment report for the 8:00 AM executive meeting. Real-time response is not required. Which API feature provides the best balance of cost-efficiency and reliability for this use case?",
+        "options": [
+            "Message Batches API",
+            "Claude Code with a custom 'Sentiment' subagent",
+            "Streaming Messages API with Sonnet 3.5",
+            "Standard Messages API with Prompt Caching"
+        ],
+        "correct_option": 1,
+        "correct_answer": "Message Batches API"
+    },
+    {
+        "number": 9,
+        "question": "An architect is designing a multi-agent system for 'Legal Discovery'. They need to process 1,000,000 documents. Which combination of features is most appropriate?",
+        "options": [
+            "Claude Code for bulk editing + Prompt Caching for the documents.",
+            "Message Batches API for bulk processing + Subagent delegation for handling long documents.",
+            "A single massive context window + Extended Thinking mode.",
+            "Real-time Streaming API + Claude 3.7 Opus for maximum accuracy."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Message Batches API for bulk processing + Subagent delegation for handling long documents."
+    },
+    {
+        "number": 10,
+        "question": "An agent needs to choose between 100 different 'Customer Account' tools. You notice it frequently picks the wrong one. What is the most effective way to improve its selection accuracy?",
+        "options": [
+            "Group the 100 tools into 'Namespaces' (e.g., Billing, Technical, Privacy) and use a 'Router' agent to delegate to the correct group.",
+            "Put all 100 tool descriptions into one massive System Prompt.",
+            "Rename all the tools to include a number (e.g., 'tool_1', 'tool_2').",
+            "Use 'Claude 3 Haiku' because its faster speed allows it to 'try' more tools."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Group the 100 tools into 'Namespaces' (e.g., Billing, Technical, Privacy) and use a 'Router' agent to delegate to the correct group."
+    },
+    {
+        "number": 11,
+        "question": "Pydantic validation reports that an extracted invoice's line items sum to 4,820.00 while the stated total is 4,280.00 — a transposition. You want the model to self-correct. What should the follow-up request contain?",
+        "options": [
+            "Only the specific validation error, to keep the retry prompt short and focused.",
+            "The original document and a general instruction to re-extract more carefully.",
+            "The original document, the failed extraction output, and the specific validation error describing the discrepancy between the computed and stated totals.",
+            "The failed extraction output and a request that the model explain its reasoning before producing a corrected version."
+        ],
+        "correct_option": 3,
+        "correct_answer": "The original document, the failed extraction output, and the specific validation error describing the discrepancy between the computed and stated totals."
+    },
+    {
+        "number": 12,
+        "question": "Documents arrive continuously and your contract with the client guarantees that every document is processed within 28 hours of arrival. You want to use the Message Batches API for its cost savings, and you must assume the full 24-hour processing window. What is the longest submission interval that still guarantees the SLA?",
+        "options": [
+            "Every 2 hours, to leave a safety margin against processing variance.",
+            "Every 4 hours, since a document arriving immediately after a submission waits at most 4 hours and then takes at most 24 hours to process, for a worst case of 28 hours.",
+            "Every 24 hours, since the batch window and the submission interval overlap.",
+            "Every 28 hours, matching the SLA exactly."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Every 4 hours, since a document arriving immediately after a submission waits at most 4 hours and then takes at most 24 hours to process, for a worst case of 28 hours."
+    },
+    {
+        "number": 13,
+        "question": "A team attempts to migrate an agentic enrichment workflow to the Message Batches API to capture the 50% discount. The workflow's agent calls a lookup tool, receives results, and then calls a second tool based on those results, all within one request. The migration fails. Why?",
+        "options": [
+            "The Batch API rejects requests that contain tool definitions in the request body.",
+            "Batch responses are returned out of order, so the agent cannot correlate the second tool call with the first.",
+            "The Batch API enforces a lower max_tokens ceiling that the multi-turn conversation exceeds.",
+            "The Batch API does not support multi-turn tool calling within a single request — it cannot execute tools mid-request and feed results back to the model."
+        ],
+        "correct_option": 4,
+        "correct_answer": "The Batch API does not support multi-turn tool calling within a single request — it cannot execute tools mid-request and feed results back to the model."
+    },
+    {
+        "number": 14,
+        "question": "Your pipeline generates a service module and then, in the same session, asks Claude to review what it just wrote. The reviews are consistently positive, yet human reviewers later find off-by-one errors and an unhandled error path in the generated code. What change is most likely to surface these issues?",
+        "options": [
+            "Add \"review your own work critically and assume it contains at least one bug\" to the review instruction in the same session.",
+            "Enable extended thinking on the review turn so the model reasons longer before responding.",
+            "Run the review in a second, independent Claude instance that does not carry the generating session's reasoning context.",
+            "Ask the generating session to produce three alternative implementations and self-select the best one."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Run the review in a second, independent Claude instance that does not carry the generating session's reasoning context."
+    },
+    {
+        "number": 15,
+        "question": "Your support agent summarizes conversation history every eight turns to control context growth. In long billing disputes, the agent later quotes the refund amount as \"approximately what was discussed\" and forgets the specific 15% adjustment the customer was promised in turn 3. What is the most effective remediation?",
+        "options": [
+            "Extract transactional facts — amounts, percentages, dates, order numbers, statuses, and customer-stated expectations — into a persistent case facts block that is included in every prompt, outside the summarized history.",
+            "Summarize every four turns instead of eight so less information is condensed at each step.",
+            "Instruct the summarization prompt to preserve all numbers accurately.",
+            "Disable summarization and pass the complete conversation history on every request."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Extract transactional facts — amounts, percentages, dates, order numbers, statuses, and customer-stated expectations — into a persistent case facts block that is included in every prompt, outside the summarized history."
+    },
+    {
+        "number": 16,
+        "question": "Each lookup_order call returns 43 fields, including warehouse routing codes, carrier scan events, and internal audit flags. For a return request, only five fields matter: order date, item, price, delivery date, and return status. After a dozen lookups the context is dominated by irrelevant order metadata. What is the correct fix?",
+        "options": [
+            "Increase the summarization frequency so the accumulated tool output is condensed sooner.",
+            "Ask the agent to ignore fields it does not need when reasoning about returns.",
+            "Trim the tool output to the return-relevant fields before it enters the conversation context, so the irrelevant metadata never accumulates.",
+            "Move order lookups into a subagent so the coordinator's context is not affected."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Trim the tool output to the return-relevant fields before it enters the conversation context, so the irrelevant metadata never accumulates."
+    },
+    {
+        "number": 17,
+        "question": "A customer opens with: \"I need to speak with a real person about my account.\" The account issue is a straightforward address correction that the agent is fully capable of resolving. How should the agent respond?",
+        "options": [
+            "Resolve the address correction immediately and inform the customer that a human was not required.",
+            "Honor the explicit request and escalate to a human agent without first attempting to investigate or resolve the issue.",
+            "Ask two diagnostic questions to determine whether the issue is genuinely complex before deciding whether to escalate.",
+            "Run sentiment analysis on the message and escalate only if the frustration score exceeds the configured threshold."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Honor the explicit request and escalate to a human agent without first attempting to investigate or resolve the issue."
+    },
+    {
+        "number": 18,
+        "question": "A customer asks for a price match against a competitor's advertised price. Your published policy covers price adjustments for items that drop in price on your own site within 14 days, and is silent on competitor pricing. The agent currently reasons by analogy from the own-site rule and grants the adjustment. What should the agent do instead?",
+        "options": [
+            "Deny the request, since the policy does not authorize competitor price matching.",
+            "Grant the adjustment but flag the transaction for post-hoc review by the pricing team.",
+            "Report a confidence score for its interpretation and proceed autonomously if the score is above threshold.",
+            "Escalate to a human agent, because the policy is silent on this specific request and extending it by analogy is a policy gap rather than a complex case the agent can resolve."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Escalate to a human agent, because the policy is silent on this specific request and extending it by analogy is a policy gap rather than a complex case the agent can resolve."
+    },
+    {
+        "number": 19,
+        "question": "Your document analysis subagent occasionally hits transient 503 responses from the document store, and separately encounters permanently unavailable sources. Currently every failure of either kind is propagated to the coordinator as \"analysis failed\", and the coordinator restarts the entire research task. What is the best design?",
+        "options": [
+            "Have the coordinator retry every failed subagent invocation up to three times before treating the failure as terminal.",
+            "Have the subagent suppress all failures and return whatever it managed to analyze, so the coordinator is never blocked.",
+            "Have the subagent recover locally from transient failures, and propagate only errors it cannot resolve — including the failure type, what was attempted, any partial results, and possible alternative approaches — so the coordinator can make an informed recovery decision.",
+            "Have the subagent terminate the workflow on any failure so no partially sourced report can be produced."
+        ],
+        "correct_option": 3,
+        "correct_answer": "Have the subagent recover locally from transient failures, and propagate only errors it cannot resolve — including the failure type, what was attempted, any partial results, and possible alternative approaches — so the coordinator can make an informed recovery decision."
+    },
+    {
+        "number": 20,
+        "question": "Three hours into an exploration of a legacy order-management system, an engineer notices that Claude has begun giving inconsistent answers about the refund flow and describing \"typical repository patterns\" instead of the specific classes it identified two hours earlier. What practice most directly addresses this?",
+        "options": [
+            "Restart the session from scratch every 90 minutes to keep context small.",
+            "Have the agent maintain a scratchpad file recording key findings — class names, entry points, and traced flows — and reference that file when answering subsequent questions.",
+            "Increase the max_tokens setting so more of the session history fits within each request.",
+            "Ask the agent to repeat its earlier findings verbatim at the start of each new question."
+        ],
+        "correct_option": 2,
+        "correct_answer": "Have the agent maintain a scratchpad file recording key findings — class names, entry points, and traced flows — and reference that file when answering subsequent questions."
+    },
+    {
+        "number": 21,
+        "question": "A four-phase codebase investigation — inventory, dependency tracing, risk assessment, and remediation planning — keeps exhausting the main agent's context during phase two. Which TWO techniques best preserve the main agent's ability to coordinate the remaining phases?",
+        "options": [
+            "Spawn subagents to investigate specific narrow questions, such as locating all test files or tracing refund flow dependencies, so verbose discovery output stays out of the main agent's context.",
+            "Summarize the key findings of each phase before spawning subagents for the next phase, and inject those summaries into the next phase's initial context.",
+            "Read every file in the repository at the start of phase one so all later phases can reason from a complete picture.",
+            "Disable the Grep and Glob tools during phase two so the agent produces less intermediate output.",
+            "Raise the iteration cap on the main agent's loop so it can complete more turns before context is exhausted."
+        ],
+        "correct_option": [
+            1,
+            2
+        ],
+        "correct_answer": [
+            "Spawn subagents to investigate specific narrow questions, such as locating all test files or tracing refund flow dependencies, so verbose discovery output stays out of the main agent's context.",
+            "Summarize the key findings of each phase before spawning subagents for the next phase, and inject those summaries into the next phase's initial context."
+        ]
+    },
+    {
+        "number": 22,
+        "question": "Your extraction system reports 97% aggregate accuracy across 40,000 documents, and leadership wants to remove human review for high-confidence extractions next quarter. What is the most important validation step before doing so?",
+        "options": [
+            "Increase the confidence threshold until the measured aggregate accuracy exceeds 99%.",
+            "Run the full corpus through a second model and automate only where the two models agree.",
+            "Sample 100 documents at random and confirm that reviewers agree with the extraction in at least 97 of them.",
+            "Analyze accuracy by document type and by field to confirm performance is consistent across every segment, since an aggregate figure can mask poor performance on a specific document type or field."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Analyze accuracy by document type and by field to confirm performance is consistent across every segment, since an aggregate figure can mask poor performance on a specific document type or field."
+    },
+    {
+        "number": 23,
+        "question": "Two credible sources give different figures for the same market: an industry association reports $4.2B and a government statistical agency reports $3.6B. Your synthesis agent currently selects the higher figure and presents it without qualification. What is the correct synthesis behavior?",
+        "options": [
+            "Report both values with their source attribution and the methodological or temporal context each source provides, and structure the report so contested findings are distinguished from well-established ones.",
+            "Select the government figure by default, since official statistics are more authoritative than industry associations.",
+            "Present the average of the two figures with a note that sources vary.",
+            "Discard both figures and report that no reliable market size estimate could be established."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Report both values with their source attribution and the methodological or temporal context each source provides, and structure the report so contested findings are distinguished from well-established ones."
+    },
+    {
+        "number": 24,
+        "question": "Scenario: Multi-Agent Research System You are building a multi-agent research system using the Claude Agent SDK. A coordinator agent delegates to specialized subagents: one searches the web, one analyzes documents, one synthesizes findings, and one generates reports. The system researches topics and produces comprehensive, cited reports.\nA scheduling agent uses one tool to retrieve available slots and another to book a slot. Many bookings fail because the slot becomes unavailable between those two calls. How should these tools be redesigned?",
+        "options": [
+            "Keep both tools and add retry instructions to the system prompt.",
+            "Combine them into a single find_and_book operation",
+            "Make book_appointment return richer failure details and alternative slots.",
+            "Add a hold_slot tool that temporarily reserves the slot between lookup and booking."
+        ],
+        "correct_option": 4,
+        "correct_answer": "Add a hold_slot tool that temporarily reserves the slot between lookup and booking."
+    },
+    {
+        "number": 25,
+        "question": "A developer is using Claude Code and wants to ignore all '.tmp' files and any directory named 'build'. What should the '.claudeignore' file look like?",
+        "options": [
+            "--exclude .tmp --exclude build/",
+            ".tmp /build/",
+            "[EXCLUDE] tmp_files=.tmp build_dir=build/",
+            "IGNORE .tmp AND build/"
+        ],
+        "correct_option": 2,
+        "correct_answer": ".tmp /build/"
+    },
+    {
+        "number": 26,
+        "question": "A developer is implementing a 'Plan-to-File' pattern where an agent writes its multi-step strategy to a file. Which file name is the standard convention for this in a Claude Code environment?",
+        "options": [
+            "instructions.json",
+            "agent-state.log",
+            "CLAUDE.md",
+            "PLAN.txt"
+        ],
+        "correct_option": 3,
+        "correct_answer": "CLAUDE.md"
+    },
+    {
+        "number": 27,
+        "question": "A developer wants Claude Code to ignore all files in the 'temp/' directory and any files ending in '.log'. What is the correct format for the .claudeignore file?",
+        "options": [
+            "--exclude temp/ --exclude .log",
+            "[EXCLUDE] path=temp/ ext=.log",
+            "temp/ .log",
+            "IGNORE temp/ AND .log"
+        ],
+        "correct_option": 3,
+        "correct_answer": "temp/ .log"
+    },
+    {
+        "number": 28,
+        "question": "An architect is choosing between 'Claude 3.7 Sonnet' and 'Claude 3.7 Haiku' for a tool-calling agent. The tool involves searching a 50,000-line codebase. Which model is preferred?",
+        "options": [
+            "Claude 3.7 Sonnet",
+            "Claude 3.7 Haiku",
+            "Claude 3.7 Opus",
+            "Both are equally effective for tool-calling."
+        ],
+        "correct_option": 1,
+        "correct_answer": "Claude 3.7 Sonnet"
+    }
+]
